@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>최수환 — Front-end Developer</title>
+    <meta name="description" content="사용자 경험을 개선하고, 지식을 나누며 함께 성장하는 프론트엔드 개발자 최수환의 포트폴리오입니다." />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://suhwan.dev/" />
+    <meta property="og:title" content="최수환 — Front-end Developer" />
+    <meta property="og:description" content="사용자 경험을 개선하고, 지식을 나누며 함께 성장하는 프론트엔드 개발자 최수환의 포트폴리오입니다." />
+    <meta property="og:image" content="https://suhwan.dev/og-image.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="최수환 — Front-end Developer" />
+    <meta name="twitter:description" content="사용자 경험을 개선하고, 지식을 나누며 함께 성장하는 프론트엔드 개발자 최수환의 포트폴리오입니다." />
+    <meta name="twitter:image" content="https://suhwan.dev/og-image.png" />
+
+    <!-- DNS prefetch + preconnect for all font origins -->
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!--
+      Non-render-blocking font loading:
+      Use rel="preload" + onload swap so fonts never block first paint.
+      <noscript> provides fallback for JS-disabled environments.
+    -->
+
+    <!-- Pretendard variable (CDN) -->
+    <link rel="preload" as="style" crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+      onload="this.rel='stylesheet'" />
+    <noscript>
+      <link rel="stylesheet" crossorigin
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    </noscript>
+
+    <!--
+      Noto Sans KR: load only actually-used weights (400 500 700 900).
+      Dropped 300 600 800 — saves ~30% of font transfer.
+      JetBrains Mono: 400 500 600 only.
+    -->
+    <link rel="preload" as="style"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      onload="this.rel='stylesheet'" />
+    <noscript>
+      <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+    </noscript>
+  </head>
+  <body class="bg-bg text-white overflow-x-hidden">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
