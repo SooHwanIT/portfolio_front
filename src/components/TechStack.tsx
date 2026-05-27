@@ -1,9 +1,10 @@
+import { memo } from 'react';
 import { motion } from 'framer-motion';
 import { techStacks } from '../data/data';
 
-export function TechStack() {
+export const TechStack = memo(function TechStack() {
   return (
-    <section id="stack" className="py-32 px-6">
+    <section id="stack" className="py-20 px-6">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <motion.div
@@ -11,13 +12,10 @@ export function TechStack() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.7 }}
-          className="mb-16"
+          className="mb-10"
         >
-          <p className="font-mono text-xs text-accent-cyan tracking-[0.3em] mb-3">
-            02 / TECH STACK
-          </p>
-          <h2 className="text-4xl md:text-5xl font-bold">
-            기술 스택
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
+            <span className="font-mono font-normal text-accent-cyan mr-3">02</span>기술스택
           </h2>
         </motion.div>
 
@@ -34,9 +32,9 @@ export function TechStack() {
             >
               {/* Label */}
               <div className="sm:w-36 shrink-0">
-                <span className="font-mono text-xs font-semibold tracking-widest text-white/40">
+                <h3 className="font-mono text-sm font-bold tracking-widest text-white/70">
                   {group.label.toUpperCase()}
-                </span>
+                </h3>
               </div>
 
               {/* Badges */}
@@ -67,4 +65,4 @@ export function TechStack() {
       </div>
     </section>
   );
-}
+});

@@ -35,17 +35,13 @@ export function PhotoGallery() {
   }, []);
 
   const next = useCallback(() => {
-    setCurrent((c) => {
-      setDir(1);
-      return (c + 1) % galleryPhotos.length;
-    });
+    setDir(1);
+    setCurrent((c) => (c + 1) % galleryPhotos.length);
   }, []);
 
   const prev = useCallback(() => {
-    setCurrent((c) => {
-      setDir(-1);
-      return (c - 1 + galleryPhotos.length) % galleryPhotos.length;
-    });
+    setDir(-1);
+    setCurrent((c) => (c - 1 + galleryPhotos.length) % galleryPhotos.length);
   }, []);
 
   useEffect(() => {
@@ -65,6 +61,13 @@ export function PhotoGallery() {
     return () => window.removeEventListener('keydown', handler);
   }, [next, prev]);
 
+  // Preload adjacent images so slide transitions are instant
+  useEffect(() => {
+    const preload = (src: string) => { new Image().src = src; };
+    preload(galleryPhotos[(current + 1) % galleryPhotos.length].src);
+    preload(galleryPhotos[(current - 1 + galleryPhotos.length) % galleryPhotos.length].src);
+  }, [current]);
+
   const photo = galleryPhotos[current];
   const accent = CATEGORY_ACCENT[photo.category] ?? '#00e5ff';
 
@@ -79,10 +82,9 @@ export function PhotoGallery() {
           transition={{ duration: 0.7 }}
           className="mb-16"
         >
-          <p className="font-mono text-xs text-accent-cyan tracking-[0.3em] mb-3">
-            07 / PHOTO GALLERY
-          </p>
-          <h2 className="text-4xl md:text-5xl font-bold">포토 갤러리</h2>
+           <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
+            <span className="font-mono font-normal text-accent-cyan mr-3">07</span>포토 갤러리
+          </h2>
         </motion.div>
 
         {/* Slideshow */}
@@ -141,8 +143,11 @@ export function PhotoGallery() {
                 <img
                   src={photo.src}
                   alt={photo.alt}
+                  width={1600}
+                  height={900}
                   className="max-w-full max-h-full rounded-lg"
                   style={{ objectFit: 'contain', maxHeight: '100%' }}
+                  loading="lazy"
                   draggable={false}
                 />
               </motion.div>

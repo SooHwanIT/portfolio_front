@@ -1,7 +1,8 @@
+import { memo, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import type { PortfolioItem } from '../data/data';
 import { projects } from '../data/data';
-import { useModal } from '../context/ModalContext';
+import { useModalDispatch } from '../context/ModalContext';
 
 // ─── Icons ────────────────────────────────────────────────────────────────────
 function GithubIcon() {
@@ -32,7 +33,7 @@ function YoutubeIcon() {
 function ArrowIcon() {
   return (
     <svg
-      className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-1 group-hover:translate-x-0 text-white/50"
+      className="w-3.5 h-3.5 opacity-30 group-hover:opacity-100 transition-all duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-white/60"
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
@@ -55,9 +56,9 @@ function LinkIcons({ item }: { item: PortfolioItem }) {
 
   return (
     <div className="flex items-center gap-1.5">
-      {item.links.map((link, i) => (
+      {item.links.map((link) => (
         <a
-          key={i}
+          key={link.url}
           href={link.url}
           onClick={(e) => e.stopPropagation()}
           target="_blank"
@@ -82,7 +83,7 @@ function LinkIcons({ item }: { item: PortfolioItem }) {
 }
 
 // ─── Individual Card ──────────────────────────────────────────────────────────
-function ProjectCard({
+const ProjectCard = memo(function ProjectCard({
   item,
   className = '',
   delay = 0,
@@ -93,7 +94,7 @@ function ProjectCard({
   delay?: number;
   featured?: boolean;
 }) {
-  const { open } = useModal();
+  const { open } = useModalDispatch();
   const isTeam = item.category === 'team-project';
 
   return (
@@ -103,9 +104,9 @@ function ProjectCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.55, delay, ease: [0.16, 1, 0.3, 1] }}
-      whileHover={{ scale: 1.02, y: -4 }}
+      whileHover={{ scale: 1.02, y: -4, transition: { duration: 0.18, ease: 'easeOut' } }}
       onClick={() => open(item.id)}
-      className={`group relative overflow-hidden rounded-2xl text-left transition-all duration-300 ${className}`}
+      className={`group relative overflow-hidden rounded-2xl text-left ${className}`}
       style={{ background: 'rgba(255,255,255,0.03)', cursor: 'pointer' }}
     >
       <div className="relative z-10 p-6 h-full flex flex-col">
@@ -133,8 +134,8 @@ function ProjectCard({
 
               {item.bullets && item.bullets.length > 0 && (
                 <ul className="mt-3 space-y-2 flex-1">
-                  {item.bullets.map((b, i) => (
-                    <li key={i} className="flex items-start gap-2.5 text-sm text-white/55">
+                  {item.bullets.map((b) => (
+                    <li key={b} className="flex items-start gap-2.5 text-sm text-white/55">
                       <span
                         className="mt-[5px] shrink-0 w-1.5 h-1.5 rounded-full"
                         style={{ background: item.accent }}
@@ -210,8 +211,8 @@ function ProjectCard({
             {/* Bullets */}
             {item.bullets && item.bullets.length > 0 && (
               <ul className="mt-2.5 space-y-1.5 flex-1">
-                {item.bullets.map((b, i) => (
-                  <li key={i} className="flex items-start gap-2 text-xs text-white/55">
+                {item.bullets.map((b) => (
+                  <li key={b} className="flex items-start gap-2 text-xs text-white/55">
                     <span
                       className="mt-[5px] shrink-0 w-1 h-1 rounded-full"
                       style={{ background: item.accent }}
@@ -256,27 +257,26 @@ function ProjectCard({
       </div>
     </motion.button>
   );
-}
+});
 
 // ─── Bento Grid Layout ────────────────────────────────────────────────────────
 export function BentoGrid() {
-  const teamProjects = projects.filter((p) => p.category === 'team-project');
-  const soloProjects = projects.filter((p) => p.category === 'solo-project');
+  const teamProjects = useMemo(() => projects.filter((p) => p.category === 'team-project'), []);
+  const soloProjects = useMemo(() => projects.filter((p) => p.category === 'solo-project'), []);
 
   return (
-    <section id="projects" className="py-32 px-6">
+    <section id="projects" className="py-20 px-6">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.7 }}
-          className="mb-16"
+          className="mb-10"
         >
-          <p className="font-mono text-xs text-accent-cyan tracking-[0.3em] mb-3">
-            04 / PROJECTS
-          </p>
-          <h2 className="text-4xl md:text-5xl font-bold">프로젝트</h2>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
+            <span className="font-mono font-normal text-accent-cyan mr-3">04</span>프로젝트
+          </h2>
         </motion.div>
 
         {/* ── 팀 프로젝트 ── */}

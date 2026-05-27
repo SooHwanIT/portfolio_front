@@ -48,7 +48,7 @@ export const awards: PortfolioItem[] = [
     period: '2025',
     tags: ['Frontend', 'React', 'Next.js'],
     category: 'award',
-    description: '정보기술대학 공식 SNS 개발대회 프론트엔드 부문 대상 수상',
+    description: '7인 팀 · Next.js SSR + FCM 구현 · 정보기술대학 공식 SNS 개발대회 프론트엔드 부문 대상',
     accent: '#f59e0b',
   },
   {
@@ -58,7 +58,7 @@ export const awards: PortfolioItem[] = [
     period: '2025',
     tags: ['Algorithm', 'C++'],
     category: 'award',
-    description: '정보대 알고리즘 코딩 대회 동상 수상',
+    description: '2년간 백발백준 스터디 성과 · 인천대 정보대 알고리즘 코딩 대회 INU CODE FESTIVAL C++ 동상',
     accent: '#94a3b8',
   },
   {
@@ -68,7 +68,7 @@ export const awards: PortfolioItem[] = [
     period: '2024',
     tags: ['Curriculum Design', 'AI', 'Frontend'],
     category: 'award',
-    description: '자기 주도 전공 설계 공모전 우수상 수상',
+    description: 'AI-프론트엔드 융합 커리큘럼 직접 설계 · 진로 방향 논리적 기술 · 학생설계융합전공 공모전 우수상',
     accent: '#10b981',
   },
   {
@@ -78,7 +78,7 @@ export const awards: PortfolioItem[] = [
     period: '2024',
     tags: ['QA', 'Bug Hunting', 'Security'],
     category: 'award',
-    description: 'AI 학생지원 시스템 버그 헌팅 대회 우수상 수상',
+    description: 'DevTools 네트워크 분석 + 엣지케이스로 입력값 검증·로직·UI 버그 발굴 · STR 보고서 제출 · 우수상',
     accent: '#ef4444',
   },
   {
@@ -88,7 +88,7 @@ export const awards: PortfolioItem[] = [
     period: '2023',
     tags: ['React Native', 'Team', 'COEX'],
     category: 'award',
-    description: '코엑스 발표 · 14팀 현장 투표 2위 · 우수상',
+    description: '코엑스 14팀 현장 발표 · 직접 행인 홍보로 현장 투표 2위 · 인천대 SW경진대회 우수상',
     accent: '#8b5cf6',
   },
 ];
@@ -106,9 +106,9 @@ export const projects: PortfolioItem[] = [
     category: 'team-project',
     description: '인천대 정보기술대학 학생들을 위한 공식 커뮤니티 SNS.',
     bullets: [
-      '7인 팀 프론트엔드 — 피드·소모임·FCM 알림 구현',
-      'Next.js SSR + TypeScript로 성능 및 타입 안정성 확보',
-      '교내 SNS 개발대회 대상 수상',
+      '7인 팀 · 프론트 2인 리드 — 메인 피드·소모임·게시판·FCM 알림 화면 전담',
+      'Next.js 14 App Router SSR + TypeScript strict 모드 · 팀 작업 중 타입 불일치 버그 3건 사전 차단',
+      '실사용자 50인 피드백 → 스켈레톤 UI 도입 · 대상 수상 · 정보기술대학 전교 배포 완료',
     ],
     links: [
       { type: 'github', url: 'https://github.com/CodIN-INU', label: 'GitHub 저장소' },
@@ -128,9 +128,9 @@ export const projects: PortfolioItem[] = [
     category: 'team-project',
     description: '가족 간 일상을 공유하고 친목을 다지는 모바일 앱.',
     bullets: [
-      '1학년 때 프론트엔드 단독 개발, COEX 발표',
-      'GPT API로 매일 가족 대화 질문 자동 생성',
-      'SW경진대회 우수상 수상 (14팀 중 현장 투표 2위)',
+      '4학년 3인 팀에서 1학년 단독 프론트엔드 전담 · COEX 현장 발표',
+      'GPT-3.5 API + 가족 구성 컨텍스트 프롬프트로 매일 자정 맞춤 대화 질문 자동 생성',
+      '코엑스 14팀 현장 투표 2위 · 인천대 정보기술대학 SW경진대회 우수상',
     ],
     links: [
       { type: 'github', url: 'https://github.com/ForOneStep', label: 'GitHub 저장소' },
@@ -147,9 +147,9 @@ export const projects: PortfolioItem[] = [
     category: 'team-project',
     description: '음성·텍스트·표정을 동시에 분석하는 AI 심리 상담 시스템.',
     bullets: [
-      'Three.js + VRM으로 3D 아바타 실시간 감정 반응 구현',
-      'FastAPI + WebSocket으로 AI 분석 결과 스트리밍 수신',
-      '프론트 리드 & 실질적 PM으로 11개월 팀 운영 후 배포 완주',
+      '@pixiv/three-vrm + Three.js로 감정별 표정·눈동자 방향·호흡 리듬 실시간 제어',
+      'FastAPI WebSocket + 지수 백오프 재연결 · DeepFace·SpeechBrain·KLUE-BERT 앙상블 결과 스트리밍',
+      '협업 경험 없는 3인 팀 프론트 리드+PM · 번아웃 팀원 복귀 조율 · 11개월 Vercel 배포 완주',
     ],
     links: [
       { type: 'github', url: 'https://github.com/SooHwanIT/Attune', label: 'GitHub 저장소' },
@@ -168,8 +168,8 @@ export const projects: PortfolioItem[] = [
     category: 'solo-project',
     description: '교내 학식 메뉴를 크롤링해 제공하는 React Native 앱.',
     bullets: [
-      '홈 화면 위젯 구현 — 잠금 해제 없이 오늘 메뉴 즉시 확인',
-      '에브리타임 좋아요 200+, 앱 스토어 100명+ 다운로드',
+      'React Native SharedStorage로 앱 ↔ 위젯 데이터 공유 · 매일 자동 갱신으로 잠금 해제 없이 즉시 확인',
+      '클라이언트 크롤링으로 서버 측 캡차 우회 · 에브리타임 좋아요 200+ · 앱 스토어 100+ 다운로드',
     ],
     // github: 'https://github.com/...',
     size: 'md',
@@ -184,8 +184,8 @@ export const projects: PortfolioItem[] = [
     category: 'solo-project',
     description: '도서관 자리 예약 QR 발급을 30초 → 5초로 단축한 앱.',
     bullets: [
-      '에브리타임 수요조사 후 개발 (니즈 사전 검증)',
-      '홈 화면 위젯에서 앱 실행 없이 QR 즉시 표시',
+      '에브리타임 수요조사로 니즈 사전 검증 후 착수 · 도서관 API 역분석으로 QR 데이터 직접 조회',
+      '홈 화면 위젯에서 앱 실행 없이 QR 즉시 표시 · 기존 30초+ 프로세스를 5초 이내로 단축',
     ],
     // github: 'https://github.com/...',
     size: 'sm',
@@ -200,8 +200,8 @@ export const projects: PortfolioItem[] = [
     category: 'solo-project',
     description: '하루 한 번만 참여하는 타자 연습 랭킹 서비스.',
     bullets: [
-      '한글 조합 중 정확한 타수 측정 로직 직접 구현',
-      '하루 1회 제한 + 실시간 순위판으로 재방문 동기 부여',
+      'keydown 대신 compositionend 이벤트로 한글 자모 조합 중 이중 카운팅 문제 직접 해결',
+      '쿠키 기반 하루 1회 제한 + 참여 즉시 실시간 랭킹 반영 · 탭 이탈 시 타이머 일시정지 엣지케이스 처리',
     ],
     links: [
       { type: 'website', url: 'https://haluta.my', label: '서비스 보기' },
@@ -218,8 +218,8 @@ export const projects: PortfolioItem[] = [
     category: 'solo-project',
     description: '토익 빈출 단어 기반 퀴즈·오답 복습 영단어 학습 웹.',
     bullets: [
-      'Next.js SSR(getStaticProps)로 초기 로딩 성능 개선',
-      '오답 자동 복습 + localStorage 기반 학습 진도 저장',
+      'getStaticProps 빌드 타임 렌더링 + /word/[id] 동적 라우팅으로 SEO 및 페이지 초기 진입 속도 개선',
+      'localStorage 오답 자동 누적 + 복습 큐 · 학습 진도 퍼센티지 트래킹으로 이탈 없이 이어서 학습',
     ],
     links: [
       { type: 'website', url: 'https://etyvoca.cloud/', label: '서비스 보기' },
@@ -237,9 +237,9 @@ export const projects: PortfolioItem[] = [
     category: 'solo-project',
     description: 'MetaMask 지갑 연동 NFT 게임 아이템 마켓플레이스.',
     bullets: [
-      'MetaMask 서명 인증 + ethers.js 스마트 컨트랙트 연동',
-      '트랜잭션 상태(pending → confirmed) UX 처리',
-      'NFT 목록·상세·구매 전 과정 UI 직접 구현',
+      'eth_requestAccounts + personal_sign으로 MetaMask 서명 인증 · ethers.js로 Ethereum testnet 컨트랙트 연동',
+      'idle → pending → confirmed → failed 4단계 트랜잭션 상태 관리 · tx.wait()로 블록 확정 대기 UX 처리',
+      'NFT 목록·상세·구매 전 과정 UI · AWS S3 정적 배포 · YouTube 소개 영상 직접 제작',
     ],
     links: [
       { type: 'website', url: 'https://relia-24qt.vercel.app/', label: '서비스 보기' },
@@ -257,9 +257,9 @@ export const projects: PortfolioItem[] = [
     category: 'solo-project',
     description: '공지사항 앱·멀티 타이머 등 소규모 사이드 프로젝트 모음.',
     bullets: [
-      '교내 공지 키워드 알림 앱 (React Native)',
-      '무제한 독립 타이머 웹 (React)',
-      'React Query · Zustand · PWA 기술 실험',
+      '교내 공지 키워드 구독 + FCM 즉시 알림 앱 (React Native) · 학과·본부·취업지원팀 채널 통합 피드',
+      'useEffect 클린업으로 메모리 누수 없는 무제한 독립 타이머 웹 (React)',
+      'React Query staleTime 캐싱 · Zustand vs Redux 동일 앱 비교 · Service Worker PWA 오프라인 지원 실험',
     ],
     size: 'sm',
     accent: '#94a3b8',
@@ -276,7 +276,7 @@ export const experiences: PortfolioItem[] = [
     tags: ['MLOps', 'Blockchain', 'Research', 'AI 신뢰성'],
     category: 'research',
     description:
-      '"MLOps 환경에서 AI 데이터 및 모델 신뢰성 향상을 위한 블록체인 기술" — 학부생 독립 연구',
+      '"MLOps 환경 AI 데이터·모델 신뢰성 향상을 위한 블록체인 기술" — 학부생 단독 주제 선정·아키텍처 설계·투고',
     accent: '#00e5ff',
   },
   {
@@ -286,7 +286,7 @@ export const experiences: PortfolioItem[] = [
     period: '2025.07 – 2025.12',
     tags: ['Blockchain', 'Distributed System', 'Paper Reading'],
     category: 'research',
-    description: '6개월 학부 연구생 · 논문 리딩 → 연구 주제 탐색 → KSC 투고',
+    description: '6개월 학부 연구생 · 주당 2–3편 논문 리딩 + 매주 발표 세션 → MLOps+블록체인 교차점 발견 → KSC 2025 투고',
     accent: '#8b5cf6',
   },
   {
@@ -297,7 +297,7 @@ export const experiences: PortfolioItem[] = [
     tags: ['React', 'Mentoring', 'Session', 'Community'],
     category: 'activity',
     description:
-      '10인 멘토 · "React Onboarding Session" 3회 발표 · 유니톤 참여',
+      '10인 React 1:1 멘토링 + 2인조 미니 프로젝트 방식 · "React Onboarding Session" 오프·온라인 3회 발표 · GDGoC 유니톤 참여',
     accent: '#10b981',
   },
   {
@@ -307,7 +307,7 @@ export const experiences: PortfolioItem[] = [
     period: '2025',
     tags: ['Hackathon', 'React', 'Team'],
     category: 'activity',
-    description: '구름(goorm) 주관 대학생 연합 해커톤 · 기간 내 서비스 완성 및 발표',
+    description: '구름(goorm) 주관 연합 해커톤 · Mock 데이터 선제작 전략으로 API 의존 없이 기간 내 서비스 완성·발표',
     accent: '#3b82f6',
   },
   {
@@ -318,7 +318,7 @@ export const experiences: PortfolioItem[] = [
     tags: ['Leadership', 'Mentoring', 'Algorithm', 'Network', 'Web Dev'],
     category: 'activity',
     description:
-      '백발백준(팀장) · DevWeb(팀장) · LAN드마크(튜터) · ROOT(멘토) · 공공데이터 분석',
+      '백발백준(팀장) · DevWeb(팀장) · LAN드마크 네트워크(튜터) · ROOT 프론트(멘토) · 공공데이터 분석 · 3년간 5팀 리드',
     accent: '#f59e0b',
   },
   {
@@ -328,7 +328,7 @@ export const experiences: PortfolioItem[] = [
     period: '2023 – 2025',
     tags: ['Hackathon', 'Algorithm', 'Data Analysis'],
     category: 'activity',
-    description: '럭키톤 1기(2023) · 유니톤 1기(2024) · 공공데이터 분석(2024)',
+    description: '럭키톤 1기(2023) 완주 · GDGoC 유니톤 1기(2024) 타교 협업 · 공공데이터 분석(2024) Python·Pandas 실전',
     accent: '#ec4899',
   },
 ];
@@ -342,7 +342,7 @@ export const educationMentoring: PortfolioItem[] = [
     period: '2026.04 – 2026.06',
     tags: ['Teaching', 'Programming', '초·중·고'],
     category: 'education',
-    description: '초·중·고 대상 프로그래밍 강의 · 반복 강의로 성장 곡선 관리',
+    description: '초·중·고 대상 반복 프로그래밍 강의 · 주차별 성장 곡선 파악 후 커리큘럼 맞춤 조정 · 첫 성공 경험 설계 중심',
     accent: '#10b981',
   },
   {
@@ -353,7 +353,7 @@ export const educationMentoring: PortfolioItem[] = [
     tags: ['Python', 'AI 기초', 'Mentoring', '한국장학재단'],
     category: 'education',
     description:
-      '팀장 3회 · 선린인고(모교) · 부천부곡중(2회) · 경주예일고 · 中高생 파이썬·AI 교육',
+      '4회 참여 팀장 3회 · 파이썬 기초 + Google Teachable Machine AI 체험 · 모교 선린인고 포함 4개교 방문',
     accent: '#8b5cf6',
   },
   {
@@ -364,7 +364,7 @@ export const educationMentoring: PortfolioItem[] = [
     tags: ['Career', 'Lecture', 'GPT API', 'AWS S3'],
     category: 'education',
     description:
-      '효성고·작전고·예일고·계양중·북인천여중·북인천중·용현중·제물포여중 · AI 명함 배포 체험 시스템 직접 제작',
+      '8개교 컴퓨터공학 멘토 · GPT API + AWS S3로 AI 명함 웹 배포 체험 시스템 직접 개발 · 수업 1타임 내 배포 전 과정 체험',
     accent: '#f59e0b',
   },
 ];

@@ -5,22 +5,22 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Pretendard', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['"Noto Sans KR"', 'Pretendard', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['"JetBrains Mono"', '"Courier New"', 'monospace'],
       },
       colors: {
         bg: {
-          DEFAULT: '#080810',
-          100: '#0d0d1a',
-          200: '#12122a',
-          300: '#1a1a35',
+          DEFAULT: '#07080e',
+          100: '#0c0d17',
+          200: '#12141f',
+          300: '#181b2a',
         },
         accent: {
-          cyan: '#00e5ff',
-          purple: '#8b5cf6',
-          teal: '#10b981',
-          blue: '#3b82f6',
-          pink: '#ec4899',
+          cyan: '#818cf8',    // calm indigo-400 (was electric #00e5ff)
+          purple: '#c084fc',  // soft purple-400 (was #8b5cf6)
+          teal: '#6ee7b7',
+          blue: '#60a5fa',
+          pink: '#f472b6',
         },
         glass: 'rgba(255,255,255,0.04)',
       },

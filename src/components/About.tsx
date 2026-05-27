@@ -9,7 +9,7 @@ export function About() {
   ];
 
   return (
-    <section id="about" className="py-32 px-6">
+    <section id="about" className="py-20 px-6">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <motion.div
@@ -17,12 +17,11 @@ export function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.7 }}
-          className="mb-16"
+          className="mb-10"
         >
-          <p className="font-mono text-xs text-accent-cyan tracking-[0.3em] mb-3">
-            01 / ABOUT
-          </p>
-          <h2 className="text-4xl md:text-5xl font-bold">소개</h2>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
+            <span className="font-mono font-normal text-accent-cyan mr-3">01</span>소개
+          </h2>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">

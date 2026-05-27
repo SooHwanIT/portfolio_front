@@ -16,28 +16,36 @@ export function Navbar() {
   const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  // Track which section is currently in view based on scroll position
-  useEffect(() => {
     const sectionIds = NAV_ITEMS.map((item) => item.href.slice(1));
+    let rafId: number | null = null;
+
+    // Cache element references once on mount to avoid getElementById on every frame.
+    const sectionEls = sectionIds.map((id) => document.getElementById(id));
 
     const update = () => {
-      const midY = window.scrollY + window.innerHeight * 0.4;
+      rafId = null;
+      const y = window.scrollY;
+      setScrolled(y > 60);
+      const midY = y + window.innerHeight * 0.4;
       let current = '';
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= midY) current = id;
+      for (let i = 0; i < sectionIds.length; i++) {
+        const el = sectionEls[i];
+        if (el && el.offsetTop <= midY) current = sectionIds[i];
       }
       setActiveSection(current);
     };
 
-    window.addEventListener('scroll', update, { passive: true });
+    const onScroll = () => {
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
     update();
-    return () => window.removeEventListener('scroll', update);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const handleNav = (href: string) => {

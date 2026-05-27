@@ -1,17 +1,17 @@
 import { useEffect, useRef } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 
-// Touch / coarse-pointer devices have no custom cursor
 function CursorInner() {
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
   const dotX = useMotionValue(-100);
   const dotY = useMotionValue(-100);
+  const scale = useMotionValue(1);
 
   const springX = useSpring(cursorX, { stiffness: 300, damping: 28, mass: 0.5 });
   const springY = useSpring(cursorY, { stiffness: 300, damping: 28, mass: 0.5 });
+  const springScale = useSpring(scale, { stiffness: 400, damping: 25 });
 
-  const isHoveringRef = useRef(false);
   const cursorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -22,49 +22,43 @@ function CursorInner() {
       dotY.set(e.clientY - 4);
     };
 
-    const handleEnter = () => {
-      isHoveringRef.current = true;
-      if (cursorRef.current) {
-        cursorRef.current.style.transform += ' scale(1.8)';
-        cursorRef.current.style.mixBlendMode = 'normal';
-        cursorRef.current.style.background = 'rgba(0,229,255,0.15)';
-        cursorRef.current.style.border = '1px solid rgba(0,229,255,0.6)';
+    const nearest = (el: EventTarget | null) =>
+      el instanceof Element ? el.closest('a, button, [data-cursor]') : null;
+
+    // Event delegation: single pair of listeners on document covers all current
+    // and future interactable elements without MutationObserver overhead.
+    const handleOver = (e: MouseEvent) => {
+      if (nearest(e.target) && !nearest(e.relatedTarget)) {
+        scale.set(1.8);
+        if (cursorRef.current) {
+          cursorRef.current.style.mixBlendMode = 'normal';
+          cursorRef.current.style.background = 'rgba(0,229,255,0.15)';
+          cursorRef.current.style.border = '1px solid rgba(0,229,255,0.6)';
+        }
       }
     };
 
-    const handleLeave = () => {
-      isHoveringRef.current = false;
-      if (cursorRef.current) {
-        cursorRef.current.style.background = 'transparent';
-        cursorRef.current.style.border = '1.5px solid rgba(255,255,255,0.9)';
-        cursorRef.current.style.mixBlendMode = 'difference';
+    const handleOut = (e: MouseEvent) => {
+      if (nearest(e.target) && !nearest(e.relatedTarget)) {
+        scale.set(1);
+        if (cursorRef.current) {
+          cursorRef.current.style.background = 'transparent';
+          cursorRef.current.style.border = '1.5px solid rgba(255,255,255,0.9)';
+          cursorRef.current.style.mixBlendMode = 'difference';
+        }
       }
     };
 
-    window.addEventListener('mousemove', moveCursor);
-
-    const interactables = document.querySelectorAll('a, button, [data-cursor]');
-    interactables.forEach((el) => {
-      el.addEventListener('mouseenter', handleEnter);
-      el.addEventListener('mouseleave', handleLeave);
-    });
-
-    const observer = new MutationObserver(() => {
-      const els = document.querySelectorAll('a, button, [data-cursor]');
-      els.forEach((el) => {
-        el.removeEventListener('mouseenter', handleEnter);
-        el.removeEventListener('mouseleave', handleLeave);
-        el.addEventListener('mouseenter', handleEnter);
-        el.addEventListener('mouseleave', handleLeave);
-      });
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener('mousemove', moveCursor, { passive: true });
+    document.addEventListener('mouseover', handleOver);
+    document.addEventListener('mouseout', handleOut);
 
     return () => {
       window.removeEventListener('mousemove', moveCursor);
-      observer.disconnect();
+      document.removeEventListener('mouseover', handleOver);
+      document.removeEventListener('mouseout', handleOut);
     };
-  }, [cursorX, cursorY, dotX, dotY]);
+  }, [cursorX, cursorY, dotX, dotY, scale]);
 
   return (
     <>
@@ -75,6 +69,7 @@ function CursorInner() {
         style={{
           x: springX,
           y: springY,
+          scale: springScale,
           mixBlendMode: 'difference',
           transition: 'background 0.2s, border 0.2s',
         }}
