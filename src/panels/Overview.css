@@ -1,0 +1,150 @@
+/* 한 장 보기 — 스크롤되는 단일 문서. 모든 클래스는 ov- 접두사. */
+.ov {
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--bg);
+}
+.ov-bar {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 16px 56px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.ov-bar-r { display: flex; gap: 8px; }
+.ov-btn {
+  font-family: var(--mono); font-size: 15px; letter-spacing: .02em;
+  color: var(--fg-2); border: 1px solid var(--line-2); padding: 6px 12px;
+}
+.ov-btn:hover { color: var(--fg); border-color: var(--fg-3); }
+.ov-btn kbd { font: inherit; color: var(--fg-3); margin-left: 6px; }
+
+.ov-doc {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 40px 56px 96px;
+}
+
+/* 재단선 · 컬러바 — 인화된 최종본이라는 표시. 화면에서는 아주 옅게, 인쇄에서는 또렷하게 */
+.ov-doc { position: relative; }
+.ov-mark { position: absolute; width: 14px; height: 14px; border: 0 solid var(--line-2); pointer-events: none; }
+.ov-mark.tl { left: 20px; top: 14px; border-left-width: 1px; border-top-width: 1px; }
+.ov-mark.tr { right: 20px; top: 14px; border-right-width: 1px; border-top-width: 1px; }
+.ov-mark.bl { left: 20px; bottom: 60px; border-left-width: 1px; border-bottom-width: 1px; }
+.ov-mark.br { right: 20px; bottom: 60px; border-right-width: 1px; border-bottom-width: 1px; }
+.ov-cbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+.ov-cbar-steps { display: flex; gap: 1px; border: 1px solid var(--line-2); }
+.ov-cbar-steps i { display: block; width: 18px; height: 10px; background: rgb(calc(255 * var(--v)) calc(255 * var(--v)) calc(255 * var(--v))); }
+.ov-cbar-steps i.ac { background: var(--accent); }
+.ov-cbar-txt { font-family: var(--mono); font-size: 15px; letter-spacing: .1em; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+
+/* 머리 */
+.ov-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line-2); }
+.ov-head h1 { font-size: 40px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+.ov-role { margin-top: 8px; font-size: 17px; color: var(--fg-2); }
+.ov-contact { display: grid; gap: 4px; text-align: right; font-family: var(--mono); font-size: 15px; color: var(--fg-3); }
+.ov-contact a:hover { color: var(--fg); }
+
+.ov-high { display: grid; border-bottom: 1px solid var(--line-2); }
+.ov-high li { display: flex; flex-direction: column; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.ov-high li:last-child { border-bottom: 0; }
+.ov-high b { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+.ov-high span { font-size: 17px; color: var(--fg-2); }
+
+/* 섹션 */
+.ov-sec { margin-top: 44px; }
+.ov-sec h2 { display: flex; align-items: baseline; gap: 12px; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; padding-bottom: 12px; border-bottom: 1px solid var(--line-2); }
+.ov-sec h2 .no { font-family: var(--mono); font-size: 15px; color: var(--accent); }
+.ov-sub { font-family: var(--mono); font-size: 15px; letter-spacing: .06em; color: var(--fg-3); margin-top: 18px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+
+.ov-list { display: grid; }
+.ov-row { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.ov-row-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.ov-row-title { font-size: 21px; font-weight: 700; letter-spacing: -0.015em; }
+.ov-row-period { margin-left: auto; font-family: var(--mono); font-size: 15px; color: var(--fg-3); white-space: nowrap; }
+.ov-row-sub { margin-top: 4px; font-size: 16px; color: var(--fg-3); }
+.ov-award { font-family: var(--mono); font-size: 15px; color: var(--accent); border: 1px solid var(--accent); padding: 1px 6px; border-radius: 3px; }
+.ov-prize { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; min-width: 64px; }
+.ov-prize.top { color: var(--accent); }
+.ov-points { margin-top: 8px; display: grid; gap: 4px; }
+.ov-points li { position: relative; padding-left: 14px; font-size: 17px; line-height: 1.55; color: var(--fg-2); word-break: keep-all; }
+.ov-points li::before { content: ''; position: absolute; left: 0; top: 12px; width: 6px; height: 1px; background: var(--fg-3); }
+.ov-links { margin-top: 8px; display: flex; gap: 14px; font-family: var(--mono); font-size: 15px; color: var(--fg-3); }
+.ov-links a:hover { color: var(--fg); }
+
+.ov-dl { display: grid; margin-top: 4px; }
+.ov-dl-row { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 17px; }
+.ov-dl-row dt { font-family: var(--mono); font-size: 15px; color: var(--fg-3); padding-top: 3px; }
+.ov-dl-row dd { color: var(--fg-2); }
+.ov-tag { margin-top: 20px; font-size: 16px; color: var(--fg-3); }
+
+@media (max-width: 760px) {
+  .ov-bar, .ov-doc { padding-left: 20px; padding-right: 20px; }
+  .ov-head { flex-direction: column; align-items: flex-start; }
+  .ov-contact { text-align: left; }
+}
+
+/* 인쇄: 흰 종이, 검은 글씨, 버튼 숨김 */
+/* 좁은 화면: 한 장 보기가 사이트 전체가 된다. 여백·머리글만 세로로 다시 짠다. */
+.ov-bar-note { font-family: var(--mono); font-size: 15px; color: var(--fg-3); letter-spacing: .02em; }
+@media (max-width: 960px) {
+  .ov-bar { padding: 12px 16px; flex-wrap: wrap; gap: 4px 12px; }
+  .ov-doc { padding: 24px 16px 64px; }
+  .ov-mark { display: none; }
+  .ov-cbar { margin-bottom: 20px; }
+  .ov-cbar-txt { display: none; }
+  .ov-head { flex-direction: column; align-items: flex-start; gap: 14px; padding-bottom: 16px; }
+  .ov-head h1 { font-size: 34px; }
+  .ov-role { font-size: 16px; }
+  .ov-contact { text-align: left; }
+  .ov-high b { font-size: 22px; }
+  .ov-high span { font-size: 16px; }
+  .ov-sec { margin-top: 36px; }
+  .ov-sec h2 { font-size: 24px; }
+  .ov-row-title { font-size: 19px; }
+  .ov-row-period { margin-left: 0; width: 100%; order: 3; }
+  .ov-points li { font-size: 16px; }
+  .ov-links { flex-wrap: wrap; }
+}
+
+@media print {
+  :root { --bg: #fff; --bg-2: #fff; --bg-3: #f2f2f2; --line: #d9d9d9; --line-2: #bdbdbd; --fg: #111; --fg-2: #333; --fg-3: #666; --accent: #6b7a00; }
+  .ov { height: auto; overflow: visible; }
+  .ov-bar { display: none; }
+  .ov-doc { max-width: none; padding: 0; }
+  .ov-mark { border-color: #000; }
+  .ov-mark.tl, .ov-mark.tr { top: -6px; }
+  .ov-mark.bl, .ov-mark.br { bottom: -6px; }
+  .ov-mark.tl, .ov-mark.bl { left: -6px; }
+  .ov-mark.tr, .ov-mark.br { right: -6px; }
+  .ov-cbar-steps { border-color: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ov-sec { break-inside: avoid-page; }
+  .ov-row { break-inside: avoid; }
+  a { color: inherit; }
+}
+
+/* 역량 지도 */
+.ov-caps { display: grid; }
+.ov-caps li { display: grid; grid-template-columns: 110px 1fr; gap: 2px 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.ov-caps b { font-size: 16px; font-weight: 600; color: var(--fg); grid-row: span 2; }
+.ov-caps .t { font-size: 16px; color: var(--fg); }
+.ov-caps .r { font-size: 15px; color: var(--fg-3); }
+.ov-row-layers { font-size: 15px; font-weight: 600; color: var(--accent); margin-top: 4px; }
+@media (max-width: 960px) {
+  .ov-caps li { grid-template-columns: 1fr; }
+  .ov-caps b { grid-row: auto; }
+}
+@media print {
+  .ov-row-layers { color: inherit; }
+}
+
+/* 정체성 한 줄 */
+.ov-tag { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-top: 8px; color: var(--fg); word-break: keep-all; }
+.ov-tag em { font-style: normal; color: var(--accent); }
+@media print { .ov-tag em { color: inherit; } }
+
+/* 대표 프로젝트 화면 컷 — 가로로 넘겨 보기, 세로 화면 앱은 좁게 */
+.ov-shots { display: flex; gap: 8px; margin-top: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+.ov-shots img { flex: none; height: 200px; width: auto; max-width: 85%; object-fit: contain; background: var(--bg-2); border: 1px solid var(--line); scroll-snap-align: start; }
+.ov-shots.portrait img { height: 260px; }
+@media print { .ov-shots { display: none; } }

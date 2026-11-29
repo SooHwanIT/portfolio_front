@@ -1,0 +1,51 @@
+/* ── 암실 — 램프 명암 · 필름 그레인 · 필름 가장자리 · 소리 토글 ────────
+   본문 글자·구조는 건드리지 않는다. 무대(.stage) 위에 겹치는 층과 사진 위의 질감만. */
+
+/* 1. 램프: 커서 쪽이 밝고 반대쪽이 어두워진다. 각도·세기는 Stage 가 CSS 변수로 넣는다. */
+.stage-lamp {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: linear-gradient(var(--lamp-angle, 180deg), transparent 42%, rgba(0, 0, 0, var(--lamp-dark, .12)) 100%);
+}
+
+/* 2. 그레인: 스크린샷을 흐리게 해서 뺐다(2026-11). */
+.rs-fig-img, .tc-cell { position: relative; }
+
+/* 3. 필름 가장자리: 무대 위쪽에 프레임 번호와 구멍. 현재 컷은 강조색. */
+.film-edge {
+  position: absolute; left: 56px; right: 56px; top: 18px; height: 12px; z-index: 2;
+  display: flex; align-items: center; gap: 10px; pointer-events: none;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--fg-3);
+  font-variant-numeric: tabular-nums;
+  mask-image: linear-gradient(to right, black 85%, transparent);
+  -webkit-mask-image: linear-gradient(to right, black 85%, transparent);
+  overflow: hidden;
+}
+.film-edge .fe-row { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.film-edge .fe-no { opacity: .9; }
+.film-edge .fe-no.on { color: var(--accent); }
+.film-edge .fe-holes { display: flex; gap: 6px; }
+.film-edge .fe-holes i { display: block; width: 7px; height: 5px; border: 1px solid var(--line-2); }
+.film-edge .fe-holes.on i { border-color: var(--fg-3); }
+
+/* 4. 노광 선: 전환 때 무대를 가로지르는 1px 빛의 선. 지나간 쪽으로 짧게 빛이 번진다(56px, 평면). */
+.stage-sweep {
+  position: absolute; top: 0; bottom: 0; width: 56px; z-index: 4; pointer-events: none;
+}
+.stage-sweep.fwd { border-left: 1px solid var(--accent); background: linear-gradient(to right, rgba(232, 255, 71, .11), transparent 70%); }
+.stage-sweep.back { border-right: 1px solid var(--accent); background: linear-gradient(to left, rgba(232, 255, 71, .11), transparent 70%); }
+
+/* 5. 프레임 카운터: 숫자 한 칸이 창 안에서 굴러 바뀐다 */
+.stage-counter { position: relative; display: inline-block; width: 2.1ch; height: 1.4em; overflow: hidden; vertical-align: bottom; }
+.stage-counter b { position: absolute; left: 0; top: 0; line-height: 1.4em; }
+
+/* 6. 소리 토글 — 사이드바 힌트 줄 */
+.side-sound {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 15px; color: var(--fg-3); padding: 0; text-align: left;
+}
+.side-sound:hover { color: var(--fg); }
+.side-sound .key { color: var(--fg-2); }
+.side-sound.on { color: var(--fg-2); }
+.side-sound .sw { display: inline-block; width: 7px; height: 7px; border: 1px solid currentColor; }
+.side-sound.on .sw { background: var(--accent); border-color: var(--accent); }
+

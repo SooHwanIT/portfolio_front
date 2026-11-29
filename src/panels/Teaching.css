@@ -1,0 +1,140 @@
+/* ── 05 교육·멘토링 — LESSON PLAN (수업 계획서) ─────── */
+.tc {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  gap: clamp(12px, 2.1vh, 18px);
+  height: 100%;
+  min-height: 0;
+}
+.tc > * { min-height: 0; min-width: 0; }
+
+/* 1. periods ─────────────────────────────────────────── */
+.tc-periods {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(12px, 2vh, 18px);
+}
+.tc-col {
+  padding: 0 22px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.tc-col:first-child { padding-left: 0; }
+.tc-col + .tc-col { border-left: 1px solid var(--line); }
+
+.tc-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: clamp(8px, 1.4vh, 12px);
+}
+.tc-head .eyebrow { margin-bottom: 0; color: var(--accent); white-space: nowrap; }
+.tc-head .tc-tally-n { display: none; }
+.tc-period {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 15px;
+  color: var(--fg-3);
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+
+.tc-title { font-size: clamp(19.5px, 1.95vh, 22px); font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+.tc-sub { font-size: 16px; color: var(--fg-3); margin-top: 3px; }
+
+.tc-dl {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: clamp(6px, 1.1vh, 10px) 12px;
+  margin-top: clamp(8px, 1.3vh, 12px);
+  padding-top: clamp(8px, 1.3vh, 12px);
+  border-top: 1px solid var(--line);
+  align-items: baseline;
+}
+.tc-dl dt { font-family: var(--mono); font-size: 15px; color: var(--fg-3); letter-spacing: .04em; }
+.tc-dl dd { font-size: 17px; color: var(--fg-2); line-height: 1.5; min-width: 0; }
+.tc-sub-line { font-size: 15.5px; color: var(--fg-3); margin-top: 3px; }
+
+/* tally (正) */
+.tc-tally { display: inline-flex; align-items: flex-end; gap: 8px; height: 14px; }
+.tc-tally-g { position: relative; display: flex; gap: 3px; height: 14px; }
+.tc-tally-g i {
+  display: block;
+  width: 1px;
+  height: 14px;
+  background: var(--fg-2);
+  transform-origin: bottom center;
+}
+.tc-tally-g i.x {
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  height: 18px;
+  background: var(--accent);
+  transform-origin: center;
+}
+.tc-tally-n { font-family: var(--mono); font-size: 15px; color: var(--fg-2); letter-spacing: .02em; }
+
+/* 2. photo strip ────────────────────────────────────── */
+.tc-strip { display: block; }
+.tc-strip-frames {
+  display: grid;
+  grid-template-columns: 1.4fr 1.4fr 1.2fr;
+  gap: 1px;
+  height: clamp(110px, 17vh, 210px);
+  background: var(--line);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.tc-cell { position: relative; overflow: hidden; background: var(--bg-2); min-width: 0; }
+.tc-cell img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tc-caps { display: grid; grid-template-columns: 1.4fr 1.4fr 1.2fr; gap: 1px; margin-top: 5px; }
+.tc-cap {
+  font-family: var(--mono);
+  font-size: 15px;
+  color: var(--fg-3);
+  letter-spacing: .02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tc-cap .i { color: var(--fg-2); margin-right: 8px; }
+
+/* 3. line of the day ────────────────────────────────── */
+.tc-line {
+  display: grid;
+  grid-template-columns: 2px 1fr;
+  gap: 16px;
+  min-height: clamp(52px, 7vh, 60px);
+}
+.tc-line-bar { background: var(--accent); height: 100%; }
+.tc-line-body { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.tc-line-body .eyebrow { margin-bottom: 6px; }
+.tc-line-slot { position: relative; min-height: calc(15px * 1.5 * 2); }
+.tc-line-text {
+  font-size: 19.5px;
+  line-height: 1.5;
+  color: var(--fg);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 960px) {
+  .tc { height: auto; }
+  .tc-periods { grid-template-columns: 1fr; }
+  .tc-col { padding: 0; }
+  .tc-col + .tc-col { border-left: 0; border-top: 1px solid var(--line); padding-top: 16px; margin-top: 16px; }
+  .tc-strip-frames, .tc-caps { grid-template-columns: 1fr; height: auto; }
+  .tc-cell { height: 200px; }
+}

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" font-family="'Pretendard Variable', Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#979ca6"/></marker></defs>
+<rect width="1200" height="675" fill="#141519"/>
+<text x="70" y="64" fill="#ececec" font-size="28" font-weight="700">LLM 은 두 곳만, 나머지는 코드가 판단</text>
+<text x="70" y="98" fill="#979ca6" font-size="18">주문 확정 · 취소/반품 판단 · 상담원 연결 · 검색 · 검증 · 보안은 결정론 코드 — 같은 질문엔 같은 답</text>
+<g>
+<rect x="70" y="170" width="250" height="92" rx="6" fill="#141519" stroke="#33363f" stroke-width="1.5"/>
+<text x="195" y="210" text-anchor="middle" fill="#ececec" font-size="21" font-weight="600">입력 가드</text>
+<text x="195" y="238" text-anchor="middle" fill="#979ca6" font-size="16">남의 주문 · 인젝션 차단</text>
+</g>
+<g>
+<rect x="360" y="170" width="250" height="92" rx="6" fill="rgba(232,255,71,0.08)" stroke="#e8ff47" stroke-width="2"/>
+<text x="485" y="210" text-anchor="middle" fill="#ececec" font-size="21" font-weight="600">의도 분류</text>
+<text x="485" y="238" text-anchor="middle" fill="#c4c7ce" font-size="16">LLM · json_schema enum</text>
+</g>
+<g>
+<rect x="650" y="170" width="250" height="92" rx="6" fill="#141519" stroke="#33363f" stroke-width="1.5"/>
+<text x="775" y="210" text-anchor="middle" fill="#ececec" font-size="21" font-weight="600">대상 주문 확정 · 조회</text>
+<text x="775" y="238" text-anchor="middle" fill="#979ca6" font-size="16">도구 호출은 코드가</text>
+</g>
+<g>
+<rect x="940" y="170" width="250" height="92" rx="6" fill="#141519" stroke="#33363f" stroke-width="1.5"/>
+<text x="1065" y="210" text-anchor="middle" fill="#ececec" font-size="21" font-weight="600">업무 규칙</text>
+<text x="1065" y="238" text-anchor="middle" fill="#979ca6" font-size="16">취소 · 반품 · 환불 · 연결</text>
+</g>
+<line x1="320" y1="216" x2="356" y2="216" stroke="#979ca6" stroke-width="1.5" marker-end="url(#a)"/><line x1="610" y1="216" x2="646" y2="216" stroke="#979ca6" stroke-width="1.5" marker-end="url(#a)"/><line x1="900" y1="216" x2="936" y2="216" stroke="#979ca6" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M1065,262 V312 H1065" stroke="#979ca6" stroke-width="1.5" fill="none"/>
+<line x1="1065" y1="262" x2="1065" y2="376" stroke="#979ca6" stroke-width="1.5" marker-end="url(#a)"/>
+<g>
+<rect x="940" y="380" width="250" height="92" rx="6" fill="#141519" stroke="#33363f" stroke-width="1.5"/>
+<text x="1065" y="420" text-anchor="middle" fill="#ececec" font-size="21" font-weight="600">정책 검색</text>
+<text x="1065" y="448" text-anchor="middle" fill="#979ca6" font-size="16">BM25 형태소 + bge-m3 (RRF)</text>
+</g>
+<g>
+<rect x="650" y="380" width="250" height="92" rx="6" fill="rgba(232,255,71,0.08)" stroke="#e8ff47" stroke-width="2"/>
+<text x="775" y="420" text-anchor="middle" fill="#ececec" font-size="21" font-weight="600">답변 작성</text>
+<text x="775" y="448" text-anchor="middle" fill="#c4c7ce" font-size="16">LLM · 필수 사실만 전달</text>
+</g>
+<g>
+<rect x="360" y="380" width="250" height="92" rx="6" fill="#141519" stroke="#33363f" stroke-width="1.5"/>
+<text x="485" y="420" text-anchor="middle" fill="#ececec" font-size="21" font-weight="600">사실 검증 · 출력 가드</text>
+<text x="485" y="448" text-anchor="middle" fill="#979ca6" font-size="16">누락은 템플릿 보정</text>
+</g>
+<g>
+<rect x="70" y="380" width="250" height="92" rx="6" fill="#141519" stroke="#33363f" stroke-width="1.5"/>
+<text x="195" y="420" text-anchor="middle" fill="#ececec" font-size="21" font-weight="600">응답</text>
+<text x="195" y="448" text-anchor="middle" fill="#979ca6" font-size="16">막히면 고정 응답 · LLM 0회</text>
+</g>
+<line x1="940" y1="426" x2="904" y2="426" stroke="#979ca6" stroke-width="1.5" marker-end="url(#a)"/><line x1="650" y1="426" x2="614" y2="426" stroke="#979ca6" stroke-width="1.5" marker-end="url(#a)"/><line x1="360" y1="426" x2="324" y2="426" stroke="#979ca6" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="70" x2="1130" y1="560" y2="560" stroke="#262931"/>
+<rect x="70" y="590" width="22" height="22" rx="4" fill="rgba(232,255,71,0.08)" stroke="#e8ff47" stroke-width="2"/><text x="104" y="608" fill="#c4c7ce" font-size="18">LLM 호출</text>
+<rect x="240" y="590" width="22" height="22" rx="4" fill="#141519" stroke="#33363f" stroke-width="1.5"/><text x="274" y="608" fill="#c4c7ce" font-size="18">코드</text>
+<text x="1130" y="608" text-anchor="end" fill="#979ca6" font-size="18">평균 LLM 호출 1.7회(v23) · 보안 · 예외셋 19/19</text>
+</svg>

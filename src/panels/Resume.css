@@ -1,0 +1,79 @@
+/* ── 이력서 — 화면: 어두운 바탕 위 종이 한 장 / 인쇄: A4, 흰 바탕 검은 글자 ── */
+.rv { min-height: 100vh; background: var(--bg); padding: 24px 16px 64px; }
+.rv-bar { max-width: 210mm; margin: 0 auto 16px; display: flex; gap: 8px; justify-content: flex-end; }
+.rv-btn { font-size: 15px; padding: 8px 14px; border: 1px solid var(--line-2); color: var(--fg-2); border-radius: 3px; }
+.rv-btn:hover { color: var(--fg); border-color: var(--fg-3); }
+.rv-btn.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 600; }
+.rv-btn kbd { font-family: var(--mono); font-size: 13px; margin-left: 6px; opacity: .7; }
+
+.rv-paper {
+  --ink: #111;
+  --ink-2: #333;
+  --ink-3: #666;
+  --rule: #d6d6d6;
+  max-width: 210mm; margin: 0 auto; background: #fff; color: var(--ink);
+  padding: 16mm 15mm; font-size: 10.5pt; line-height: 1.5;
+  word-break: keep-all;
+}
+.rv-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+.rv-head h1 { font-size: 24pt; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.rv-role { font-size: 12pt; font-weight: 600; color: var(--ink-2); margin-top: 4px; }
+.rv-line { font-size: 13pt; font-weight: 700; margin-top: 6px; }
+.rv-ai { font-size: 9.5pt; color: var(--ink-2); margin-top: 2px; padding-left: 11px; }
+.rv-ai b { font-weight: 700; color: var(--ink); margin-right: 6px; }
+.rv-contact { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; font-size: 9.5pt; color: var(--ink-2); text-align: right; }
+
+.rv-summary { margin: 10px 0 4px; display: grid; gap: 2px; }
+.rv-summary li { font-size: 11pt; font-weight: 600; padding-left: 12px; position: relative; }
+.rv-summary li::before { content: ''; position: absolute; left: 0; top: .7em; width: 5px; height: 5px; background: var(--ink); }
+
+.rv-sec { margin-top: 12px; }
+.rv-sec h2 { font-size: 11pt; font-weight: 800; letter-spacing: .02em; padding-bottom: 3px; border-bottom: 1px solid var(--rule); margin: 10px 0 6px; }
+.rv-sec > h2:first-child { margin-top: 0; }
+.rv-sec ul { display: grid; gap: 1px; }
+.rv-sec li { padding-left: 11px; position: relative; color: var(--ink-2); }
+.rv-sec li::before { content: '–'; position: absolute; left: 0; color: var(--ink-3); }
+
+.rv-proj { margin-bottom: 8px; break-inside: avoid; }
+.rv-proj-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.rv-proj-h h3 { font-size: 11pt; font-weight: 700; }
+.rv-period { font-size: 9.5pt; color: var(--ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rv-proj-m { font-size: 9.5pt; color: var(--ink-3); margin: 1px 0 3px; }
+
+.rv-others { display: grid; gap: 1px; font-size: 9.5pt; color: var(--ink-2); padding-top: 4px; border-top: 1px dashed var(--rule); }
+.rv-others b { color: var(--ink); font-weight: 700; margin-right: 6px; }
+
+.rv-awards { width: 100%; border-collapse: collapse; font-size: 10pt; }
+.rv-awards td { padding: 2px 6px 2px 0; border-bottom: 1px solid #eee; vertical-align: baseline; }
+.rv-awards .y { width: 40px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.rv-awards .p { width: 56px; font-weight: 700; text-align: right; }
+.rv-awards .s { width: 40px; color: var(--ink-3); text-align: right; font-size: 9pt; }
+
+.rv-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; break-inside: avoid; }
+.rv-two li { font-size: 9.5pt; }
+.rv-skills { display: grid; gap: 2px; font-size: 9.5pt; }
+.rv-skills div { display: grid; grid-template-columns: 62px 1fr; gap: 6px; }
+.rv-skills dt { font-weight: 700; }
+.rv-skills dd { color: var(--ink-2); }
+
+@media (max-width: 760px) {
+  .rv { padding: 12px 0 40px; }
+  .rv-bar { padding: 0 16px; }
+  .rv-paper { padding: 20px 16px; font-size: 14px; }
+  .rv-head { flex-direction: column; align-items: flex-start; }
+  .rv-contact { align-items: flex-start; text-align: left; }
+  .rv-two { grid-template-columns: 1fr; }
+  .rv-proj-h { flex-direction: column; gap: 0; }
+}
+
+@media print {
+  /* 여백은 종이(@page)에 — 둘째 쪽도 위아래 여백이 생긴다 */
+  @page { size: A4; margin: 13mm 14mm; }
+  html, body { background: #fff !important; }
+  .rv { padding: 0; background: #fff; min-height: 0; }
+  .rv-bar { display: none; }
+  .rv-paper { max-width: none; width: auto; padding: 0; }
+  .rv-sec h2 { break-after: avoid; }
+  .rv-awards tr, .rv-sec li, .rv-others > div { break-inside: avoid; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

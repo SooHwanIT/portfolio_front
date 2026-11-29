@@ -1,134 +1,129 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ModalProvider } from './context/ModalContext';
-import { useLenis } from './hooks/useLenis';
-import { CustomCursor } from './components/CustomCursor';
-import { Navbar } from './components/Navbar';
-import { HeroSection } from './components/HeroSection';
-import { About } from './components/About';
-import { TechStack } from './components/TechStack';
-import { Awards } from './components/Awards';
-import { BentoGrid } from './components/BentoGrid';
-import { Timeline } from './components/Timeline';
-import { Education } from './components/Education';
-import { PhotoGallery } from './components/PhotoGallery';
-import { Footer } from './components/Footer';
-import { Modal } from './components/Modal';
-import SectionGlowPulse from './components/SectionGlowPulse';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { NavContext, type Nav } from './nav';
+import { preloadTabImages } from './preload';
+import { sections, type SectionId } from './data';
+import { Overview } from './panels/Overview';
+import { Resume } from './panels/Resume';
+import { play } from './darkroom/sound';
+import './darkroom/darkroom.css';
 
-// ─── Section glow wrapper ─────────────────────────────────────────────────────
-function WithGlow({ children, color }: { children: React.ReactNode; color: string }) {
-  return (
-    <div className="relative">
-      <SectionGlowPulse color={color} />
-      {children}
-    </div>
-  );
+// 좁은 화면(휴대폰·태블릿 세로)에서는 3D 무대 대신 한 장 보기를 그대로 내보낸다.
+// 사이드바가 들어갈 자리가 없고, 전환 효과는 터치 기기에서 의미가 없다.
+// 탭 화면은 1240×700 이상에서만 넘치지 않는다 — 그보다 작은 노트북 · 태블릿도 한 장 보기로
+const MOBILE_Q = '(max-width: 1239px), (max-height: 699px)';
+
+// 넓은 화면 덩어리(framer-motion · 탭 패널)는 따로 받는다. 넓은 화면이면 첫 렌더 전에 바로 받기 시작한다.
+const loadDesktop = () => import('./Desktop');
+if (typeof window !== 'undefined' && !window.matchMedia(MOBILE_Q).matches) void loadDesktop();
+const Desktop = lazy(loadDesktop);
+function useMobile() {
+  const [m, setM] = useState(() => typeof window !== 'undefined' && window.matchMedia(MOBILE_Q).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(MOBILE_Q);
+    const on = () => setM(mq.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+  return m;
 }
 
-// ─── Help Button ─────────────────────────────────────────────────────────────
-function HelpButton() {
-  const [show, setShow] = useState(false);
-
-  return (
-    <div className="fixed bottom-6 right-6 z-[90]">
-      <AnimatePresence>
-        {show && (
-          <motion.div
-            initial={{ opacity: 0, y: 8, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.96 }}
-            transition={{ duration: 0.2 }}
-            className="absolute bottom-12 right-0 w-60 p-4 rounded-xl"
-            style={{
-              background: 'rgba(12,13,22,0.97)',
-              border: '1px solid rgba(255,255,255,0.09)',
-              boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
-            }}
-          >
-            <p className="font-bold text-white/90 mb-2.5 text-sm">사이트 이용 방법</p>
-            <ul className="space-y-2 text-white/55 text-xs leading-relaxed">
-              <li>• 카드를 <strong className="text-white/75">클릭</strong>하면 상세 내용이 열립니다</li>
-              <li>• <strong className="text-white/75">ESC</strong> 또는 배경 클릭으로 닫습니다</li>
-              <li>• 상단 네비게이션으로 섹션 이동 가능합니다</li>
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
-      <button
-        data-cursor
-        onMouseEnter={() => setShow(true)}
-        onMouseLeave={() => setShow(false)}
-        onClick={() => setShow((v) => !v)}
-        className="w-9 h-9 rounded-full flex items-center justify-center font-mono text-sm font-semibold transition-all duration-150 hover:scale-110"
-        style={{
-          background: 'rgba(255,255,255,0.06)',
-          border: '1px solid rgba(255,255,255,0.12)',
-          color: 'rgba(255,255,255,0.45)',
-        }}
-        aria-label="사이트 이용 방법"
-      >
-        ?
-      </button>
-    </div>
-  );
-}
-
-// ─── Section separator ────────────────────────────────────────────────────────
-function Divider() {
-  return (
-    <div className="max-w-7xl mx-auto px-6">
-      <div
-        className="h-px w-full"
-        style={{
-          background:
-            'linear-gradient(to right, transparent, rgba(255,255,255,0.06) 30%, rgba(255,255,255,0.06) 70%, transparent)',
-        }}
-      />
-    </div>
-  );
-}
-
-// ─── Inner App (needs to be inside ModalProvider) ────────────────────────────
-function PortfolioApp() {
-  useLenis();
-
-  return (
-    <div className="noise-bg min-h-screen bg-bg text-white">
-      {/* Fixed UI */}
-      <CustomCursor />
-      <Navbar />
-      <Modal />
-      <HelpButton />
-
-      {/* Sections */}
-      <main>
-        <HeroSection />
-        <WithGlow color="rgba(110,231,183,1)"><About /></WithGlow>
-        <Divider />
-        <WithGlow color="rgba(96,165,250,1)"><TechStack /></WithGlow>
-        <Divider />
-        <WithGlow color="rgba(244,114,182,1)"><Awards /></WithGlow>
-        <Divider />
-        <WithGlow color="rgba(192,132,252,1)"><BentoGrid /></WithGlow>
-        <Divider />
-        <WithGlow color="rgba(129,140,248,1)"><Timeline /></WithGlow>
-        <Divider />
-        <WithGlow color="rgba(110,231,183,1)"><Education /></WithGlow>
-        <Divider />
-        <WithGlow color="rgba(192,132,252,1)"><PhotoGallery /></WithGlow>
-      </main>
-
-      <Footer />
-    </div>
-  );
-}
-
-// ─── Root ─────────────────────────────────────────────────────────────────────
 export default function App() {
+  const [index, setIndex] = useState(0);
+  const [dir, setDir] = useState(1);
+  // 한 장 보기(인쇄용) 모드. ?view=all 로 열면 바로 이 모드 — 인쇄·PDF 링크 공유용
+  const [overview, setOverview] = useState(() => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('view') === 'all');
+  // 이력서(A4) 모드 — ?view=resume 로 바로 열 수 있다(이력서 링크 공유용)
+  const [resumeOpen, setResumeOpen] = useState(() => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('view') === 'resume');
+  const mobile = useMobile();
+  const lock = useRef(0);
+
+  const go = useCallback(
+    (next: number) => {
+      if (next < 0 || next >= sections.length || next === index) return;
+      setDir(next > index ? 1 : -1);
+      setIndex(next);
+      play('shutter');
+    },
+    [index],
+  );
+
+  // 넓은 화면: 첫 화면이 다 뜬 뒤 다른 탭의 사진을 미리 받아 둔다(탭을 열 때 사진이 늦게 뜨지 않게)
+  useEffect(() => {
+    if (mobile) return;
+    const run = () => preloadTabImages();
+    if (document.readyState === 'complete') run();
+    else window.addEventListener('load', run, { once: true });
+    return () => window.removeEventListener('load', run);
+  }, [mobile]);
+
+  // 이력서 PDF: 한 장 보기를 연 뒤 화면이 그려지면 인쇄 창(PDF로 저장)을 띄운다
+  const printPdf = useCallback(() => {
+    setResumeOpen(true);
+    window.setTimeout(() => window.print(), 300);
+  }, []);
+
+  // 역량 지도 → 근거 프로젝트로 이동
+  const [focusProject, setFocusProject] = useState<string | null>(null);
+  const nav = useMemo<Nav>(
+    () => ({
+      focusProject,
+      open: (section, project) => {
+        setFocusProject(project ?? null);
+        go(sections.findIndex((s) => s.id === section));
+      },
+    }),
+    [focusProject, go],
+  );
+
+  // 휠: 스크롤 대신 섹션 전환 (한 번에 한 칸, 700ms 잠금 — 전환 0.55초 + 여유)
+  useEffect(() => {
+    if (resumeOpen) return; // 이력서는 자체 Esc 처리
+    if (overview) {
+      const onKey = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') setOverview(false);
+      };
+      window.addEventListener('keydown', onKey);
+      return () => window.removeEventListener('keydown', onKey);
+    }
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) < 24) return;
+      const now = Date.now();
+      if (now < lock.current) return;
+      lock.current = now + 700;
+      go(index + (e.deltaY > 0 ? 1 : -1));
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown') go(index + 1);
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') go(index - 1);
+      else if (/^[1-5]$/.test(e.key)) go(Number(e.key) - 1);
+      else if (e.key === '0') setOverview(true);
+    };
+    window.addEventListener('wheel', onWheel, { passive: true });
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [index, go, overview, resumeOpen]);
+
+  const current: SectionId = sections[index].id;
+
+  if (resumeOpen) return <Resume onClose={() => { setResumeOpen(false); if (location.search) history.replaceState(null, '', location.pathname); }} />;
+  if (mobile) return <Overview mobile />;
+  if (overview) return <Overview onClose={() => setOverview(false)} />;
+
   return (
-    <ModalProvider>
-      <PortfolioApp />
-    </ModalProvider>
+    <NavContext.Provider value={nav}>
+      <Suspense fallback={<div className="app-loading" />}>
+        <Desktop
+          current={current}
+          index={index}
+          dir={dir}
+          onSelect={(id) => { setFocusProject(null); go(sections.findIndex((s) => s.id === id)); }}
+          onOverview={() => setOverview(true)}
+          onPdf={printPdf}
+        />
+      </Suspense>
+    </NavContext.Provider>
   );
 }
