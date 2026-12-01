@@ -3,6 +3,7 @@ import { NavContext, type Nav } from './nav';
 import { preloadTabImages } from './preload';
 import { sections, type SectionId } from './data';
 import { Overview } from './panels/Overview';
+import { MobileGallery } from './panels/MobileGallery';
 import { Resume } from './panels/Resume';
 import { play } from './darkroom/sound';
 import './darkroom/darkroom.css';
@@ -109,7 +110,7 @@ export default function App() {
   const current: SectionId = sections[index].id;
 
   if (resumeOpen) return <Resume onClose={() => { setResumeOpen(false); if (location.search) history.replaceState(null, '', location.pathname); }} />;
-  if (mobile) return <Overview mobile />;
+  if (mobile) return <MobileGallery />;
   if (overview) return <Overview onClose={() => setOverview(false)} />;
 
   return (

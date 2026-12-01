@@ -1,0 +1,63 @@
+/* 휴대폰 — 기본 정보 + 앱 목록. 모든 클래스는 mg- 접두사. */
+.mg { min-height: 100vh; overflow-x: clip; background: var(--bg); padding: 28px 0 64px; }
+
+.mg-head { padding: 0 16px 20px; }
+.mg-head h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+.mg-tag { margin-top: 8px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; word-break: keep-all; }
+.mg-tag em { font-style: normal; color: var(--accent); }
+.mg-edu { margin-top: 6px; font-size: 15px; color: var(--fg-3); }
+.mg-contact { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.mg-contact a {
+  font-family: var(--mono); font-size: 15px; color: var(--fg-2);
+  border: 1px solid var(--line-2); padding: 6px 10px;
+}
+.mg-contact a.mg-cv { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+
+.mg-list { display: grid; grid-template-columns: minmax(0, 1fr); }
+.mg-app { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.mg-app-head, .mg-sum, .mg-link { margin-left: 16px; margin-right: 16px; }
+.mg-app-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.mg-app-head h2 { font-size: 21px; font-weight: 700; letter-spacing: -0.015em; }
+.mg-award { font-family: var(--mono); font-size: 15px; color: var(--accent); border: 1px solid var(--accent); padding: 1px 6px; border-radius: 3px; }
+.mg-sum { margin-top: 4px; font-size: 16px; color: var(--fg-3); word-break: keep-all; }
+
+/* 화면 컷 — 가로로 넘겨 보기. 첫 장은 왼쪽 여백에 맞추고 오른쪽 끝까지 흐른다 */
+.mg-shots {
+  display: flex; gap: 8px; margin-top: 14px;
+  padding: 0 16px; scroll-padding: 0 16px;
+  overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.mg-shots::-webkit-scrollbar { display: none; }
+.mg-shots img {
+  flex: none; height: 150px; width: auto; max-width: 80vw; object-fit: contain;
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: 6px;
+  scroll-snap-align: start;
+}
+.mg-shots.portrait img { height: 260px; }
+.mg-link { display: inline-block; margin-top: 10px; font-family: var(--mono); font-size: 15px; color: var(--fg-3); }
+
+@media (min-width: 760px) {
+  .mg { max-width: 920px; margin: 0 auto; }
+  .mg-shots img { height: 200px; }
+  .mg-shots.portrait img { height: 340px; }
+}
+
+/* 위쪽 탭 — 스크롤해도 화면 위에 붙어 있다 */
+.mg-tabs {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; background: var(--bg);
+  border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2);
+}
+.mg-tabs button {
+  flex: 1; padding: 13px 4px 11px; font-size: 15px; font-weight: 600; color: var(--fg-3);
+  border-bottom: 2px solid transparent; white-space: nowrap;
+}
+.mg-tabs button.on { color: var(--fg); border-bottom-color: var(--accent); }
+
+/* 교육 탭 머리 숫자 */
+.mg-tally { display: grid; grid-template-columns: repeat(3, 1fr); padding: 20px 16px; border-bottom: 1px solid var(--line); }
+.mg-tally div { display: grid; gap: 2px; }
+.mg-tally b { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+.mg-tally small { font-size: 15px; font-weight: 600; margin-left: 2px; color: var(--fg-2); }
+.mg-tally span { font-size: 15px; color: var(--fg-3); }
