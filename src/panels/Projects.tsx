@@ -109,31 +109,21 @@ function Sheet({ p, cur, dir, onPick }: { p: Project; cur: number; dir: number; 
       </div>
       <p className="pj-sum">{p.summary}</p>
 
-      {/* 맡은 범위(켜진 것만) · 역할 · 기간 — 한 줄. 기술 이름은 그 아래 옅게 */}
-      <div className="pj-meta">
-        <span className="pj-scope">{p.layers.join(' · ')}</span>
-        <span className="dot">·</span>
-        <span>{p.role}</span>
-        <span className="dot">·</span>
-        <span className="k">{p.period}</span>
-      </div>
-      <div className="pj-stack">{p.stack.join(' · ')}</div>
-
-      {p.story ? (
-        // 평가자가 보는 순서: 문제 → 해결 → 결과
-        <dl className="pj-story">
-          <dt>문제</dt><dd>{p.story.problem}</dd>
-          <dt>해결</dt><dd>{p.story.solution}</dd>
-          <dt>결과</dt><dd className="r">{p.story.result}</dd>
-        </dl>
-      ) : (
-        <ul className="points pj-points">
-          {p.points.map((pt) => <li key={pt}>{pt}</li>)}
-        </ul>
-      )}
-      {p.ai && (
-        <p className="pj-ai"><b>AI 활용</b>{p.ai}</p>
-      )}
+      {/* 평가자가 먼저 찾는 것: 무슨 역할로, 무엇을 직접 했고, 어떤 결과가 났는가 */}
+      <dl className="pj-duty">
+        <dt>역할</dt>
+        <dd className="role">{p.role}<span className="k">{p.period}</span></dd>
+        <dt>직접 한 일</dt>
+        <dd>
+          <ul className="points">
+            {(p.duties ?? p.points).map((d) => <li key={d}>{d}</li>)}
+          </ul>
+        </dd>
+        {p.result && (<><dt>결과</dt><dd className="r">{p.result}</dd></>)}
+        {p.ai && (<><dt>AI 활용</dt><dd className="ai">{p.ai}</dd></>)}
+        <dt>기술</dt>
+        <dd className="st">{p.stack.join(' · ')}</dd>
+      </dl>
 
       {p.links && (
         <div className="pj-links">

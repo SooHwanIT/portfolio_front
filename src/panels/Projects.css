@@ -51,25 +51,7 @@
 .pj-title h2 { font-size: clamp(30px, 2.1vw, 34px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap; }
 .pj-award { font-family: var(--mono); font-size: 15px; color: var(--accent); border: 1px solid var(--accent); padding: 2px 7px; border-radius: 3px; white-space: nowrap; }
 .pj-sum { color: var(--fg-2); font-size: 18.5px; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* 맡은 범위는 강조색 글자로, 기술 이름은 옅은 한 줄로 */
-.pj-scope { color: var(--accent); font-weight: 600; }
-.pj-stack { font-family: var(--mono); font-size: 15px; color: var(--fg-3); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pj-ai { margin-top: clamp(6px, 1vh, 10px); font-size: 15.5px; line-height: 1.5; color: var(--fg-2); }
-.pj-ai b { font-weight: 600; color: var(--fg); margin-right: 10px; }
-
-/* 2. 메타 한 줄 + 포인트 + 링크 */
-.pj-meta {
-  display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; overflow: hidden;
-  margin-top: clamp(8px, 1.4vh, 14px); padding: 8px 0;
-  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-  font-size: 15.5px; color: var(--fg-2); white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-.pj-meta .k { color: var(--fg-3); }
-.pj-meta .dot { color: var(--fg-3); }
-.pj-meta .tags { flex-wrap: nowrap; }
-.pj-points { margin-top: clamp(8px, 1.4vh, 12px); gap: 5px; }
-.pj-points li { font-size: 17px; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 2. 링크 */
 .pj-links { display: flex; gap: 16px; margin-top: clamp(8px, 1.3vh, 12px); }
 
 /* 3. 프레임 */
@@ -141,8 +123,8 @@
 }
 .pj-cap .sep { margin: 0 6px; }
 
-@media (max-height: 640px) {
-  .pj-thumb, .pj-thumb.empty { height: 56px; }
+@media (max-height: 760px) {
+  .pj-thumb, .pj-thumb.empty { height: 44px; }
 }
 @media (max-width: 960px) {
   .pj { grid-template-columns: 1fr; }
@@ -153,7 +135,6 @@
   .pj-cut { max-height: 24vh !important; }
   .pj-cut-fit { height: 24vh; }
   .pj-cut-portrait { height: 28vh; max-height: none !important; }
-  .pj-points li { font-size: 17px; line-height: 1.5; }
   .pj-sum { font-size: 17px; }
 }
 @media (max-height: 760px) {
@@ -171,15 +152,21 @@
   .pj-row:not(.featured) { padding-top: 3px; padding-bottom: 3px; }
 }
 
-/* 대표 프로젝트 과정 세 줄: 문제 → 해결 → 결과 */
-.pj-story {
-  display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 5px 12px; align-items: baseline;
-  margin-top: clamp(8px, 1.4vh, 12px);
+/* 역할 → 직접 한 일 → 결과 */
+.pj-duty {
+  display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: clamp(5px, 0.9vh, 9px) 12px; align-items: baseline;
+  margin-top: clamp(8px, 1.4vh, 14px); padding-top: clamp(8px, 1.4vh, 14px);
+  border-top: 1px solid var(--line);
 }
-.pj-story dt { font-size: 15px; font-weight: 600; color: var(--fg-3); }
-.pj-story dd { font-size: 16.5px; line-height: 1.45; color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pj-story dd.r { color: var(--fg); }
+.pj-duty dt { font-size: 15px; font-weight: 600; color: var(--fg-3); }
+.pj-duty dd { font-size: 16.5px; line-height: 1.45; color: var(--fg-2); word-break: keep-all; }
+.pj-duty .role { font-size: 17.5px; font-weight: 600; color: var(--accent); }
+.pj-duty .role .k { margin-left: 12px; font-family: var(--mono); font-size: 15px; font-weight: 400; color: var(--fg-3); white-space: nowrap; }
+.pj-duty .points { gap: 3px; }
+.pj-duty .points li { font-size: 17px; line-height: 1.45; color: var(--fg); }
+.pj-duty .ai { font-size: 15.5px; }
+.pj-duty .st { font-size: 15px; color: var(--fg-3); }
 
 /* 한 줄 말줄임 글자의 아래 획이 잘리지 않게 */
-.pj-sum, .pj-stack { line-height: 1.55; }
+.pj-sum { line-height: 1.55; }
 .pj-cap { line-height: 1.6; min-height: 24px; }

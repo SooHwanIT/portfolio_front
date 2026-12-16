@@ -85,7 +85,7 @@ export function Teaching() {
           <dl className="tc-dl">
             <dt>대상</dt>
             <dd>{academy.sub}</dd>
-            <dt>활동</dt>
+            <dt>업무</dt>
             <dd>{academy.points.join(' · ')}</dd>
             <dt>장소</dt>
             <dd>컴세바 프로그래밍 학원</dd>
@@ -103,7 +103,7 @@ export function Teaching() {
           <dl className="tc-dl">
             <dt>대상</dt>
             <dd>중 · 고 캠프 참가 학생</dd>
-            <dt>활동</dt>
+            <dt>업무</dt>
             <dd>{camp.points[0]}</dd>
             <dt>장소</dt>
             <dd>
@@ -124,7 +124,7 @@ export function Teaching() {
           <dl className="tc-dl">
             <dt>대상</dt>
             <dd>인천 중 · 고교 {lectureTally.count}개교</dd>
-            <dt>활동</dt>
+            <dt>업무</dt>
             <dd>{lecture.points.join(' · ')}</dd>
             <dt>장소</dt>
             <dd>

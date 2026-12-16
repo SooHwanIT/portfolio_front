@@ -47,8 +47,8 @@ export function Awards() {
                       <dd>{a.host}</dd>
                     </>
                   )}
-                  <dt>비고</dt>
-                  <dd>{a.note}</dd>
+                  <dt>{a.role ? '역할' : '비고'}</dt>
+                  <dd className={a.role ? 'role' : undefined}>{a.role ?? a.note}</dd>
                 </dl>
                 <ul className="points aw-desc">
                   {a.desc.map((d) => (

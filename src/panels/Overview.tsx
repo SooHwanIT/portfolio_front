@@ -103,6 +103,7 @@ export function Overview({ onClose, mobile = false }: { onClose?: () => void; mo
                   <span className="ov-row-period">{a.year}</span>
                 </div>
                 <div className="ov-row-sub">{a.host ? `${a.host} · ` : ''}{a.note}</div>
+                {a.role && <div className="ov-row-layers">역할 · {a.role}</div>}
                 <ul className="ov-points">{a.desc.map((d) => <li key={d}>{d}</li>)}</ul>
               </li>
             ))}
@@ -196,11 +197,12 @@ function ProjectRow({ p, withShots = false }: { p: (typeof projects)[number]; wi
         {p.award && <span className="ov-award">{p.award}</span>}
         <span className="ov-row-period">{p.period}</span>
       </div>
-      <div className="ov-row-sub">{p.summary} · {p.role} · {p.stack.join(' · ')}</div>
-      <div className="ov-row-layers">맡은 범위 · {p.layers.join(' · ')}</div>
-      {p.story && <div className="ov-row-sub">문제 · {p.story.problem} → 해결 · {p.story.solution}</div>}
+      <div className="ov-row-sub">{p.summary}</div>
+      <div className="ov-row-layers">역할 · {p.role}</div>
+      <ul className="ov-points">{(p.duties ?? p.points).map((d) => <li key={d}>{d}</li>)}</ul>
+      {p.result && <div className="ov-row-result"><b>결과</b>{p.result}</div>}
       {p.ai && <div className="ov-row-sub">AI 활용 · {p.ai}</div>}
-      <ul className="ov-points">{p.points.map((d) => <li key={d}>{d}</li>)}</ul>
+      <div className="ov-row-sub">기술 · {p.stack.join(' · ')}</div>
       {shots.length > 0 && (
         <div className={`ov-shots${p.portrait ? ' portrait' : ''}`}>
           {shots.map((sh) => (

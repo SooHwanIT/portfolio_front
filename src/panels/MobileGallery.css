@@ -21,6 +21,12 @@
 .mg-award { font-family: var(--mono); font-size: 15px; color: var(--accent); border: 1px solid var(--accent); padding: 1px 6px; border-radius: 3px; }
 .mg-sum { margin-top: 4px; font-size: 16px; color: var(--fg-3); word-break: keep-all; }
 
+/* 역할 · 직접 한 일 */
+.mg-role { margin: 10px 16px 0; font-size: 16px; font-weight: 600; color: var(--accent); word-break: keep-all; }
+.mg-duties { margin: 6px 16px 0; display: grid; gap: 4px; }
+.mg-duties li { position: relative; padding-left: 14px; font-size: 16px; line-height: 1.5; color: var(--fg-2); word-break: keep-all; }
+.mg-duties li::before { content: ''; position: absolute; left: 0; top: 12px; width: 6px; height: 1px; background: var(--fg-3); }
+
 /* 화면 컷 — 가로로 넘겨 보기. 첫 장은 왼쪽 여백에 맞추고 오른쪽 끝까지 흐른다 */
 .mg-shots {
   display: flex; gap: 8px; margin-top: 14px;

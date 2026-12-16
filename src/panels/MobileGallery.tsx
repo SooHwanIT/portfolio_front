@@ -4,7 +4,7 @@ import { activities, awards, featuredProjects, otherProjectsInTab, paper, profil
 
 /**
  * 휴대폰 · 작은 화면 — 기본 정보 + 위쪽 탭(프로젝트 · 수상 · 연구·활동 · 교육).
- * 항목마다 이름 · 한 줄 · 사진만. 세부 설명은 넓은 화면 탭과 이력서에 있다.
+ * 프로젝트는 이름 · 한 줄 · 역할 · 직접 한 일 · 사진. 나머지는 이름 · 한 줄 · 사진만.
  */
 const TABS = [
   { id: 'projects', label: '프로젝트' },
@@ -51,7 +51,7 @@ export function MobileGallery() {
         {tab === 'projects' && [...featuredProjects, ...otherProjectsInTab].map((p) => <AppRow key={p.id} p={p} />)}
 
         {tab === 'awards' && awards.map((a) => (
-          <Row key={a.title} title={a.short ?? a.title} badge={a.prize} sub={`${a.year} · ${a.note}`}
+          <Row key={a.title} title={a.short ?? a.title} badge={a.prize} sub={`${a.year} · ${a.role ?? a.note}`}
             shots={a.image ? [{ src: a.image, alt: a.imageCaption ?? a.title }] : []} />
         ))}
 
@@ -115,6 +115,8 @@ function AppRow({ p }: { p: Project }) {
         {p.award && <span className="mg-award">{p.award}</span>}
       </div>
       <p className="mg-sum">{p.summary}</p>
+      <p className="mg-role">{p.role}</p>
+      <ul className="mg-duties">{(p.duties ?? p.points).map((d) => <li key={d}>{d}</li>)}</ul>
       <Shots shots={(p.shots ?? []).map((sh) => ({ src: sh.src, alt: `${p.name} · ${sh.label}` }))} portrait={p.portrait} />
       {link && <a className="mg-link" href={link.url} target="_blank" rel="noreferrer">{link.label} ↗</a>}
     </li>

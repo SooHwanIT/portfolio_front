@@ -29,13 +29,13 @@ export const resume = {
   summary: [
     'LLM 상담 에이전트 정답률 10% → 86% · 진로캠프 캡스톤 1등',
     '서버 · 앱 · 출시 1인 운영: 야파(AI 다인 대화 서버), 하루타(Express · Postgres · CI)',
-    '팀 프론트엔드 리드: CodiN 전교 배포(대상), Attune 11개월(인기상)',
+    '팀 리더: SafeScan 7인(해커톤 인기상) · Attune 4인(인기상) / 프론트엔드 리드: CodiN 전교 배포(대상)',
   ],
   projects: [
     {
       name: '상담 AI 에이전트',
       period: '2026.11',
-      team: '진로캠프 캡스톤 1조 · 1등',
+      team: '3인 · 설계 · 개발 전반 담당 · 업무 분배 · 진로캠프 캡스톤 1등',
       stack: 'Python · qwen2.5-14b · BM25 · bge-m3 · Streamlit',
       bullets: [
         '공개 평가 30문항 정답률 10% → 83–86%: 26개 버전 실측',
@@ -62,27 +62,40 @@ export const resume = {
       ai: '구현은 AI 코딩 에이전트, 게임 진행 구조 · 모델 배치는 직접 설계',
     },
     {
+      name: 'SafeScan · AI 연동 웹 보안 자동 검사 도구',
+      period: '2026.10',
+      team: '7인 · 팀 리더 · 기획 · 핵심 개발 · 해커톤 인기상',
+      stack: 'Node.js · React · MCP · Claude',
+      bullets: [
+        '팀원이 검사 기능을 나눠 만들 수 있는 공통 모듈 구조 · 실행기 · 명령줄 도구 개발',
+        '검사 실행 · 문제 관리 · 기록 비교 대시보드, Claude 연결(MCP)로 AI 수정안 제출',
+        '결과: 1박 2일에 완성, 예제 쇼핑몰에서 검사 7종으로 문제 85건을 38초에 발견',
+      ],
+      link: 'github.com/2026-team-p/safescan',
+    },
+    {
       name: 'CodiN · 인천대 정보기술대학 공식 SNS',
       period: '2025.08 – 2026.06',
       team: '7인 · 프론트엔드 리드',
       stack: 'Next.js · TypeScript · FCM',
       bullets: [
-        '실사용자 50명 피드백 반영 후 정보기술대학 전교 배포',
-        '게시글 로딩 1.5–2초 구간 스켈레톤 UI 처리',
-        'FCM 예약 알림 · 피드 · 게시판 화면',
-        '정보기술대학 SNS 개발대회 대상',
+        '프론트엔드 프로젝트 초기 구성 · 폴더 구조 정리 · 팀원 PR 병합',
+        '메인 · 게시판 · 글쓰기 · 댓글 · 신고 · 마이페이지 화면 개발',
+        '푸시 알림(FCM) 연동, 게시글 로딩 1.5–2초 구간 체감 속도 개선',
+        '결과: 실사용자 50명 피드백 반영 후 정보기술대학 전교 배포, SNS 개발대회 대상',
       ],
       link: 'codin.inu.ac.kr',
     },
     {
       name: 'Attune · 3D 아바타 AI 심리 상담 (졸업작품)',
       period: '2025.07 – 2026.05',
-      team: '4인 · 프론트 전담 · 프로젝트 리드',
+      team: '4인(AI 1 · 백엔드 2 · 프론트엔드 1) · 팀 리더 · 프론트엔드 전담',
       stack: 'React · TypeScript · Three.js(VRM) · WebSocket',
       bullets: [
         '감정 분석 결과로 3D 아바타 표정 · 시선 실시간 제어',
-        '상담 WebSocket 세션 · 인증 · 상담 API 연동, 단위 테스트 13개(vitest)',
-        '11개월 팀 운영: 회의 목표 · 역할 분배, 창의적 종합설계 인기상',
+        '상담 WebSocket 연결 · 재연결 · 세션 관리, 인증 · 상담 API 연동, 단위 테스트 13개(vitest)',
+        '팀 리더: 사용자 흐름 정리 · TDD 도입 · 역할 분배 · 11개월 일정 관리',
+        '결과: 11개월 만에 배포 완료, 창의적 종합설계 인기상',
       ],
       link: 'github.com/SooHwanIT/Attune',
     },
@@ -100,8 +113,8 @@ export const resume = {
     },
   ] as ResumeProject[],
   others: [
-    { name: '인천대 학식 앱', note: 'React Native · 안드로이드 홈 위젯 · 다운로드 100+ · 에브리타임 좋아요 190' },
-    { name: '도서관 QR 위젯', note: 'React Native · 입장 QR 발급 30초 → 5초' },
+    { name: '인천대 학식 앱', note: '1인 기획 · 개발 · 출시 · React Native · 안드로이드 홈 위젯 · 다운로드 100+ · 에브리타임 좋아요 190' },
+    { name: '도서관 QR 위젯', note: '기획 · 앱 개발 · 출시 담당 · React Native · 입장 QR 발급 30초 → 5초' },
     { name: '한걸음', note: 'React Native · GPT API · COEX 14팀 현장 투표 2위 · 콘테SW트 우수상' },
   ],
   awards: [
@@ -115,18 +128,18 @@ export const resume = {
     { year: '2023', name: '정보기술대학 SW 경진대회(콘테SW트) · 한걸음', prize: '우수상', scope: '교내' },
   ],
   research: [
-    'KSC 2025(한국정보과학회) 투고: MLOps 환경 AI 데이터 · 모델 신뢰성 향상을 위한 블록체인',
+    'KSC 2025(한국정보과학회) 학술대회 논문 · 제1저자 · DBpia 등록: MLOps 환경 AI 데이터 · 모델 신뢰성 향상을 위한 블록체인',
     '분산 웹 연구실 학부 연구생 · 2025.07 – 2025.12',
   ],
   activities: [
     'GDG on Campus INU 1 · 2기 프론트엔드 코어: React 멘토링 10명 · 온보딩 세션 발표',
-    '구름톤 유니브 4기(미르미) · 럭키톤 1기 · 유니톤 1기',
+    '구름톤 유니브 4기(미르미): 프론트엔드 담당',
     '교내 스터디 팀장: 백발백준(2023) · DevWeb(2024)',
   ],
   teaching: [
     '한국장학재단 재능봉사 캠프 4회 · 팀장 3회: 중 · 고교 파이썬 기초 · AI 개론',
     '인천 중 · 고교 진로 특강 8개교: AI 명함 생성 · S3 배포 체험 도구, 5분 진로 검사 웹 직접 개발',
-    '컴세바 프로그래밍 학원 강사 · 2026.04 – 06',
+    '컴세바 프로그래밍 학원 강사 · 2026.04 – 06: 파이썬 · C언어 · 엔트리 · 정보처리기능사, 누적 약 30명',
   ],
   skills: [
     { k: '백엔드', v: 'Node.js · Express · Python · Postgres · MongoDB · WebSocket · SSE' },

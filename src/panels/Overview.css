@@ -129,6 +129,8 @@
 .ov-caps b { font-size: 16px; font-weight: 600; color: var(--fg); grid-row: span 2; }
 .ov-caps .t { font-size: 16px; color: var(--fg); }
 .ov-caps .r { font-size: 15px; color: var(--fg-3); }
+.ov-row-result { margin-top: 8px; font-size: 17px; line-height: 1.55; color: var(--fg); word-break: keep-all; }
+.ov-row-result b { margin-right: 10px; font-weight: 600; color: var(--fg-3); }
 .ov-row-layers { font-size: 15px; font-weight: 600; color: var(--accent); margin-top: 4px; }
 @media (max-width: 960px) {
   .ov-caps li { grid-template-columns: 1fr; }

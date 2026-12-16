@@ -1,6 +1,7 @@
 // ─────────────────────────────────────────────────────────────
 // Portfolio data — 최수환
-// 항목마다 "결과(수치·수상·역할) 1줄 + 핵심 기술 1줄"만 남긴다.
+// 프로젝트는 "역할 → 직접 한 일(duties) → 결과(result)" 순서로 읽힌다.
+// duties 에는 본인이 책임진 일만 적는다. 팀 전체가 한 일 · 확인 안 된 일은 적지 않는다.
 // 활동은 지우지 않고, 설명만 줄인다.
 // ─────────────────────────────────────────────────────────────
 
@@ -15,8 +16,8 @@ export const profile = {
   tagline: 'AI와 코드의 역할을 나누는',
   taglineEm: '풀스택 개발자',
   // 소개 탭에는 두 줄짜리만. 긴 소개(intro)는 한 장 보기에 남는다.
-  introShort: '팀 프로젝트는 프론트엔드 리드, 개인 프로젝트는 서버 · AI · 출시까지. 인천대 컴퓨터공학부 · 학점 4.08 / 4.5',
-  intro: '팀 프로젝트: 프론트엔드 리드(CodiN 7인 · Attune 4인). 개인 프로젝트: 상담 AI 에이전트(정답률 10% → 86%), 야파(AI 다인 대화 서버), 하루타 백엔드(Express · Postgres · CI). 연구: MLOps × 블록체인(KSC 2025 투고). 인천대 컴퓨터공학부 · 학점 4.08 / 4.5',
+  introShort: '팀 프로젝트는 팀 리더와 프론트엔드, 개인 프로젝트는 서버 · AI · 출시까지. 인천대 컴퓨터공학부 · 학점 4.08 / 4.5',
+  intro: '팀 프로젝트: 팀 리더(SafeScan 7인 · Attune 4인), 프론트엔드 리드(CodiN 7인). 개인 프로젝트: 상담 AI 에이전트(정답률 10% → 86%), 야파(AI 다인 대화 서버), 하루타 백엔드(Express · Postgres · CI). 연구: MLOps × 블록체인(KSC 2025 제1저자). 인천대 컴퓨터공학부 · 학점 4.08 / 4.5',
   email: 'ghks36912@naver.com',
   location: '인천광역시 연수구',
   github: 'https://github.com/SooHwanIT',
@@ -61,7 +62,7 @@ export const capabilities: { key: Layer; tech: string; refs: CapRef[] }[] = [
     refs: [
       { label: 'CodiN', section: 'projects', project: 'codin' },
       { label: 'Attune', section: 'projects', project: 'attune' },
-      { label: 'etyvoca', section: 'projects', project: 'etyvoca' },
+      { label: 'SafeScan', section: 'projects', project: 'safescan' },
     ],
   },
   {
@@ -122,8 +123,8 @@ export type Project = {
   featured?: boolean; // 먼저 보여줄 프로젝트 — 라벨 없이 목록 앞쪽 그룹 + 큰 글자로만 구분
   layers: Layer[]; // 직접 맡은 범위 — 팀 프로젝트는 실제 맡은 칸만 켠다
   ai?: string; // AI 활용 한 줄 — 제품 안의 AI와 개발 도구로서의 AI를 숨기지 않고 적는다
-  // 대표 프로젝트용 과정 세 줄. 있으면 points 대신 보인다(한 장 보기에는 둘 다).
-  story?: { problem: string; solution: string; result: string };
+  duties?: string[]; // 직접 한 일 2–3개. 있으면 points 대신 보인다. 한 줄 40자 안팎, 동사형 명사로 끝낸다
+  result?: string; // 그 일로 나온 결과 한 줄
 };
 
 export const projects: Project[] = [
@@ -135,25 +136,54 @@ export const projects: Project[] = [
     summary: '이커머스 고객 상담 에이전트 · 진로캠프 캡스톤',
     period: '2026.11',
     kind: '팀',
-    role: '1조 · 구조 설계 · 평가 자동화 · 데모',
+    role: '설계 · 개발 전반 담당, 업무 분배 · 3인 팀',
     layers: ['화면', '서버', 'AI'],
     award: '캡스톤 1등',
     featured: true,
     stack: ['Python', 'qwen2.5-14b', 'BM25 · bge-m3', 'Streamlit'],
+    duties: [
+      'LLM이 할 일과 코드가 할 일을 나누는 전체 구조 설계',
+      '자동 채점 도구와 데모 화면을 만들고 26개 버전의 점수 비교',
+      '개발이 처음인 팀원들에게 자료 분석을 맡기고 필요한 작업 조율',
+    ],
+    result: '정답률 10% → 83–86% · 보안 질문 19/19 통과 · 응답 11.2초 → 5–6초',
     points: [
       '같은 LLM으로 정답률 10% → 83–86% · 보안 · 예외 질문 19/19 통과',
       '한 번에 한 가지씩 바꾸고 30문항 자동 평가 · 26개 버전 기록',
     ],
-    story: {
-      problem: '첫 RAG · 에이전트 상담봇 정답률 10% · 0%, 주문번호 추측 · 폐기 정책 인용',
-      solution: 'LLM 은 의도 분류 · 문장 작성만, 판단 · 검색 · 검증 · 보안은 코드로 옮긴 워크플로',
-      result: '정답률 83–86% · 미승인 문서 노출 0건 · 평균 응답 11.2초 → 5–6초',
-    },
-    ai: '구현은 AI 코딩 에이전트, 실험 채택 · 기각은 측정값으로 직접 판단 · 기각 2건(v15 · v20) 기록',
+    ai: '코드 작성은 AI 코딩 에이전트, 어떤 방법을 쓸지는 점수를 보고 직접 결정',
     links: [{ label: 'GitHub', url: 'https://github.com/SooHwanIT/capstone_team1' }],
     shots: [
       { src: '/projects/agent/score.svg', label: '정답률 변화 · 실측 기록', fit: 'contain' },
       { src: '/projects/agent/arch.svg', label: '구조 · LLM 은 두 곳만', fit: 'contain' },
+    ],
+  },
+  {
+    id: 'safescan',
+    name: 'SafeScan',
+    summary: 'Claude와 연결해 쓰는 웹 보안 자동 검사 도구 · 해커톤',
+    period: '2026.10',
+    kind: '팀',
+    role: '팀 리더 · 기획 · 핵심 개발 · 7인 팀',
+    layers: ['화면', '서버', 'AI'],
+    award: '해커톤 인기상',
+    featured: true,
+    stack: ['Node.js', 'React', 'MCP', 'Claude'],
+    duties: [
+      '팀원이 검사 기능을 각자 만들어 끼울 수 있는 공통 구조 설계 · 개발',
+      '검사 실행부터 발견된 문제 관리까지 한곳에서 하는 대시보드 개발',
+      'Claude가 프로젝트를 읽고 수정안을 제출하도록 연결(MCP)',
+    ],
+    result: '1박 2일에 완성 · 예제 쇼핑몰에서 검사 7종으로 문제 85건을 38초에 발견',
+    points: [
+      '보안 도구 7종을 한 화면에서 실행 · 이슈 관리 · AI 수정안',
+      '1박 2일 해커톤 인기상(Techeer 멘토 평가)',
+    ],
+    links: [{ label: 'GitHub', url: 'https://github.com/2026-team-p/safescan' }],
+    shots: [
+      { src: '/projects/safescan/issues.webp', label: '발견된 문제 관리' },
+      { src: '/projects/safescan/result.webp', label: '검사 결과 · 모듈별 수치' },
+      { src: '/projects/safescan/setup.webp', label: '프로젝트에 맞는 검사 고르기' },
     ],
   },
   {
@@ -164,18 +194,18 @@ export const projects: Project[] = [
     kind: '팀',
     role: '프론트엔드 리드 · 7인 팀',
     layers: ['화면'],
-    // 근거: 수상 항목 desc("로딩 지연을 스켈레톤 UI로 풀어 체감 속도를 개선") · points
-    story: {
-      problem: '게시글 로딩 1.5–2초 동안 빈 화면',
-      solution: '피드 · 게시판 담당, 로딩 구간 스켈레톤 UI',
-      result: '실사용자 50인 피드백 반영 후 전교 배포 · 개발대회 대상',
-    },
     award: '개발대회 대상',
     featured: true,
     stack: ['Next.js', 'TypeScript', 'FCM'],
+    duties: [
+      '프론트엔드 프로젝트 초기 구성, 폴더 구조 정리, 팀원 PR 병합',
+      '메인 · 게시판 · 글쓰기 · 댓글 · 신고 · 마이페이지 화면 개발',
+      '푸시 알림(FCM) 연동, 게시글이 늦게 뜨는 문제의 체감 속도 개선',
+    ],
+    result: '실사용자 50명 피드백 반영 후 정보기술대학 전교 배포 · 대상',
     points: [
       '실사용자 50인 피드백 반영 후 전교 배포',
-      '피드 · 소모임 · 게시판 · 알림 담당 · 스켈레톤 UI로 체감 로딩 개선',
+      '메인 · 게시판 · 댓글 · 신고 · 마이페이지 · 알림 화면 담당',
     ],
     links: [
       { label: 'GitHub', url: 'https://github.com/CodIN-INU' },
@@ -197,11 +227,17 @@ export const projects: Project[] = [
     period: '2025.07 – 2026.05',
     kind: '팀',
     // 원본: 4인(백엔드 2 · 프론트 1 · AI/ML 1). AI 모델은 AI/ML 팀원 담당 → 맡은 범위에서 AI 를 끈다
-    role: '프론트 전담 · 프로젝트 리드 · 4인 팀',
+    role: '팀 리더 · 프론트엔드 전담 · 4인 팀',
     layers: ['화면'],
     award: '창의적 종합설계 인기상',
     featured: true,
     stack: ['React', 'Three.js', 'VRM', 'WebSocket'],
+    duties: [
+      '사용자 흐름 정리, TDD 도입, 역할 분배 등 11개월 일정 관리',
+      'Three.js로 감정에 따라 표정과 시선이 바뀌는 3D 상담사 개발',
+      '상담이 끊기지 않도록 WebSocket 연결 · 재연결과 세션 관리',
+    ],
+    result: '11개월 만에 배포 완료 · 졸업작품 전시회 관람객 투표 인기상',
     points: [
       '감정 분석 결과에 따라 3D 아바타 표정 · 시선이 실시간 반응',
       '11개월 팀 운영 · 배포 완료',
@@ -225,11 +261,16 @@ export const projects: Project[] = [
     summary: '가족 친목 모바일 앱',
     period: '2023',
     kind: '팀',
-    // 원본: 4인(프론트 2 · 백엔드 2), 다른 프론트 팀원이 환경 설정을 못 마쳐 사실상 전담
     role: '프론트엔드 사실상 전담 · 4인 팀 · 1학년',
     layers: ['화면', '앱'],
     award: '콘테SW트 우수상',
     stack: ['React Native', 'GPT API'],
+    duties: [
+      '메인 · 질문과 답변 · 편지 · 앨범 · 가족 퀴즈 화면 개발',
+      'GPT API로 가족 대화 질문을 만드는 기능 연동 (일부 구현)',
+      '개발이 막힌 팀원과 1:1로 대화해 발표 · 홍보로 역할 조정',
+    ],
+    result: 'COEX 14팀 최종 발표 · 현장 투표 2위 · 우수상',
     points: [
       'GPT API로 가족 맞춤 대화 질문 생성 (일부 구현)',
       'COEX 14팀 최종 발표 · 현장 투표 2위 · 우수상',
@@ -252,9 +293,15 @@ export const projects: Project[] = [
     summary: '학식 메뉴 위젯 앱 · 웹',
     period: '2023 – 2026',
     kind: '개인',
-    role: '기획 · 개발 · 출시 (2인 저장소)',
+    role: '1인 · 기획부터 개발, 출시까지',
     layers: ['화면', '앱', '운영'],
     stack: ['React Native', 'Widget', 'Web'],
+    duties: [
+      '휴대폰 홈 화면에서 메뉴를 바로 보는 위젯 개발',
+      '서버 수집이 캡차로 막히자 앱에서 직접 수집하도록 변경',
+      '오늘 메뉴만 기기에 저장해 위젯이 바로 뜨도록 개선',
+    ],
+    result: '앱 출시 · 다운로드 100+ · 에브리타임 좋아요 190',
     points: [
       '에브리타임 좋아요 190 · 다운로드 100+ · 2026.11 앱 · 위젯 · 웹 재정비',
       '홈 위젯으로 잠금 해제 없이 메뉴 확인 · 식당 5곳 주간 식단을 API 하나로',
@@ -274,9 +321,15 @@ export const projects: Project[] = [
     summary: '도서관 입장 QR 위젯 앱',
     period: '2024 – 2026',
     kind: '개인',
-    role: '2인 공동 개발 · 출시',
+    role: '기획 · 앱 개발 · 출시 담당',
     layers: ['앱', '운영'],
     stack: ['React Native', 'Kotlin', 'Widget'],
+    duties: [
+      '도서관 입구에서 불편을 발견하고 에브리타임으로 수요조사',
+      '선배가 만든 QR 생성 코드를 앱과 홈 화면 위젯에 연결해 출시',
+      '2026년 재정비: 끊긴 QR 서버 대신 기기에서 직접 QR 생성',
+    ],
+    result: '도서관 입장 QR 준비 시간 30초 → 5초',
     points: [
       '위젯에서 QR 즉시 표시, 발급 30초 → 5초 · 에브리타임 수요조사로 검증 후 착수',
       '2026.11 재정비: 끊긴 QR API 를 기기 내 생성으로 교체 · 토큰 캐시로 재로그인 제거',
@@ -299,15 +352,17 @@ export const projects: Project[] = [
     kind: '개인',
     role: '1인 · AI 에이전트 운용',
     layers: ['화면', '서버', '앱', '운영'],
-    story: {
-      problem: '앱이 늘수록 검사 · 빌드 · 서명 · 업로드 수작업 반복',
-      solution: '한 줄 출시 도구 · AI 에이전트 작업은 테스트 · CI 통과가 조건',
-      result: '하루타 백엔드(Express · Postgres · JWT) CI 운영 · 실계정 41 · Play 비공개 테스트 4',
-    },
     featured: true,
+    ai: '코드 작성은 AI 코딩 에이전트, 기획 · 출시 기준 · 출시 여부는 직접 결정',
     // 하루타 백엔드 — Express+TS · Postgres · JWT/refresh · rate-limit · vitest+e2e · ci.yml,
     //       voca-halu src/worker.js — Workers AI TTS 3단계 대체 호출 · 엣지 캐시 30일 · Actions 배포
     stack: ['Express · TS', 'Postgres', 'Cloudflare Workers', 'Capacitor'],
+    duties: [
+      '앱 기획부터 Play 출시까지 전 과정 결정 · 운영',
+      '검사 → 빌드 → 서명 → 업로드를 명령 한 줄로 묶은 출시 도구 제작',
+      'AI가 작성한 코드는 테스트를 통과해야만 출시하도록 기준 설정',
+    ],
+    result: '하루타 실계정 41 · 앱 4개 Play 비공개 테스트 · 테스트 5,000+',
     points: [
       '하루타 웹 운영(실계정 41) · 하루이 Windows 배포 · Play 비공개 테스트 4',
       '검사 → 빌드 → 서명 → Play 업로드 한 줄 출시 도구 제작 · 테스트 5,000+',
@@ -334,15 +389,15 @@ export const projects: Project[] = [
     kind: '개인',
     role: '1인 · AI 에이전트 운용',
     layers: ['화면', '서버', 'AI', '앱', '운영'],
-    // 근거: 야파 docs/AI_RESEARCH.md(director 구조), README(게임 10종)
-    story: {
-      problem: 'AI 단독 진행 시 투표 단계에서 멈춤',
-      solution: '규칙 · 차례 · 점수는 서버 코드, AI 는 턴별 지시만',
-      result: 'AI 셋과 마피아 등 게임 10종 · 틀린 문장 교정 → 간격 복습 · Play 비공개 테스트 제출',
-    },
-    ai: '기능별 Gemini 모델 · 지연 시 다음 모델 동시 호출 · 구현은 AI 코딩 에이전트, 진행 구조는 직접 설계',
+    ai: '코드 작성은 AI 코딩 에이전트, 게임 진행 구조와 모델 배치는 직접 설계',
     featured: true,
     stack: ['Gemini', 'Capacitor'],
+    duties: [
+      '게임 규칙 · 차례 · 점수는 서버가 맡고 AI는 대사만 하도록 설계',
+      '기능별로 AI 모델을 나누고, 응답이 늦으면 다음 모델을 호출하도록 구성',
+      '사용자별 AI 비용을 확인하는 관리 화면 기획 · 운영',
+    ],
+    result: '투표 단계에서 멈추던 문제 해결 · 게임 10종 · Play 비공개 테스트 제출',
     points: [
       'AI 셋과 마피아 · 단톡, 진행 규칙은 서버 · AI 는 턴별 지시만',
       '틀린 문장 즉시 교정 → 간격 복습 · Play 비공개 테스트 제출',
@@ -364,6 +419,12 @@ export const projects: Project[] = [
     role: '단독 개발 · 운영',
     layers: ['화면', '운영'],
     stack: ['Next.js'],
+    duties: [
+      '단어 학습 · 퀴즈 · 통계 화면 기획과 개발',
+      '틀린 단어를 자동으로 모아 다시 풀게 하는 복습 기능 개발',
+      '단어 페이지를 미리 만들어 두어 첫 화면 로딩 속도 개선',
+    ],
+    result: '서비스 배포 · 운영 (etyvoca.cloud)',
     points: [
       '정적 생성으로 SEO · 초기 진입 속도 확보',
       '오답 자동 누적 · 복습 큐',
@@ -448,12 +509,12 @@ export const projects: Project[] = [
   },
 ];
 
-/** 대표 프로젝트는 2–4개만(평가자는 적게, 깊게 본다). 이 순서로 맨 앞에 선다. */
-const FEATURED_ORDER = ['agent', 'yappa', 'codin', 'attune'];
+/** 대표 프로젝트는 5개까지만(평가자는 적게, 깊게 본다). 이 순서로 맨 앞에 선다. */
+const FEATURED_ORDER = ['agent', 'safescan', 'attune', 'codin', 'yappa'];
 export const featuredProjects: Project[] = FEATURED_ORDER.map((id) => projects.find((x) => x.id === id)!).filter((x) => x?.featured);
 export const otherProjects: Project[] = projects.filter((x) => !featuredProjects.includes(x));
-// 탭에는 정체성(풀스택 · AI · 출시)과 가까운 것만. Relia · 멀티 타이머 · 기타는 한 장 보기에만 남긴다.
-const TAB_HIDDEN = ['relia', 'timer', 'etc'];
+// 탭에는 정체성(풀스택 · AI · 출시)과 가까운 것만. etyvoca · Relia · 멀티 타이머 · 기타는 한 장 보기에만 남긴다.
+const TAB_HIDDEN = ['etyvoca', 'relia', 'timer', 'etc'];
 export const otherProjectsInTab: Project[] = otherProjects.filter((x) => !TAB_HIDDEN.includes(x.id));
 
 export type Award = {
@@ -463,6 +524,7 @@ export type Award = {
   year: string;
   note: string; // 한 줄 비고 (목록·상세 공통)
   host?: string; // 주최
+  role?: string; // 내가 맡은 일. 확인된 것만 — 없으면 화면에 note 를 대신 보여준다
   desc: string[]; // 상세 설명 2–3줄
   image?: string; // 상장 · 관련 사진
   imageCaption?: string;
@@ -475,7 +537,8 @@ const confirmedAwards: Award[] = [
     title: '인천대 IT 개발 진로캠프 캡스톤',
     short: '진로캠프 캡스톤',
     year: '2026',
-    note: '이커머스 상담 AI 에이전트 · 1조',
+    note: '이커머스 상담 AI 에이전트 · 3인 팀',
+    role: '설계 · 개발 전반 담당, 업무 분배 (3인 팀)',
     desc: [
       '전 팀 같은 LLM(qwen2.5-14b) · 멘토 투표 순위 1등',
       '정답률 10% → 83–86% · 보안 · 예외 질문 19/19 · 26개 버전 측정 기록 공개',
@@ -488,11 +551,12 @@ const confirmedAwards: Award[] = [
     title: 'AI와 맞짱뜨는 밤 해커톤',
     short: 'AI와 맞짱뜨는 밤',
     year: '2026',
-    note: '취창업 해커톤 · 2026.10',
+    note: '보안 자동 검사 도구 SafeScan',
+    role: '팀 리더 · 기획 · 핵심 개발 (7인 팀)',
     host: '한국공학대 창업교육센터 · 인천대 대학일자리플러스센터',
     desc: [
-      '전국 대학생·청년 대상 1박 2일 취창업 해커톤 (시흥 WAVE M HOTEL)',
-      "People's Choice Award · 실리콘밸리 개발자·인사담당 임원 초청 심사",
+      'Claude와 연결해 프로젝트의 보안 문제를 찾고 관리하는 SafeScan 개발',
+      '전국 대학생 · 청년 대상 1박 2일 해커톤 · Techeer 멘토 평가로 수상',
     ],
     image: '/awards/AI와 맞짱뜨는 밤 인기상.webp',
     imageCaption: '시상 사진',
@@ -503,10 +567,11 @@ const confirmedAwards: Award[] = [
     short: '창의적 종합설계 대회',
     year: '2026',
     note: '졸업작품 Attune',
+    role: '팀 리더 · 프론트엔드 전담 (4인 팀)',
     host: '인천대학교',
     desc: [
-      '졸업작품 Attune(멀티모달 AI 심리 상담) · 전시회 관람객 투표 인기상',
-      '감정에 반응하는 3D VRM 아바타 상담 화면 현장 시연',
+      '감정에 반응하는 3D 아바타 상담 화면 개발 · 현장 시연',
+      '11개월간 회의 목표 설정 · 역할 분배 · 관람객 투표로 수상',
     ],
     image: '/projects/attune/어튠 상담 페이지.webp',
     imageCaption: 'Attune 상담 화면',
@@ -517,11 +582,11 @@ const confirmedAwards: Award[] = [
     short: 'CodiN 개발 대회',
     year: '2025',
     note: '프론트엔드 부문 · 7인 팀',
+    role: '프론트엔드 리드 · 메인, 게시판, 알림 담당 (7인 팀)',
     host: '인천대학교 정보기술대학',
     desc: [
-      '정보기술대학 공식 SNS CodiN · 7인 팀 · 프론트엔드 리드',
+      '메인 · 게시판 · 마이페이지 · 알림 화면 개발, 프론트엔드 초기 구성',
       '실사용자 50인 피드백 공모전 통과 후 정보기술대학 전교 배포',
-      '게시글 로딩 1.5–2초 구간 스켈레톤 UI 처리',
     ],
     image: '/awards/정보기술대학 공식 SNS 개발대회 상장.webp',
     imageCaption: '상장',
@@ -532,6 +597,7 @@ const confirmedAwards: Award[] = [
     short: 'INU CODE FESTIVAL',
     year: '2025',
     note: 'C++',
+    role: '개인 참가 · C++ 문제 풀이',
     host: '인천대학교 정보기술대학',
     desc: [
       '정보대 알고리즘 코딩 대회 C++ 부문 동상',
@@ -544,6 +610,7 @@ const confirmedAwards: Award[] = [
     short: '학생설계융합전공 공모전',
     year: '2024',
     note: 'AI · 프론트엔드 융합 커리큘럼 설계',
+    role: '전공 교육과정 설계안 작성',
     host: '인천대학교',
     desc: [
       'AI · 프론트엔드 융합 전공 커리큘럼 직접 설계',
@@ -558,10 +625,11 @@ const confirmedAwards: Award[] = [
     short: 'AI 시스템 버그 찾기 대회',
     year: '2024',
     note: '네트워크 분석 · STR 보고서',
+    role: '버그 탐색 · 재현 절차 보고서 작성',
     host: '인천대학교',
     desc: [
-      '네트워크 요청 분석 · 경계값 입력으로 검증 누락 · 상태 초기화 · 로직 버그 발굴',
-      '버그별 재현 절차(STR) · 실제/기대 동작 · 심각도 보고서',
+      '네트워크 요청을 분석하고 예외 값을 넣어 입력 검증 누락 · 계산 오류 발견',
+      '버그마다 재현 방법 · 실제 동작과 기대 동작 · 심각도를 정리해 제출',
     ],
     image: '/awards/AI 교육지원시스템버그찾기대회 수상판넬.webp',
     imageCaption: '수상 판넬',
@@ -572,6 +640,7 @@ const confirmedAwards: Award[] = [
     short: 'SW 경진대회',
     year: '2023',
     note: '한걸음 팀 · 현장 투표 2위',
+    role: '프론트엔드 사실상 전담 (4인 팀 · 1학년)',
     host: '인천대학교 정보기술대학',
     desc: [
       '가족 친목 앱 "한걸음"으로 1학년 때 4인 팀 프론트엔드를 사실상 전담',
@@ -589,13 +658,14 @@ export type Entry = { title: string; sub: string; period: string; points: string
 
 /** 04 연구·활동 — 논문 1건 + 연구실 한 줄. 허위 메타(Accepted 등)는 넣지 않는다. */
 export const paper = {
-  venue: 'KSC 2025 · 한국정보과학회 · 투고',
+  venue: 'KSC 2025 학술대회 논문 · 제1저자',
   title: 'MLOps 환경에서 AI 데이터 및 모델 신뢰성 향상을 위한 블록체인 기술',
   lab: { name: '분산 웹 연구실 학부 연구생', org: '인천대 정보기술대학', period: '2025.07 – 2025.12' },
   points: [
-    '6개월간 주 2–3편 논문 리딩 · 매주 발표',
-    'MLOps × 블록체인 주제 선정 · 설계 · 투고',
-    '데이터 · 모델 출처와 변경 이력의 블록체인 기록 구조',
+    '주제 선정부터 설계, 구현, 실험, 논문 작성, 포스터 발표까지 담당',
+    '학습 코드나 설정값이 몰래 바뀌면 모델 등록을 자동으로 막는 시스템 구현',
+    '한국정보과학회 학술대회 논문 · DBpia 등록',
+    '6개월간 주 2–3편 논문 읽기 · 매주 발표',
   ],
   figures: [
     { src: '/activities/conference/학회 포스터 이미지.webp', caption: 'KSC 2025 포스터' },
@@ -607,42 +677,42 @@ export const paper = {
 export const activities: Entry[] = [
   {
     title: 'GDG on Campus INU',
-    sub: '1·2기 프론트 코어 멤버',
+    sub: '1·2기 프론트엔드 운영진 · 멘토',
     period: '2024 – 2025',
-    points: ['React 멘토링 10인 · 온보딩 세션 3회 발표'],
+    points: ['React 입문 세션 3회 구성 · 발표, 멘티 10명의 미니 프로젝트 코드 리뷰'],
   },
   {
     title: '교내 스터디 · 튜터링 리드',
-    sub: '5개 팀 · 팀장 3회',
+    sub: '팀장 2회 · 튜터 · 멘토',
     period: '2023 – 2025',
-    points: ['백발백준 · DevWeb 팀장 / LAN드마크 튜터 / ROOT 멘토 / 공공데이터 분석'],
+    points: ['알고리즘(백발백준) · 웹(DevWeb) 스터디 개설과 운영, 네트워크 과목 주 1회 보충 수업'],
   },
   {
-    title: '해커톤',
-    sub: '럭키톤 1기 · 유니톤 1기 · 구름톤 유니브 4기',
-    period: '2023 – 2025',
-    points: ['구름톤: Mock 데이터 선제작으로 기간 내 완성 · 발표'],
+    title: '구름톤 유니브 4기',
+    sub: '대학생 연합 해커톤 · 프론트엔드 담당',
+    period: '2025',
+    points: ['서버 완성 전 임시 데이터로 화면을 먼저 만들고 이후 API 연결'],
   },
 ];
 
 export const teaching: Entry[] = [
   {
     title: '컴세바 프로그래밍 학원 강사',
-    sub: '초 · 중 · 고 프로그래밍',
+    sub: '초 · 중 · 고 학생 누적 약 30명',
     period: '2026.04 – 2026.06',
-    points: ['학생별 성장 속도에 맞춰 커리큘럼 조정'],
+    points: ['파이썬 · C언어 · 엔트리 · 정보처리기능사 수업', '학생별 이해 속도에 맞춰 수업 내용 조정'],
   },
   {
     title: '한국장학재단 재능봉사 캠프',
     sub: '인천대 COHO 팀 · 4회 참여 · 팀장 3회',
     period: '2024 하계 – 2025 동계',
-    points: ['파이썬 기초 · AI 개론, 하루 4–5시간 · 5일', '선린인고 · 부천부곡중 · 경주예일고'],
+    points: ['파이썬 · AI 기초 수업, 팀장으로 수업 준비 · 진행 업무를 멘토별로 분배', '선린인고 · 부천부곡중 · 경주예일고'],
   },
   {
     title: '인천 중·고교 진로 특강 멘토',
     sub: '8개교 컴퓨터공학 멘토',
     period: '2024 – 2025',
-    points: ['AI 명함 생성 · S3 배포 체험 도구 직접 개발', '5분 진로 검사 웹(45문항) 직접 개발'],
+    points: ['자기 명함 웹페이지를 만들고 배포해 보는 수업 도구 개발', '5분 진로 검사 웹(45문항) 개발'],
   },
 ];
 
