@@ -1,10 +1,10 @@
 import './MobileGallery.css';
 import { useRef, useState } from 'react';
-import { activities, awards, featuredProjects, otherProjectsInTab, paper, profile, teaching, teachingExtra, type Project } from '../data';
+import { activities, awards, diagramShots, featuredProjects, otherProjectsInTab, paper, profile, teaching, teachingExtra, type Project } from '../data';
 
 /**
  * 휴대폰 · 작은 화면 — 기본 정보 + 위쪽 탭(프로젝트 · 수상 · 연구·활동 · 교육).
- * 프로젝트는 이름 · 한 줄 · 역할 · 직접 한 일 · 사진. 나머지는 이름 · 한 줄 · 사진만.
+ * 프로젝트는 이름 · 한 줄 · 역할 · 담당 업무 · 사진. 나머지는 이름 · 한 줄 · 사진만.
  */
 const TABS = [
   { id: 'projects', label: '프로젝트' },
@@ -112,11 +112,11 @@ function AppRow({ p }: { p: Project }) {
     <li className="mg-app">
       <div className="mg-app-head">
         <h2>{p.name}</h2>
-        {p.award && <span className="mg-award">{p.award}</span>}
       </div>
       <p className="mg-sum">{p.summary}</p>
       <p className="mg-role">{p.role}</p>
       <ul className="mg-duties">{(p.duties ?? p.points).map((d) => <li key={d}>{d}</li>)}</ul>
+      <Shots shots={diagramShots(p).map((sh) => ({ src: sh.src, alt: `${p.name} · ${sh.label}` }))} />
       <Shots shots={(p.shots ?? []).map((sh) => ({ src: sh.src, alt: `${p.name} · ${sh.label}` }))} portrait={p.portrait} />
       {link && <a className="mg-link" href={link.url} target="_blank" rel="noreferrer">{link.label} ↗</a>}
     </li>

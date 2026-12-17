@@ -55,18 +55,9 @@ export function Overview({ onClose, mobile = false }: { onClose?: () => void; mo
           </div>
         </header>
 
-        <ul className="ov-high">
-          {profile.highlights.map((h) => {
-            const [lead, more] = h.split(' — ');
-            return (
-              <li key={h}><b>{lead}</b>{more && <span>{more}</span>}</li>
-            );
-          })}
-        </ul>
-
         {/* ── 역량 지도 (소개 탭 오른쪽 표와 같은 내용, 근거는 글자로) ── */}
         <section className="ov-sec">
-          <h2><span className="no">01</span>역량 · 근거</h2>
+          <h2><span className="no">01</span>기술 스택</h2>
           <ul className="ov-caps">
             {capabilities.map((c) => (
               <li key={c.key}>
@@ -81,11 +72,11 @@ export function Overview({ onClose, mobile = false }: { onClose?: () => void; mo
         {/* ── 프로젝트 ── */}
         <section className="ov-sec">
           <h2><span className="no">02</span>프로젝트</h2>
-          <h3 className="ov-sub">대표 프로젝트 · {team.length}</h3>
+          <h3 className="ov-sub">주요 프로젝트 · {team.length}</h3>
           <ul className="ov-list">
             {team.map((p) => <ProjectRow key={p.id} p={p} withShots />)}
           </ul>
-          <h3 className="ov-sub">그 밖의 프로젝트 · {solo.length}</h3>
+          <h3 className="ov-sub">기타 프로젝트 · {solo.length}</h3>
           <ul className="ov-list">
             {solo.map((p) => <ProjectRow key={p.id} p={p} />)}
           </ul>
@@ -194,15 +185,14 @@ function ProjectRow({ p, withShots = false }: { p: (typeof projects)[number]; wi
     <li className="ov-row">
       <div className="ov-row-head">
         <span className="ov-row-title">{p.name}</span>
-        {p.award && <span className="ov-award">{p.award}</span>}
         <span className="ov-row-period">{p.period}</span>
       </div>
       <div className="ov-row-sub">{p.summary}</div>
       <div className="ov-row-layers">역할 · {p.role}</div>
       <ul className="ov-points">{(p.duties ?? p.points).map((d) => <li key={d}>{d}</li>)}</ul>
-      {p.result && <div className="ov-row-result"><b>결과</b>{p.result}</div>}
+      {p.result && <div className="ov-row-result"><b>성과</b>{p.result}</div>}
       {p.ai && <div className="ov-row-sub">AI 활용 · {p.ai}</div>}
-      <div className="ov-row-sub">기술 · {p.stack.join(' · ')}</div>
+      <div className="ov-row-sub">기술 스택 · {p.stack.join(' · ')}</div>
       {shots.length > 0 && (
         <div className={`ov-shots${p.portrait ? ' portrait' : ''}`}>
           {shots.map((sh) => (

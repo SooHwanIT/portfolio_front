@@ -1,0 +1,1501 @@
+{
+ "_": "프로젝트 코드와 문서를 읽고 정리한 구조 · 흐름. 노드 · 연결 · 단계는 모두 코드나 문서에 근거가 있다. mine: 팀 프로젝트에서 직접 만든 부분. node tools/diagrams.mjs 로 그린다.",
+ "agent": {
+  "_src": "capstone_team1 — docs/아키텍처_설계.md, systems/workflow.py, core/retrieval.py, core/rules.py, app.py",
+  "arch": {
+   "title": "LLM은 이해 · 문장 생성만, 판단은 코드가",
+   "sub": "같은 14B 모델로 정답률 10% → 83–86%",
+   "columns": [
+    {
+     "name": "Client",
+     "nodes": [
+      {
+       "id": "chat",
+       "t": "Streamlit 상담",
+       "s": "고객 채팅 · 답변 · 처리 결과"
+      },
+      {
+       "id": "view",
+       "t": "파이프라인 뷰",
+       "s": "단계별 트레이스 · 버전 비교"
+      }
+     ]
+    },
+    {
+     "name": "Workflow (코드)",
+     "nodes": [
+      {
+       "id": "guard",
+       "t": "입력 · 출력 가드",
+       "s": "인젝션 · 타인 주문 차단"
+      },
+      {
+       "id": "fetch",
+       "t": "주문 확정 · 조회",
+       "s": "재시도 · 중복 호출 차단"
+      },
+      {
+       "id": "rules",
+       "t": "규칙 엔진",
+       "s": "반품 · 환불 판단, 상담원 연결"
+      },
+      {
+       "id": "verify",
+       "t": "사실 검증",
+       "s": "위험 문장 검출 · 누락 보정"
+      }
+     ]
+    },
+    {
+     "name": "LLM · 검색",
+     "nodes": [
+      {
+       "id": "faq",
+       "t": "FAQ 빠른 경로",
+       "s": "유사도 0.88 이상 즉시 답변"
+      },
+      {
+       "id": "intent",
+       "t": "의도 분류 LLM",
+       "s": "JSON Schema 다중 라벨"
+      },
+      {
+       "id": "search",
+       "t": "하이브리드 검색",
+       "s": "BM25 + bge-m3 · RRF"
+      },
+      {
+       "id": "answer",
+       "t": "답변 생성 LLM",
+       "s": "Qwen2.5-14B · 확정 사실만"
+      }
+     ]
+    },
+    {
+     "name": "Data",
+     "nodes": [
+      {
+       "id": "orders",
+       "t": "주문 · 배송 DB",
+       "s": "주문 · 배송 · 쿠폰 Mock API"
+      },
+      {
+       "id": "kb",
+       "t": "정책 문서 · FAQ",
+       "s": "승인 · 적용 기간 메타 필터"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "from": "chat",
+     "to": "guard",
+     "label": "질문"
+    },
+    {
+     "from": "guard",
+     "to": "faq"
+    },
+    {
+     "from": "guard",
+     "to": "intent",
+     "label": "통과"
+    },
+    {
+     "from": "intent",
+     "to": "fetch",
+     "label": "의도"
+    },
+    {
+     "from": "fetch",
+     "to": "orders",
+     "label": "조회"
+    },
+    {
+     "from": "fetch",
+     "to": "rules"
+    },
+    {
+     "from": "rules",
+     "to": "search",
+     "label": "근거 검색"
+    },
+    {
+     "from": "search",
+     "to": "kb"
+    },
+    {
+     "from": "search",
+     "to": "answer"
+    },
+    {
+     "from": "answer",
+     "to": "verify",
+     "label": "초안"
+    },
+    {
+     "from": "verify",
+     "to": "chat",
+     "label": "답변"
+    },
+    {
+     "from": "verify",
+     "to": "view",
+     "label": "트레이스",
+     "dash": true
+    }
+   ]
+  },
+  "flow": {
+   "title": "문의 한 건이 답변이 되기까지",
+   "who": "쇼핑몰 고객",
+   "steps": [
+    {
+     "t": "문의 입력",
+     "s": "채팅으로 주문 · 배송 · 환불 문의"
+    },
+    {
+     "t": "보안 확인",
+     "s": "입력 가드가 인젝션 · 타인 주문 차단"
+    },
+    {
+     "t": "의도 파악",
+     "s": "LLM이 의도를 다중 라벨로 분류"
+    },
+    {
+     "t": "주문 조회",
+     "s": "대상 주문 확정, 배송 · 쿠폰 조회"
+    },
+    {
+     "t": "정책 판단",
+     "s": "반품 기한 · 환불액 계산, 근거 검색"
+    },
+    {
+     "t": "답변 확인",
+     "s": "사실 검증 · 출력 가드를 거친 답변"
+    }
+   ],
+   "branch": {
+    "at": 4,
+    "label": "예외",
+    "t": "상담원 연결",
+    "s": "긴급 · 예외 11개 유형은 상담원에게 넘김"
+   }
+  }
+ },
+ "safescan": {
+  "_src": "2026-team-p/safescan — src/core/runner.js, registry.js, issues.js, src/server/api.js, jobs.js, src/mcp/index.js, modules/",
+  "arch": {
+   "title": "보안 도구 7종을 플러그인 하나의 규격으로",
+   "sub": "모듈마다 전처리 → 실행 → 후처리 → 검증, AI는 MCP로 연결",
+   "columns": [
+    {
+     "name": "Client",
+     "nodes": [
+      {
+       "id": "cli",
+       "t": "CLI",
+       "s": "scan · issues · bench · new",
+       "mine": true
+      },
+      {
+       "id": "ui",
+       "t": "React 대시보드",
+       "s": "점검 설정 · 실행 로그 · 이슈",
+       "mine": true
+      },
+      {
+       "id": "claude",
+       "t": "Claude Code",
+       "s": "MCP로 연결, 수정안 작성"
+      }
+     ]
+    },
+    {
+     "name": "Server",
+     "nodes": [
+      {
+       "id": "api",
+       "t": "API 서버",
+       "s": "Node.js · REST · SSE",
+       "mine": true
+      },
+      {
+       "id": "jobs",
+       "t": "AI 작업 큐",
+       "s": "추천 · 수정안 작업 관리",
+       "mine": true
+      },
+      {
+       "id": "mcp",
+       "t": "MCP 서버",
+       "s": "stdio · 작업 알림 · 도구",
+       "mine": true
+      }
+     ]
+    },
+    {
+     "name": "Scan Engine",
+     "nodes": [
+      {
+       "id": "registry",
+       "t": "플러그인 레지스트리",
+       "s": "모듈 자동 탐색 · 규격 검증",
+       "mine": true
+      },
+      {
+       "id": "runner",
+       "t": "스캔 엔진",
+       "s": "4단계 실행 · 모듈 격리",
+       "mine": true
+      },
+      {
+       "id": "issues",
+       "t": "이슈 저장소",
+       "s": "이슈 묶기 · 재검사 이력"
+      }
+     ]
+    },
+    {
+     "name": "External",
+     "nodes": [
+      {
+       "id": "tools",
+       "t": "보안 도구 7종",
+       "s": "Semgrep · ZAP · Trivy 등"
+      },
+      {
+       "id": "anthropic",
+       "t": "Claude API",
+       "s": "API 키 사용 시 직접 호출"
+      },
+      {
+       "id": "project",
+       "t": "점검 대상 프로젝트",
+       "s": "결과 · 이슈 파일 저장"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "from": "cli",
+     "to": "runner",
+     "label": "scan"
+    },
+    {
+     "from": "ui",
+     "to": "api",
+     "label": "REST · SSE"
+    },
+    {
+     "from": "api",
+     "to": "runner",
+     "label": "점검 실행"
+    },
+    {
+     "from": "api",
+     "to": "jobs"
+    },
+    {
+     "from": "jobs",
+     "to": "mcp"
+    },
+    {
+     "from": "mcp",
+     "to": "claude",
+     "label": "작업 알림"
+    },
+    {
+     "from": "jobs",
+     "to": "anthropic",
+     "label": "API 키 시",
+     "dash": true
+    },
+    {
+     "from": "runner",
+     "to": "registry"
+    },
+    {
+     "from": "runner",
+     "to": "tools",
+     "label": "도구 실행"
+    },
+    {
+     "from": "runner",
+     "to": "issues"
+    },
+    {
+     "from": "issues",
+     "to": "project",
+     "label": "저장"
+    }
+   ]
+  },
+  "flow": {
+   "title": "점검부터 조치 완료까지",
+   "who": "웹 개발자",
+   "steps": [
+    {
+     "t": "점검 시작",
+     "s": "기술 스택 · 설치된 도구 분석"
+    },
+    {
+     "t": "모듈 선택",
+     "s": "AI · 규칙이 점검 모듈 추천"
+    },
+    {
+     "t": "점검 실행",
+     "s": "모듈별 4단계 실행, 로그 실시간 표시"
+    },
+    {
+     "t": "이슈 확인",
+     "s": "결과를 이슈로 묶어 칸반에 표시"
+    },
+    {
+     "t": "수정안 요청",
+     "s": "Claude가 수정안 생성, 코드 비교"
+    },
+    {
+     "t": "적용 · 재검사",
+     "s": "수정 적용 후 해당 모듈 재검사"
+    },
+    {
+     "t": "조치 완료",
+     "s": "재검사에서 사라지면 완료 처리"
+    }
+   ],
+   "branch": {
+    "at": 4,
+    "label": "예외",
+    "t": "의존성 이슈",
+    "s": "AI 수정 대신 npm audit fix 안내"
+   }
+  }
+ },
+ "attune": {
+  "_src": "SooHwanIT/Attune — src/components/PreCounselModal.tsx, src/pages/counsel/CounselPage.tsx, src/components/Avatar.tsx, src/utils/counselingApi.ts, wsSession.ts. 서버 · AI 열은 프론트가 부르는 API 경로와 소켓 상태 값 기준",
+  "arch": {
+   "title": "입장권으로 연 WebSocket 하나로 상담 끝까지",
+   "sub": "음성 · 영상 전송과 단계별 응답을 한 연결로 처리",
+   "columns": [
+    {
+     "name": "Client (React)",
+     "nodes": [
+      {
+       "id": "prep",
+       "t": "상담 준비",
+       "s": "카메라 · 마이크 점검 · 연결",
+       "mine": true
+      },
+      {
+       "id": "counsel",
+       "t": "상담 화면",
+       "s": "16kHz 음성 · 영상 프레임 전송",
+       "mine": true
+      },
+      {
+       "id": "avatar",
+       "t": "3D 아바타",
+       "s": "Three.js VRM · 표정 · 립싱크",
+       "mine": true
+      },
+      {
+       "id": "record",
+       "t": "상담 리포트",
+       "s": "Recharts 감정 변화 차트",
+       "mine": true
+      }
+     ]
+    },
+    {
+     "name": "Server",
+     "nodes": [
+      {
+       "id": "rest",
+       "t": "REST API",
+       "s": "인증 · 상담 세션 · 리포트"
+      },
+      {
+       "id": "ws",
+       "t": "상담 WebSocket",
+       "s": "입장권 연결 · 단계 상태 전달"
+      }
+     ]
+    },
+    {
+     "name": "AI",
+     "nodes": [
+      {
+       "id": "stt",
+       "t": "음성 인식",
+       "s": "STT 결과 반환"
+      },
+      {
+       "id": "llm",
+       "t": "상담 LLM",
+       "s": "CBT 5단계 응답 · 단계 전환"
+      },
+      {
+       "id": "report",
+       "t": "리포트 생성",
+       "s": "요약 · 감정 변화 · 키워드"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "from": "prep",
+     "to": "rest",
+     "label": "입장권"
+    },
+    {
+     "from": "prep",
+     "to": "ws",
+     "label": "연결"
+    },
+    {
+     "from": "counsel",
+     "to": "ws",
+     "label": "음성 · 영상"
+    },
+    {
+     "from": "ws",
+     "to": "counsel",
+     "label": "답변 · 단계"
+    },
+    {
+     "from": "counsel",
+     "to": "avatar"
+    },
+    {
+     "from": "ws",
+     "to": "stt"
+    },
+    {
+     "from": "stt",
+     "to": "llm",
+     "label": "텍스트"
+    },
+    {
+     "from": "llm",
+     "to": "ws",
+     "label": "답변"
+    },
+    {
+     "from": "ws",
+     "to": "report",
+     "label": "상담 종료"
+    },
+    {
+     "from": "rest",
+     "to": "record",
+     "label": "리포트"
+    }
+   ]
+  },
+  "flow": {
+   "title": "아바타와 5단계 상담, 끝나면 리포트",
+   "who": "마음 관리가 필요한 성인",
+   "steps": [
+    {
+     "t": "로그인",
+     "s": "이메일 로그인 후 상담 메뉴로"
+    },
+    {
+     "t": "사전 질문",
+     "s": "주제 · 기분 · 하고 싶은 말 입력"
+    },
+    {
+     "t": "기기 점검",
+     "s": "카메라 · 마이크 권한과 미리보기"
+    },
+    {
+     "t": "아바타 상담",
+     "s": "말하면 아바타가 자막 · 음성으로 답변"
+    },
+    {
+     "t": "단계 진행",
+     "s": "공감 → 탐색 → 전환 → 계획 → 마무리"
+    },
+    {
+     "t": "리포트 확인",
+     "s": "감정 변화 · 키워드 · 실천 계획"
+    }
+   ],
+   "branch": {
+    "at": 2,
+    "label": "예외",
+    "t": "연결 실패",
+    "s": "8초 안에 연결되지 않으면 오류 안내"
+   }
+  }
+ },
+ "codin": {
+  "_src": "CodIN-INU/front-end (src/shared/api/apiClient.ts, features/auth/api/postLogin.ts, features/mypage/api/postSubscribe.ts, features/comment, ReportModal.tsx), CodIN-INU/codin-backend-repo README · NotificationService.java",
+  "arch": {
+   "title": "Next.js 웹을 앱 WebView에 담고, 알림은 FCM",
+   "sub": "공통 API 클라이언트 · 401이면 토큰 재발급 후 재시도",
+   "columns": [
+    {
+     "name": "Client",
+     "nodes": [
+      {
+       "id": "rn",
+       "t": "앱 (WebView)",
+       "s": "React Native · FCM 수신"
+      },
+      {
+       "id": "web",
+       "t": "Next.js 웹",
+       "s": "App Router · React Query",
+       "mine": true
+      },
+      {
+       "id": "api",
+       "t": "API 클라이언트",
+       "s": "Axios 인터셉터 · 토큰 재발급",
+       "mine": true
+      },
+      {
+       "id": "noti",
+       "t": "알림 연동",
+       "s": "로그인 신호 · 푸시 구독",
+       "mine": true
+      }
+     ]
+    },
+    {
+     "name": "Server",
+     "nodes": [
+      {
+       "id": "auth",
+       "t": "codin-auth",
+       "s": "로그인 · JWT 재발급"
+      },
+      {
+       "id": "core",
+       "t": "codin-core",
+       "s": "Spring Boot · 게시판 · 댓글"
+      },
+      {
+       "id": "lecture",
+       "t": "codin-lecture",
+       "s": "빈 강의실 · 강의 검색"
+      }
+     ]
+    },
+    {
+     "name": "Data",
+     "nodes": [
+      {
+       "id": "mongo",
+       "t": "MongoDB",
+       "s": "게시글 · 댓글 · 알림"
+      },
+      {
+       "id": "redis",
+       "t": "Redis",
+       "s": "토큰 · 캐시"
+      },
+      {
+       "id": "mysql",
+       "t": "MySQL · ES",
+       "s": "강의 데이터 · 검색"
+      }
+     ]
+    },
+    {
+     "name": "External",
+     "nodes": [
+      {
+       "id": "fcm",
+       "t": "Firebase FCM",
+       "s": "푸시 발송"
+      },
+      {
+       "id": "s3",
+       "t": "AWS S3",
+       "s": "게시글 이미지"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "from": "rn",
+     "to": "web",
+     "label": "WebView"
+    },
+    {
+     "from": "web",
+     "to": "api"
+    },
+    {
+     "from": "noti",
+     "to": "rn",
+     "label": "postMessage"
+    },
+    {
+     "from": "api",
+     "to": "auth",
+     "label": "재발급"
+    },
+    {
+     "from": "api",
+     "to": "core",
+     "label": "REST"
+    },
+    {
+     "from": "api",
+     "to": "lecture"
+    },
+    {
+     "from": "noti",
+     "to": "core",
+     "label": "구독"
+    },
+    {
+     "from": "core",
+     "to": "mongo"
+    },
+    {
+     "from": "core",
+     "to": "redis"
+    },
+    {
+     "from": "lecture",
+     "to": "mysql"
+    },
+    {
+     "from": "core",
+     "to": "fcm",
+     "label": "댓글 알림"
+    },
+    {
+     "from": "core",
+     "to": "s3"
+    }
+   ]
+  },
+  "flow": {
+   "title": "글 읽고, 댓글 달고, 알림 받기",
+   "who": "정보기술대학 학생",
+   "steps": [
+    {
+     "t": "로그인",
+     "s": "학번 · 비밀번호 로그인, 토큰 저장"
+    },
+    {
+     "t": "메인 화면",
+     "s": "학과 캘린더 · 빈 강의실 확인"
+    },
+    {
+     "t": "게시판",
+     "s": "카테고리별 글 목록 · 상세 보기"
+    },
+    {
+     "t": "댓글 작성",
+     "s": "익명 여부를 골라 댓글 등록"
+    },
+    {
+     "t": "푸시 알림",
+     "s": "내 글에 댓글이 달리면 FCM 알림"
+    },
+    {
+     "t": "마이페이지",
+     "s": "내 글 · 알림 목록, 푸시 설정"
+    }
+   ],
+   "branch": {
+    "at": 2,
+    "label": "신고",
+    "t": "게시글 신고",
+    "s": "부적절한 글을 신고, 관리자가 검토"
+   }
+  }
+ },
+ "yappa": {
+  "_src": "D:/suhwan_project/yappa — server.js(director, ROUTES, HEDGE_MS, logUsage, costStats), cf/worker.js, lib/growth.js, android-app/capacitor.config.json",
+  "arch": {
+   "title": "게임 진행은 서버 코드, LLM은 대사만",
+   "sub": "기능별 Gemini 모델 분리 · 6초 지연 시 다음 모델 동시 호출",
+   "columns": [
+    {
+     "name": "Client",
+     "nodes": [
+      {
+       "id": "app",
+       "t": "Android 앱",
+       "s": "Capacitor · 웹 화면 로드"
+      },
+      {
+       "id": "web",
+       "t": "모바일 웹",
+       "s": "PWA · 톡 · 파티 · 복습"
+      },
+      {
+       "id": "admin",
+       "t": "관리자 화면",
+       "s": "LLM 비용 대시보드"
+      }
+     ]
+    },
+    {
+     "name": "Cloudflare Workers",
+     "nodes": [
+      {
+       "id": "director",
+       "t": "게임 진행 엔진",
+       "s": "단계 · 투표 · 승패 결정"
+      },
+      {
+       "id": "router",
+       "t": "LLM 라우터",
+       "s": "기능별 모델 · Fallback"
+      },
+      {
+       "id": "learn",
+       "t": "학습 · 선톡",
+       "s": "교정 · 간격 복습 · 푸시"
+      }
+     ]
+    },
+    {
+     "name": "Data",
+     "nodes": [
+      {
+       "id": "events",
+       "t": "사용량 로그",
+       "s": "사용자 · 기능 · 모델별 토큰"
+      },
+      {
+       "id": "rel",
+       "t": "학습 기록",
+       "s": "기억 · 친밀도 · 복습 일정"
+      },
+      {
+       "id": "do",
+       "t": "Durable Object",
+       "s": "SQLite 저장소"
+      }
+     ]
+    },
+    {
+     "name": "Gemini",
+     "nodes": [
+      {
+       "id": "gtext",
+       "t": "Gemini 텍스트",
+       "s": "Flash-Lite · JSON 응답"
+      },
+      {
+       "id": "gemb",
+       "t": "Gemini 임베딩",
+       "s": "기억 검색 · 256차원"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "from": "app",
+     "to": "director",
+     "label": "/api/turn"
+    },
+    {
+     "from": "web",
+     "to": "learn",
+     "label": "톡 · 복습"
+    },
+    {
+     "from": "director",
+     "to": "router",
+     "label": "턴 지시"
+    },
+    {
+     "from": "router",
+     "to": "gtext",
+     "label": "대사 생성"
+    },
+    {
+     "from": "router",
+     "to": "events",
+     "label": "토큰 기록"
+    },
+    {
+     "from": "learn",
+     "to": "rel",
+     "label": "교정 저장"
+    },
+    {
+     "from": "learn",
+     "to": "gemb",
+     "label": "기억 검색"
+    },
+    {
+     "from": "events",
+     "to": "do"
+    },
+    {
+     "from": "rel",
+     "to": "do"
+    },
+    {
+     "from": "admin",
+     "to": "events",
+     "label": "비용 집계"
+    }
+   ]
+  },
+  "flow": {
+   "title": "AI 친구와 놀다 보면 내 실수가 복습이 된다",
+   "who": "영어 학습자",
+   "steps": [
+    {
+     "t": "앱 열기",
+     "s": "홈에서 AI 친구 목록 확인"
+    },
+    {
+     "t": "친구 선톡",
+     "s": "친구가 먼저 말을 걸어 옴 (푸시)"
+    },
+    {
+     "t": "놀이 선택",
+     "s": "1:1 톡 · 단톡방 · 마피아 등"
+    },
+    {
+     "t": "턴 진행",
+     "s": "서버가 단계를 정하고 AI는 대사만"
+    },
+    {
+     "t": "문장 교정",
+     "s": "틀린 문장을 유형별로 교정"
+    },
+    {
+     "t": "간격 복습",
+     "s": "1 → 3 → 7 → 16 → 35일 뒤 다시 쓰기"
+    }
+   ],
+   "branch": {
+    "at": 3,
+    "label": "지연",
+    "t": "Fallback 모델",
+    "s": "6초를 넘기면 다음 모델에 동시 요청"
+   }
+  }
+ },
+ "hangeoleum": {
+  "dir": "hangeoleum",
+  "_src": "ForOneStep/OneStep-client (src/api/index.js, NavigationComponent.js), ForOneStep/OneStep-server (GptService.java, S3Uploader.java, AnswerService.java)",
+  "arch": {
+   "title": "매일 아침 GPT가 가족 맞춤 질문을 만든다",
+   "sub": "앱은 화면 · API 계층, 질문 생성은 서버 스케줄러가 담당",
+   "columns": [
+    {
+     "name": "App (React Native)",
+     "nodes": [
+      {
+       "id": "home",
+       "t": "오늘의 질문",
+       "s": "질문 · 가족 답변 피드",
+       "mine": true
+      },
+      {
+       "id": "letterquiz",
+       "t": "편지 · 퀴즈",
+       "s": "익명 편지함 · 가족 퀴즈",
+       "mine": true
+      },
+      {
+       "id": "album",
+       "t": "앨범",
+       "s": "사진 업로드 · 댓글",
+       "mine": true
+      },
+      {
+       "id": "apilayer",
+       "t": "API 계층",
+       "s": "Axios · Mock 전환",
+       "mine": true
+      }
+     ]
+    },
+    {
+     "name": "Server (Spring Boot)",
+     "nodes": [
+      {
+       "id": "rest",
+       "t": "REST API",
+       "s": "컨트롤러 7종 · Swagger"
+      },
+      {
+       "id": "sched",
+       "t": "질문 스케줄러",
+       "s": "@Scheduled 매일 06시"
+      },
+      {
+       "id": "gptsvc",
+       "t": "질문 생성",
+       "s": "가족 관계 · 키워드 프롬프트"
+      }
+     ]
+    },
+    {
+     "name": "Data · External",
+     "nodes": [
+      {
+       "id": "mysql",
+       "t": "MySQL",
+       "s": "가족 · 질문 · 답변 · 편지"
+      },
+      {
+       "id": "s3",
+       "t": "Amazon S3",
+       "s": "앨범 사진"
+      },
+      {
+       "id": "openai",
+       "t": "OpenAI API",
+       "s": "질문 문장 생성"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "from": "home",
+     "to": "apilayer"
+    },
+    {
+     "from": "letterquiz",
+     "to": "apilayer"
+    },
+    {
+     "from": "album",
+     "to": "apilayer"
+    },
+    {
+     "from": "apilayer",
+     "to": "rest",
+     "label": "HTTP"
+    },
+    {
+     "from": "rest",
+     "to": "mysql",
+     "label": "JPA"
+    },
+    {
+     "from": "rest",
+     "to": "s3",
+     "label": "사진"
+    },
+    {
+     "from": "sched",
+     "to": "gptsvc"
+    },
+    {
+     "from": "gptsvc",
+     "to": "openai",
+     "label": "프롬프트"
+    },
+    {
+     "from": "gptsvc",
+     "to": "mysql",
+     "label": "질문 저장"
+    }
+   ]
+  },
+  "flow": {
+   "title": "질문 하나로 가족 대화를 시작한다",
+   "who": "가족 구성원",
+   "steps": [
+    {
+     "t": "앱 열기",
+     "s": "저장된 계정 · 가족 정보로 바로 입장"
+    },
+    {
+     "t": "오늘의 질문",
+     "s": "아침마다 새 가족 질문 확인"
+    },
+    {
+     "t": "내 답 쓰기",
+     "s": "답변을 작성해 서버에 저장"
+    },
+    {
+     "t": "가족 답 보기",
+     "s": "가족 모두 답하면 답변 공개"
+    },
+    {
+     "t": "퀴즈 · 편지",
+     "s": "가족 퀴즈, 익명 편지 남기기"
+    },
+    {
+     "t": "앨범",
+     "s": "사진을 올리고 댓글로 대화"
+    }
+   ],
+   "branch": {
+    "at": 3,
+    "label": "대기",
+    "t": "아직 답하지 않은 가족",
+    "s": "모두 답할 때까지 답변을 가려 둠"
+   }
+  }
+ },
+ "meal": {
+  "_src": "inu_haksick_native (src/services/fetchAllMealData.ts, widget-task-handler.tsx, MealScreen.tsx), inu_school_meal_web_app (src/app/api/menu/route.ts), inu-dining-menu-api git log",
+  "arch": {
+   "title": "서버 대신 기기가 직접 식단을 가져온다",
+   "sub": "서버 크롤링 차단 이후 앱이 직접 수집 · 하루 단위 캐시",
+   "columns": [
+    {
+     "name": "Client",
+     "nodes": [
+      {
+       "id": "mealscreen",
+       "t": "식단 화면",
+       "s": "React Native · 요일 · 식당 탭"
+      },
+      {
+       "id": "widget",
+       "t": "홈 화면 위젯",
+       "s": "Android Widget"
+      },
+      {
+       "id": "web",
+       "t": "웹 앱",
+       "s": "Next.js 14 · PWA"
+      }
+     ]
+    },
+    {
+     "name": "수집 · 캐시",
+     "nodes": [
+      {
+       "id": "collector",
+       "t": "식단 수집기",
+       "s": "Axios + Cheerio 파싱"
+      },
+      {
+       "id": "handler",
+       "t": "위젯 핸들러",
+       "s": "오늘 식단 · 식당 전환"
+      },
+      {
+       "id": "store",
+       "t": "AsyncStorage",
+       "s": "주간 식단 · 갱신 날짜"
+      },
+      {
+       "id": "nextserver",
+       "t": "Next.js 서버",
+       "s": "ISR 30분 · /api/menu"
+      }
+     ]
+    },
+    {
+     "name": "External",
+     "nodes": [
+      {
+       "id": "inu",
+       "t": "학교 식단 페이지",
+       "s": "식당 5곳 주간 식단"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "from": "mealscreen",
+     "to": "store",
+     "label": "캐시 읽기"
+    },
+    {
+     "from": "mealscreen",
+     "to": "collector",
+     "label": "캐시 없음"
+    },
+    {
+     "from": "collector",
+     "to": "inu",
+     "label": "HTML"
+    },
+    {
+     "from": "collector",
+     "to": "store",
+     "label": "저장"
+    },
+    {
+     "from": "widget",
+     "to": "handler"
+    },
+    {
+     "from": "handler",
+     "to": "store",
+     "label": "오늘 식단"
+    },
+    {
+     "from": "web",
+     "to": "nextserver",
+     "label": "SSR"
+    },
+    {
+     "from": "nextserver",
+     "to": "inu",
+     "label": "HTML"
+    }
+   ]
+  },
+  "flow": {
+   "title": "홈 화면에서 오늘 학식을 바로 본다",
+   "who": "인천대 학생",
+   "steps": [
+    {
+     "t": "위젯 보기",
+     "s": "홈 화면에서 오늘 식단 확인"
+    },
+    {
+     "t": "캐시 확인",
+     "s": "오늘 날짜면 저장된 식단을 바로 표시"
+    },
+    {
+     "t": "식당 전환",
+     "s": "식당 이름을 누르면 전환 · 기억"
+    },
+    {
+     "t": "앱 열기",
+     "s": "메뉴를 누르면 식단 화면으로"
+    },
+    {
+     "t": "주간 식단",
+     "s": "요일 · 식당 탭으로 이번 주 보기"
+    }
+   ],
+   "branch": {
+    "at": 1,
+    "label": "갱신",
+    "t": "날짜가 지났을 때",
+    "s": "학교 페이지를 다시 읽어 캐시 갱신"
+   }
+  }
+ },
+ "libqr": {
+  "dir": "library-qr",
+  "_src": "irum_qr_enter_widget (src/utils/auth.ts, src/utils/qrImage.ts, src/widget-task-handler.tsx), irum_enter(선배 웹앱: 도서관 로그인 · 회원증 호출)",
+  "arch": {
+   "title": "위젯이 네트워크 없이 QR을 바로 띄운다",
+   "sub": "QR 값 · 토큰을 기기에 캐시, QR 이미지는 기기에서 직접 생성",
+   "columns": [
+    {
+     "name": "App",
+     "nodes": [
+      {
+       "id": "login",
+       "t": "로그인",
+       "s": "계정은 기기에만 저장"
+      },
+      {
+       "id": "qrscreen",
+       "t": "QR 화면",
+       "s": "react-native-qrcode-svg"
+      },
+      {
+       "id": "auth",
+       "t": "인증 모듈",
+       "s": "토큰 30분 · QR 24시간 캐시"
+      }
+     ]
+    },
+    {
+     "name": "Home Widget",
+     "nodes": [
+      {
+       "id": "widget",
+       "t": "QR 위젯",
+       "s": "Android Widget"
+      },
+      {
+       "id": "handler",
+       "t": "위젯 핸들러",
+       "s": "캐시 먼저 표시 · 눌러 갱신"
+      },
+      {
+       "id": "png",
+       "t": "QR 이미지 생성",
+       "s": "QR 행렬 → PNG 직접 인코딩"
+      }
+     ]
+    },
+    {
+     "name": "Storage",
+     "nodes": [
+      {
+       "id": "store",
+       "t": "AsyncStorage",
+       "s": "토큰 · QR 값 · 저장 시각"
+      }
+     ]
+    },
+    {
+     "name": "External",
+     "nodes": [
+      {
+       "id": "pyxis",
+       "t": "도서관 API",
+       "s": "로그인 · 모바일 회원증"
+      },
+      {
+       "id": "gchart",
+       "t": "Google Chart API",
+       "s": "이전 QR 이미지 · 서비스 종료"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "from": "login",
+     "to": "auth"
+    },
+    {
+     "from": "qrscreen",
+     "to": "auth",
+     "label": "QR 값"
+    },
+    {
+     "from": "auth",
+     "to": "pyxis",
+     "label": "토큰 · 회원증"
+    },
+    {
+     "from": "auth",
+     "to": "store",
+     "label": "캐시"
+    },
+    {
+     "from": "widget",
+     "to": "handler"
+    },
+    {
+     "from": "handler",
+     "to": "png",
+     "label": "QR 값"
+    },
+    {
+     "from": "handler",
+     "to": "store",
+     "label": "캐시 읽기"
+    },
+    {
+     "from": "widget",
+     "to": "gchart",
+     "label": "2026 이전",
+     "dash": true
+    }
+   ]
+  },
+  "flow": {
+   "title": "도서관 앞에서 위젯 QR만 대면 된다",
+   "who": "도서관을 이용하는 학생",
+   "steps": [
+    {
+     "t": "첫 로그인",
+     "s": "학번 · 비밀번호 입력, 기기에만 저장"
+    },
+    {
+     "t": "위젯 추가",
+     "s": "홈 화면에 QR 위젯 배치"
+    },
+    {
+     "t": "QR 바로 보기",
+     "s": "저장된 QR을 네트워크 없이 표시"
+    },
+    {
+     "t": "눌러서 갱신",
+     "s": "오래된 QR이면 위젯을 눌러 새로 받기"
+    },
+    {
+     "t": "출입",
+     "s": "출입 게이트에 QR 인식"
+    }
+   ],
+   "branch": {
+    "at": 3,
+    "label": "만료",
+    "t": "토큰 만료",
+    "s": "30분이 지나면 저장된 계정으로 재로그인"
+   }
+  }
+ },
+ "halu": {
+  "_src": "D:/suhwan_project — haluta(wrangler.toml, DEPLOY-CLOUDFLARE.md, backend/src, .github/workflows/ci.yml), pocavoca/src/worker.js, halu-ship",
+  "arch": {
+   "title": "앱 4종 · 서버리스 백엔드 · 출시 자동화",
+   "sub": "Express 라우트를 그대로 Cloudflare Workers에 배포",
+   "columns": [
+    {
+     "name": "Client",
+     "nodes": [
+      {
+       "id": "web",
+       "t": "하루타 웹",
+       "s": "React 19 · Vite · Zustand"
+      },
+      {
+       "id": "app",
+       "t": "Android 앱",
+       "s": "Capacitor · 오프라인 동작"
+      },
+      {
+       "id": "voca",
+       "t": "포카보카",
+       "s": "정적 웹 · localStorage"
+      },
+      {
+       "id": "win",
+       "t": "하루이",
+       "s": "Electron 윈도우 위젯"
+      }
+     ]
+    },
+    {
+     "name": "Edge · Backend",
+     "nodes": [
+      {
+       "id": "hw",
+       "t": "하루타 API",
+       "s": "Express 라우트 → Workers"
+      },
+      {
+       "id": "cron",
+       "t": "Cron 트리거",
+       "s": "랭킹 정산 · 리그 · 알림"
+      },
+      {
+       "id": "vw",
+       "t": "포카보카 Worker",
+       "s": "정적 자산 · TTS 프록시"
+      }
+     ]
+    },
+    {
+     "name": "Data · AI",
+     "nodes": [
+      {
+       "id": "db",
+       "t": "PostgreSQL",
+       "s": "Neon serverless"
+      },
+      {
+       "id": "ai",
+       "t": "Workers AI TTS",
+       "s": "3단계 Fallback · 30일 캐시"
+      }
+     ]
+    },
+    {
+     "name": "CI · Release",
+     "nodes": [
+      {
+       "id": "ci",
+       "t": "GitHub Actions",
+       "s": "린트 · 테스트 · e2e"
+      },
+      {
+       "id": "ship",
+       "t": "halu-ship",
+       "s": "검사 → 빌드 → 서명 확인"
+      },
+      {
+       "id": "play",
+       "t": "Play Console",
+       "s": "Publisher API 업로드"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "from": "web",
+     "to": "hw",
+     "label": "REST · JWT"
+    },
+    {
+     "from": "app",
+     "to": "hw",
+     "label": "랭킹 등록"
+    },
+    {
+     "from": "voca",
+     "to": "vw",
+     "label": "발음 요청"
+    },
+    {
+     "from": "hw",
+     "to": "db",
+     "label": "SQL"
+    },
+    {
+     "from": "cron",
+     "to": "db",
+     "label": "정산"
+    },
+    {
+     "from": "vw",
+     "to": "ai",
+     "label": "TTS"
+    },
+    {
+     "from": "ci",
+     "to": "hw",
+     "label": "검증",
+     "dash": true
+    },
+    {
+     "from": "ship",
+     "to": "play",
+     "label": "AAB 업로드"
+    }
+   ]
+  },
+  "flow": {
+   "title": "게스트로 바로 치고, 가입하면 기록 그대로",
+   "who": "하루타 사용자",
+   "steps": [
+    {
+     "t": "오늘의 지문",
+     "s": "모든 사용자에게 같은 지문 (한 · 영 · 일)"
+    },
+    {
+     "t": "타자 연습",
+     "s": "로그인 없이 바로 시작, 속도 기록"
+    },
+    {
+     "t": "결과 확인",
+     "s": "타수 · 정확도 · 오타, 어제와 비교"
+    },
+    {
+     "t": "기록 제출",
+     "s": "서버가 입력 시간으로 부정 기록 검증"
+    },
+    {
+     "t": "랭킹 확인",
+     "s": "일간 · 누적 · 주간 리그 · 친구"
+    },
+    {
+     "t": "보상 · 재방문",
+     "s": "업적 · 연속 기록, 저녁 알림"
+    }
+   ],
+   "branch": {
+    "at": 3,
+    "label": "게스트",
+    "t": "가입 후 자동 제출",
+    "s": "결과를 임시 저장, 가입하면 바로 등록"
+   }
+  }
+ }
+}

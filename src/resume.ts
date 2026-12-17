@@ -1,151 +1,148 @@
 // ─────────────────────────────────────────────────────────────
-// 이력서 — 대기업 IT 풀스택 + AX 지원용. A4 두 쪽.
-// 문장 규칙: 개조식 · 명사형 끝맺음 · 숫자 먼저. "~했습니다 / ~를 통해 / 다양한" 같은 서술어 금지.
-// 근거: capstone_team1 · yappa · 하루타 · voca-halu · Attune 저장소, 마스터문서 v3.
+// 이력서 — 직무를 한정하지 않는 개발자 이력서. 첫 쪽은 MLOps 인턴 지원을 기준으로 배치한다. A4 두 쪽.
+// 규칙: 제목은 프로젝트 이름이 아니라 해낸 일. 문제 → 한 일(최대 3줄) → 결과. 한 줄에 한 가지만.
+// 근거: capstone_team1 · yappa · 하루타 · Attune · safescan 저장소, KSC 2025 포스터.
 // ─────────────────────────────────────────────────────────────
 
 export type ResumeProject = {
+  title: string; // 해낸 일
   name: string;
   period: string;
-  team: string; // 인원 · 역할
-  stack: string;
+  role: string;
+  problem?: string;
   bullets: string[];
+  result: string;
+  stack: string;
   link?: string;
-  ai?: string; // AI 가 한 일과 직접 판단한 일 — SK AX · KT 가 따로 묻는 항목
+  ai?: string; // AI 코딩 도구 사용을 숨기지 않는다
 };
 
 export const resume = {
   name: '최수환',
-  role: '풀스택 · AX 개발자',
-  // 한 줄 소개: 캡스톤(LLM 은 두 곳만)과 야파(규칙은 서버)에 공통된 판단
-  line: 'AI와 코드의 역할을 나누는 풀스택 개발자',
+  headline: '숫자로 확인하고, 출시까지 해내는 개발자',
+  intro:
+    'LLM 에이전트를 26개 버전으로 평가 · 개선해 정답률을 10%에서 86%까지 높였습니다. AI 모델 위변조를 탐지하는 MLOps 시스템으로 제1저자 논문을 썼고, 개인 서비스의 배포와 운영까지 직접 맡고 있습니다.',
   // 공개 사이트라 전화번호는 넣지 않는다 — PDF 를 낼 때만 직접 추가
-  contact: ['ghks36912@naver.com', 'github.com/SooHwanIT'],
-  education: {
-    school: '인천대학교 컴퓨터공학부',
-    status: '재학',
-    gpa: '4.08 / 4.5',
-  },
-  summary: [
-    'LLM 상담 에이전트 정답률 10% → 86% · 진로캠프 캡스톤 1등',
-    '서버 · 앱 · 출시 1인 운영: 야파(AI 다인 대화 서버), 하루타(Express · Postgres · CI)',
-    '팀 리더: SafeScan 7인(해커톤 인기상) · Attune 4인(인기상) / 프론트엔드 리드: CodiN 전교 배포(대상)',
+  contact: ['ghks36912@naver.com', 'suhwan.me', 'github.com/SooHwanIT'],
+  education: '인천대학교 컴퓨터공학부 재학 · 학점 4.08 / 4.5',
+  facts: [
+    { n: '10 → 86%', t: 'AI 상담 정답률' },
+    { n: '제1저자', t: 'MLOps 학술대회 논문' },
+    { n: '팀 리더 2회', t: '7인 해커톤 · 4인 졸업작품' },
+    { n: '수상 8회', t: '1등 1 · 대상 1 포함' },
   ],
   projects: [
     {
-      name: '상담 AI 에이전트',
+      title: 'LLM 상담 에이전트 정답률 10% → 86% 개선',
+      name: '이커머스 상담 에이전트',
       period: '2026.11',
-      team: '3인 · 설계 · 개발 전반 담당 · 업무 분배 · 진로캠프 캡스톤 1등',
+      role: '3인 팀 · 설계 · 개발 전반',
+      problem: '베이스라인(Naive RAG) 정답률 10% · 평가셋 30문항 기준',
+      bullets: [
+        '도구 호출과 환불 정책 판단을 코드로 분리하고 LLM은 의도 분류 · 답변 생성만 담당',
+        '자동 평가 파이프라인을 구축해 26개 버전의 성능과 실패 유형을 기록 · 비교',
+        'BM25 + bge-m3 하이브리드 검색 적용, Recall@3 77% → 87%',
+      ],
+      result: '정답률 83–86% · 평균 응답 시간 최대 11.2초 → 5–6초 · 캡스톤 1등',
       stack: 'Python · qwen2.5-14b · BM25 · bge-m3 · Streamlit',
-      bullets: [
-        '공개 평가 30문항 정답률 10% → 83–86%: 26개 버전 실측',
-        'LLM 역할을 의도 분류 · 문장 작성으로 축소, 판단 · 검색 · 검증 · 보안은 코드로 이관',
-        'BM25 형태소 + bge-m3 하이브리드 검색(RRF): 구어체 질문 정답 문서 R@3 77 → 87%',
-        '입력 · 문서 · 출력 보안 가드: 보안 · 예외 질문 19/19, 미승인 문서 노출 0건',
-        '평균 응답 11.2초 → 5–6초, 토큰 34% 절감',
-        '평가 러너 · 점수판 자동 갱신 · 실패 자동 분류, 효과 없던 실험 2건(v15 · v20) 기각 사유 기록',
-      ],
-      ai: '구현은 AI 코딩 에이전트, 실험 채택 · 기각은 측정값으로 직접 판단',
       link: 'github.com/SooHwanIT/capstone_team1',
+      ai: '구현에 AI 코딩 에이전트 활용, 기술 채택은 평가 결과를 기준으로 직접 결정',
     },
     {
-      name: '야파 Yappa · AI 친구들과 영어 회화',
-      period: '2026.11 –',
-      team: '1인',
-      stack: 'Node.js · Gemini · Capacitor · Cloudflare Workers',
+      title: 'AI 모델 위변조를 탐지하는 MLOps 파이프라인 구현',
+      name: 'MLOps 연구 · KSC 2025',
+      period: '2025.07 – 2025.12',
+      role: '학부 연구생 · 제1저자',
+      problem: '코드 · 파라미터가 변경돼도 모델 등록 단계에서 검증할 수단이 부족',
       bullets: [
-        'AI 3명과 마피아 · 단톡: 규칙 · 차례 · 점수는 서버, AI 는 턴별 지시만 → 투표 단계 멈춤 해결',
-        '기능별 모델 분리(텍스트 · 음성 합성 · 실시간 음성 · 임베딩), 지연 시 다음 모델 동시 호출',
-        '틀린 문장 교정 · 간격 복습, 캐릭터별 장기 기억(임베딩 검색)',
-        '사용자 · 기능별 AI 비용 관리 화면, Play 비공개 테스트 제출',
+        'MLflow 파이프라인 단계별 데이터 · 코드 · 파라미터 해시를 블록체인에 기록',
+        '스마트 컨트랙트로 기준 실행(Base Run)과 비교, 불일치 시 모델 등록 차단',
+        '정상 재현 · 파라미터 변경 · 코드 변경 3개 시나리오로 검증',
       ],
-      ai: '구현은 AI 코딩 에이전트, 게임 진행 구조 · 모델 배치는 직접 설계',
+      result: '변경된 모델의 등록 차단 확인 · 한국정보과학회 학술대회 논문',
+      stack: 'Python · MLflow · 스마트 컨트랙트(Sepolia)',
     },
     {
-      name: 'SafeScan · AI 연동 웹 보안 자동 검사 도구',
+      title: '기획부터 CI/CD까지 1인 서비스 개발 · 운영',
+      name: '하루 스튜디오 · 야파',
+      period: '2025.08 – 현재',
+      role: '1인 · 기획, 설계, 운영',
+      problem: 'LLM이 게임 진행까지 담당해 투표 단계에서 진행이 중단되는 문제 발생',
+      bullets: [
+        '게임 상태는 서버가 관리하도록 구조 변경, 응답 지연 시 Fallback 모델 호출',
+        '타입 검사 · 테스트 · 빌드 CI 파이프라인과 앱 배포 자동화 스크립트 구축',
+        '사용자 · 기능별 LLM 비용 모니터링 대시보드 구축',
+      ],
+      result: '진행 중단 오류 해결 · 하루타 실사용 계정 41개 · 앱 4개 Play 비공개 테스트',
+      stack: 'Node.js · TypeScript · PostgreSQL · Docker · GitHub Actions · Cloudflare Workers',
+      ai: '구현에 AI 코딩 에이전트 활용, 테스트 통과를 배포 조건으로 적용',
+    },
+    {
+      title: '7인 팀을 이끌고 1박 2일 만에 개발한 보안 점검 도구',
+      name: 'SafeScan',
       period: '2026.10',
-      team: '7인 · 팀 리더 · 기획 · 핵심 개발 · 해커톤 인기상',
-      stack: 'Node.js · React · MCP · Claude',
+      role: '7인 팀 · 팀 리더, 핵심 개발',
       bullets: [
-        '팀원이 검사 기능을 나눠 만들 수 있는 공통 모듈 구조 · 실행기 · 명령줄 도구 개발',
-        '검사 실행 · 문제 관리 · 기록 비교 대시보드, Claude 연결(MCP)로 AI 수정안 제출',
-        '결과: 1박 2일에 완성, 예제 쇼핑몰에서 검사 7종으로 문제 85건을 38초에 발견',
+        '팀원별 병렬 개발이 가능한 플러그인 구조 설계, 점검 실행 엔진 · CLI 개발',
+        '점검 실행 · 이슈 관리 대시보드 개발, MCP 서버로 Claude 연동',
       ],
+      result: '테스트용 쇼핑몰에서 보안 이슈 85건 탐지 (38초) · 해커톤 인기상',
+      stack: 'Node.js · React · MCP',
       link: 'github.com/2026-team-p/safescan',
     },
     {
-      name: 'CodiN · 인천대 정보기술대학 공식 SNS',
+      title: '정보기술대학 공식 커뮤니티 서비스 배포',
+      name: 'CodiN',
       period: '2025.08 – 2026.06',
-      team: '7인 · 프론트엔드 리드',
-      stack: 'Next.js · TypeScript · FCM',
+      role: '7인 팀 · 프론트엔드 리드',
       bullets: [
-        '프론트엔드 프로젝트 초기 구성 · 폴더 구조 정리 · 팀원 PR 병합',
-        '메인 · 게시판 · 글쓰기 · 댓글 · 신고 · 마이페이지 화면 개발',
-        '푸시 알림(FCM) 연동, 게시글 로딩 1.5–2초 구간 체감 속도 개선',
-        '결과: 실사용자 50명 피드백 반영 후 정보기술대학 전교 배포, SNS 개발대회 대상',
+        '프론트엔드 초기 세팅과 PR 병합 관리, 게시판 · 댓글 · 마이페이지 UI 개발',
+        'FCM 푸시 알림 연동, 1.5–2초 걸리던 게시글 로딩의 UX 개선',
       ],
+      result: '실사용자 50명 피드백 반영 후 전체 배포 · 개발대회 대상',
+      stack: 'Next.js · TypeScript · FCM',
       link: 'codin.inu.ac.kr',
     },
     {
-      name: 'Attune · 3D 아바타 AI 심리 상담 (졸업작품)',
+      title: '실시간 3D 아바타 AI 상담 서비스 개발',
+      name: 'Attune · 졸업작품',
       period: '2025.07 – 2026.05',
-      team: '4인(AI 1 · 백엔드 2 · 프론트엔드 1) · 팀 리더 · 프론트엔드 전담',
-      stack: 'React · TypeScript · Three.js(VRM) · WebSocket',
+      role: '4인 팀 · 리더, 프론트 전담',
       bullets: [
-        '감정 분석 결과로 3D 아바타 표정 · 시선 실시간 제어',
-        '상담 WebSocket 연결 · 재연결 · 세션 관리, 인증 · 상담 API 연동, 단위 테스트 13개(vitest)',
-        '팀 리더: 사용자 흐름 정리 · TDD 도입 · 역할 분배 · 11개월 일정 관리',
-        '결과: 11개월 만에 배포 완료, 창의적 종합설계 인기상',
+        'Three.js(VRM) 기반 3D 아바타 표정 · 립싱크 · 애니메이션 구현',
+        'WebSocket 음성 · 영상 실시간 전송 · 시간 초과 처리, 11개월간 일정 · 업무 분배 관리',
       ],
+      result: '서비스 배포 완료 · 창의적 종합설계 대회 인기상',
+      stack: 'React · TypeScript · Three.js · WebSocket',
       link: 'github.com/SooHwanIT/Attune',
-    },
-    {
-      name: '하루 스튜디오 · 1인 앱 스튜디오',
-      period: '2025.08 –',
-      team: '1인 · AI 에이전트 운용',
-      stack: 'Express · TypeScript · Postgres · Cloudflare Workers · Capacitor',
-      bullets: [
-        '하루타 백엔드: JWT · refresh 토큰 · rate limit, 단위 + e2e 테스트, CI(타입 검사 → 린트 → 테스트 → 빌드)',
-        '포카보카: Workers AI 음성 합성 3단계 대체 호출 · 엣지 캐시 30일, 예문 그림 17,524장 자동 생성',
-        '검사 → 빌드 → 서명 → Play 업로드 출시 도구 · 하루타 실계정 41 · Play 비공개 테스트 4',
-      ],
-      ai: '구현은 AI 코딩 에이전트, 테스트 · CI 통과를 출시 조건으로 고정',
     },
   ] as ResumeProject[],
   others: [
-    { name: '인천대 학식 앱', note: '1인 기획 · 개발 · 출시 · React Native · 안드로이드 홈 위젯 · 다운로드 100+ · 에브리타임 좋아요 190' },
-    { name: '도서관 QR 위젯', note: '기획 · 앱 개발 · 출시 담당 · React Native · 입장 QR 발급 30초 → 5초' },
-    { name: '한걸음', note: 'React Native · GPT API · COEX 14팀 현장 투표 2위 · 콘테SW트 우수상' },
+    { name: '도서관 QR 앱', note: '출입 QR 준비 시간 30초 → 5초 · 기획, 앱 개발, 출시' },
+    { name: '인천대 학식 앱', note: '다운로드 100+ · 에브리타임 좋아요 190 · 1인 개발, 출시' },
+    { name: '한걸음', note: '가족 친목 앱 · COEX 14팀 중 현장 투표 2위 · 1학년 때 프론트엔드 담당' },
   ],
   awards: [
-    { year: '2026', name: '인천대 IT 개발 진로캠프 캡스톤', prize: '1등', scope: '교내' },
-    { year: '2026', name: 'AI와 맞짱뜨는 밤 해커톤 (한국공학대 · 인천대)', prize: '인기상', scope: '교외' },
-    { year: '2026', name: '창의적 종합설계 대회 · Attune', prize: '인기상', scope: '교내' },
-    { year: '2025', name: '정보기술대학 SNS(CodiN) 개발대회', prize: '대상', scope: '교내' },
-    { year: '2025', name: 'INU CODE FESTIVAL', prize: '동상', scope: '교내' },
-    { year: '2024', name: '학생설계융합전공 설계 공모전', prize: '우수상', scope: '교내' },
-    { year: '2024', name: 'AI 학생지원 시스템 버그 찾기 대회', prize: '우수상', scope: '교내' },
-    { year: '2023', name: '정보기술대학 SW 경진대회(콘테SW트) · 한걸음', prize: '우수상', scope: '교내' },
-  ],
-  research: [
-    'KSC 2025(한국정보과학회) 학술대회 논문 · 제1저자 · DBpia 등록: MLOps 환경 AI 데이터 · 모델 신뢰성 향상을 위한 블록체인',
-    '분산 웹 연구실 학부 연구생 · 2025.07 – 2025.12',
+    { year: '2026', prize: '1등', name: 'IT 개발 진로캠프 캡스톤' },
+    { year: '2026', prize: '인기상', name: 'AI와 맞짱뜨는 밤 해커톤 (교외)' },
+    { year: '2026', prize: '인기상', name: '창의적 종합설계 대회' },
+    { year: '2025', prize: '대상', name: '정보기술대학 SNS 개발대회' },
+    { year: '2025', prize: '동상', name: 'INU CODE FESTIVAL' },
+    { year: '2024', prize: '우수상', name: '학생설계융합전공 공모전' },
+    { year: '2024', prize: '우수상', name: 'AI 학생지원 시스템 버그 찾기' },
+    { year: '2023', prize: '우수상', name: '정보기술대학 SW 경진대회' },
   ],
   activities: [
-    'GDG on Campus INU 1 · 2기 프론트엔드 코어: React 멘토링 10명 · 온보딩 세션 발표',
-    '구름톤 유니브 4기(미르미): 프론트엔드 담당',
-    '교내 스터디 팀장: 백발백준(2023) · DevWeb(2024)',
-  ],
-  teaching: [
-    '한국장학재단 재능봉사 캠프 4회 · 팀장 3회: 중 · 고교 파이썬 기초 · AI 개론',
-    '인천 중 · 고교 진로 특강 8개교: AI 명함 생성 · S3 배포 체험 도구, 5분 진로 검사 웹 직접 개발',
-    '컴세바 프로그래밍 학원 강사 · 2026.04 – 06: 파이썬 · C언어 · 엔트리 · 정보처리기능사, 누적 약 30명',
+    { period: '2026', name: '컴세바 프로그래밍 학원 강사', note: '파이썬 · C언어 · 정보처리기능사 등, 누적 약 30명' },
+    { period: '2024 – 2025', name: 'GDG on Campus INU 운영진', note: 'React 세션 3회 발표, 멘티 10명 코드 리뷰' },
+    { period: '2024 – 2025', name: '재능봉사 캠프 · 진로 특강', note: '캠프 4회 중 팀장 3회, 중 · 고교 8곳 특강' },
+    { period: '2025', name: '구름톤 유니브 4기', note: '프론트엔드 담당' },
   ],
   skills: [
-    { k: '백엔드', v: 'Node.js · Express · Python · Postgres · MongoDB · WebSocket · SSE' },
-    { k: 'AI', v: 'LLM 워크플로 · RAG(BM25 · 임베딩) · 평가 자동화 · Gemini · Workers AI' },
-    { k: '프론트', v: 'React · Next.js · TypeScript · Three.js' },
-    { k: '모바일', v: 'React Native · 안드로이드 위젯(Java · Kotlin) · Capacitor' },
-    { k: '인프라', v: 'Cloudflare Workers · Docker · GitHub Actions · Vercel' },
+    { k: 'Language', v: 'Python · TypeScript · JavaScript · C++' },
+    { k: 'AI · MLOps', v: 'MLflow · RAG · LLM Evaluation · Smart Contract' },
+    { k: 'Backend', v: 'Node.js · Express · PostgreSQL · WebSocket' },
+    { k: 'DevOps', v: 'Docker · GitHub Actions · Cloudflare Workers · Vercel' },
+    { k: 'Frontend · App', v: 'React · Next.js · Three.js · React Native' },
   ],
 };

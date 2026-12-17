@@ -5,10 +5,8 @@ import { useNav } from '../nav';
 import { useStageTilt } from '../components/stageTilt';
 
 /**
- * 01 소개 — 한 화면에 메시지 하나 + 근거 몇 개만.
- * 왼쪽: 큰 제목(한 줄 소개) → 두 줄 소개 → 하이라이트 세 줄.
- * 오른쪽: 맡을 수 있는 범위 다섯 줄(프로젝트 탭의 "맡은 범위"와 같은 다섯 단어). 근거를 누르면 그 프로젝트로 이동.
- * 기술 이름 · 긴 소개 · 학력 세부는 한 장 보기에 있다.
+ * 01 소개 — 왼쪽: 큰 제목과 두 줄 소개. 오른쪽: 기술 스택 다섯 줄과 근거 프로젝트(누르면 이동).
+ * 긴 소개 · 학력 세부는 한 장 보기에 있다.
  */
 const rowAnim = {
   initial: { opacity: 0, y: 6 },
@@ -34,26 +32,15 @@ export function Intro() {
           <motion.p className="ab-intro" {...rowAnim} transition={{ duration: .35, delay: STAGGER }}>
             {profile.introShort}
           </motion.p>
-
-          <ul className="ab-notes">
-            {profile.highlights.map((n, i) => {
-              const [lead, rest] = n.split(' — ');
-              return (
-                <motion.li key={n} {...rowAnim} transition={{ duration: .35, delay: STAGGER * (i + 2) }}>
-                  <b>{lead}</b>
-                  {rest && <span>{rest}</span>}
-                </motion.li>
-              );
-            })}
-          </ul>
         </div>
 
         <motion.div className="ab-right" style={{ x: shift }}>
-          <div className="ab-right-h">맡을 수 있는 범위</div>
+          <div className="ab-right-h">기술 스택</div>
           <ul className="ab-caps">
             {capabilities.map((c, i) => (
               <motion.li key={c.key} {...rowAnim} transition={{ duration: .3, delay: STAGGER * (i + 1), ease: 'easeOut' }}>
                 <span className="ab-cap-k">{c.key}</span>
+                <span className="ab-tech">{c.tech}</span>
                 <span className="ab-refs">
                   {c.refs.map((r) => (
                     <button key={r.label} type="button" className="ab-ref" onClick={() => nav.open(r.section, r.project)}>

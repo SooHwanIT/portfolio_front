@@ -1,7 +1,8 @@
 import './Projects.css';
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useTransform } from 'framer-motion';
-import { featuredProjects, otherProjectsInTab, projects, type Project, type Shot } from '../data';
+import { diagramShots, featuredProjects, otherProjectsInTab, type Project, type Shot } from '../data';
 import { useNav } from '../nav';
 import { useStageTilt } from '../components/stageTilt';
 import { play } from '../darkroom/sound';
@@ -12,26 +13,22 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
 // 먼저 보여줄 프로젝트(featured)를 앞 그룹으로, 나머지는 뒤 그룹으로. 라벨은 그룹 이름만 쓴다.
 const ordered: Project[] = [...featuredProjects, ...otherProjectsInTab];
 const groups: { label: string; items: Project[] }[] = [
-  { label: '대표 프로젝트', items: featuredProjects },
-  { label: '그 밖의 프로젝트', items: otherProjectsInTab },
+  { label: '주요 프로젝트', items: featuredProjects },
+  { label: '기타 프로젝트', items: otherProjectsInTab },
 ];
 
 export function Projects() {
   // 소개 탭 역량 지도에서 넘어왔으면 그 프로젝트를 먼저 고른다
   const { focusProject } = useNav();
   const [sel, setSel] = useState(() => Math.max(0, ordered.findIndex((x) => x.id === focusProject)));
-  // 프로젝트별로 고른 컷. 처음 볼 때는 세션 동안 고정된 무작위 컷에서 시작한다.
+  // 프로젝트별로 고른 컷. 처음에는 첫 컷부터.
   const [picked, setPicked] = useState<Record<string, number>>({});
-  const starts = useMemo(
-    () => Object.fromEntries(projects.map((p) => [p.id, Math.floor(Math.random() * Math.max(1, p.shots?.length ?? 1))])) as Record<string, number>,
-    [],
-  );
   // 컷을 바꿀 때마다 와이프 방향을 번갈아 쓴다.
   const [dir, setDir] = useState(0);
 
   const p = ordered[sel];
   const pick = (id: string, i: number) => {
-    if ((picked[id] ?? starts[id] ?? 0) === i) return;
+    if ((picked[id] ?? 0) === i) return;
     play('advance'); // 필름 감기는 소리 — 실제로 컷이 바뀔 때만
     setPicked((m) => ({ ...m, [id]: i }));
     setDir((d) => d ^ 1);
@@ -47,7 +44,7 @@ export function Projects() {
       <div className="pj-list">
         {groups.map((g) => (
           <section className="pj-group" key={g.label}>
-            <div className="pj-group-label">{g.label} · {g.items.length}</div>
+            <div className="pj-group-label">{g.label}</div>
             <ul>
               {g.items.map((it) => {
                 const i = ordered.indexOf(it);
@@ -57,8 +54,6 @@ export function Projects() {
                       <span className="i">{pad2(i + 1)}</span>
                       <span className="n">{it.name}</span>
                       <span className="k">{it.kind}</span>
-                      {/* 수상은 이름 옆에 두면 목록 폭에서 잘린다 — 둘째 줄에 요약 대신 온전히 둔다(요약은 오른쪽 인화지에 있다) */}
-                      <span className={`s${it.award ? ' aw' : ''}`}>{it.award ?? it.summary}</span>
                     </button>
                   </li>
                 );
@@ -78,7 +73,7 @@ export function Projects() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22, ease: 'linear' }}
           >
-            <Sheet p={p} cur={picked[p.id] ?? starts[p.id] ?? 0} dir={dir} onPick={(i) => pick(p.id, i)} />
+            <Sheet p={p} cur={picked[p.id] ?? 0} dir={dir} onPick={(i) => pick(p.id, i)} />
           </motion.div>
         </AnimatePresence>
       </div>
@@ -94,18 +89,20 @@ function Sheet({ p, cur, dir, onPick }: { p: Project; cur: number; dir: number; 
 
   const tilt = useStageTilt();
   const px = useTransform(tilt.x, [-1, 1], [-6, 6]);
-  const py = useTransform(tilt.y, [-1, 1], [-4, 4]);
+  const [zoom, setZoom] = useState<Shot | null>(null);
 
-  // fit: 'contain' 컷은 실제 가로세로비를 읽어 틀 자체를 그 비율로 만든다.
+  // 처음에는 아키텍처부터 — 무엇을 어떻게 만들었는지가 먼저 보이게
+  const dia = diagramShots(p);
+  const [view, setView] = useState<number | 'shots'>(dia.length ? 0 : 'shots');
+
+  // 실제 가로세로비를 읽어 틀을 그 비율로 만든다 — 잘라내지 않는다.
   const [ars, setArs] = useState<Record<string, number>>({});
-  const fit = shot?.fit === 'contain';
   const ar = shot ? ars[shot.src] : undefined;
 
   return (
     <>
       <div className="pj-title">
         <h2>{p.name}</h2>
-        {p.award && <span className="pj-award">{p.award}</span>}
       </div>
       <p className="pj-sum">{p.summary}</p>
 
@@ -113,27 +110,44 @@ function Sheet({ p, cur, dir, onPick }: { p: Project; cur: number; dir: number; 
       <dl className="pj-duty">
         <dt>역할</dt>
         <dd className="role">{p.role}<span className="k">{p.period}</span></dd>
-        <dt>직접 한 일</dt>
+        <dt>담당 업무</dt>
         <dd>
           <ul className="points">
             {(p.duties ?? p.points).map((d) => <li key={d}>{d}</li>)}
           </ul>
         </dd>
-        {p.result && (<><dt>결과</dt><dd className="r">{p.result}</dd></>)}
+        {p.result && (<><dt>성과</dt><dd className="r">{p.result}</dd></>)}
         {p.ai && (<><dt>AI 활용</dt><dd className="ai">{p.ai}</dd></>)}
-        <dt>기술</dt>
+        <dt>기술 스택</dt>
         <dd className="st">{p.stack.join(' · ')}</dd>
       </dl>
 
-      {p.links && (
-        <div className="pj-links">
-          {p.links.map((l) => (
-            <a key={l.url} className="row-link" href={l.url} target="_blank" rel="noreferrer">{l.label} ↗</a>
-          ))}
+      <div className="pj-links">
+        {p.links?.map((l) => (
+          <a key={l.url} className="row-link" href={l.url} target="_blank" rel="noreferrer">{l.label} ↗</a>
+        ))}
+        {dia.length > 0 && (
+          <div className="pj-views" role="tablist" aria-label="그림 종류">
+            {[...dia.map((d, i) => [i, d.label] as const), ...(n ? [['shots', '화면'] as const] : [])].map(([k, label]) => (
+              <button key={label} type="button" role="tab" aria-selected={view === k} className={view === k ? 'on' : ''} onClick={() => { if (view !== k) { setView(k); play('advance'); } }}>{label}</button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {view !== 'shots' && dia[view] && (
+        <div className="pj-frames">
+          <div className="pj-cut pj-dia" role="button" tabIndex={0} aria-label={`${dia[view].label} 크게 보기`}
+            onClick={() => setZoom(dia[view])} onKeyDown={(e) => { if (e.key === 'Enter') setZoom(dia[view]); }}>
+            <AnimatePresence initial={false}>
+              <motion.img key={dia[view].src} className="pj-cut-img" src={dia[view].src} alt={`${p.name} · ${dia[view].label}`} draggable={false}
+                initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { delay: 0.2, duration: 0 } }} transition={{ duration: 0.25 }} />
+            </AnimatePresence>
+          </div>
         </div>
       )}
 
-      {n > 0 && p.portrait && (
+      {view === 'shots' && n > 0 && p.portrait && (
         <div className="pj-frames">
           <div className="pj-cut pj-cut-portrait">
             <motion.div className="pj-phones" style={{ x: px }}>
@@ -143,6 +157,7 @@ function Sheet({ p, cur, dir, onPick }: { p: Project; cur: number; dir: number; 
                   src={encodeURI(s.src)}
                   alt={`${p.name} · ${s.label}`}
                   draggable={false}
+                  onClick={() => setZoom(s)}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 + i * 0.07, duration: 0.4, ease: EASE }}
@@ -153,13 +168,18 @@ function Sheet({ p, cur, dir, onPick }: { p: Project; cur: number; dir: number; 
         </div>
       )}
 
-      {n > 0 && !p.portrait && (
+      {view === 'shots' && n > 0 && !p.portrait && (
         <div className="pj-frames">
           <div
-            className={`pj-cut${fit ? ' pj-cut-fit' : ''}`}
-            style={fit && ar ? ({ '--ar': String(ar) } as CSSProperties) : undefined}
+            className="pj-cut"
+            role="button"
+            tabIndex={0}
+            aria-label={`${shot!.label} 크게 보기`}
+            style={ar ? ({ '--ar': String(ar) } as CSSProperties) : undefined}
+            onClick={() => setZoom(shot!)}
+            onKeyDown={(e) => { if (e.key === 'Enter') setZoom(shot!); }}
           >
-            <motion.div className="pj-cut-move" style={fit ? undefined : { x: px, y: py }}>
+            <div className="pj-cut-move">
               <AnimatePresence initial={false}>
                 <motion.img
                   key={shot!.src}
@@ -175,7 +195,6 @@ function Sheet({ p, cur, dir, onPick }: { p: Project; cur: number; dir: number; 
                       setArs((m) => (m[key] ? m : { ...m, [key]: v }));
                     }
                   }}
-                  style={{ objectPosition: fit ? '50% 50%' : (shot!.focus ?? '50% 0%') }}
                   initial={{ clipPath: dir ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }}
                   animate={{ clipPath: 'inset(0 0% 0 0%)' }}
                   // 이전 컷은 새 컷의 와이프가 끝날 때까지 밑에 남아 있다가 사라진다.
@@ -183,10 +202,11 @@ function Sheet({ p, cur, dir, onPick }: { p: Project; cur: number; dir: number; 
                   transition={{ duration: 0.4, ease: EASE }}
                 />
               </AnimatePresence>
-            </motion.div>
+            </div>
           </div>
 
-          <div className="pj-strip" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 144px))` }}>
+          <div className="pj-aside">
+          <div className="pj-strip">
             {shots.map((s, i) => (
               <button
                 key={s.src}
@@ -204,8 +224,31 @@ function Sheet({ p, cur, dir, onPick }: { p: Project; cur: number; dir: number; 
           </div>
 
           <div className="pj-cap">{shot!.label}</div>
+          </div>
         </div>
       )}
+      {zoom && <Zoom shot={zoom} name={p.name} onClose={() => setZoom(null)} />}
     </>
+  );
+}
+
+/** 그림 크게 보기. 누르거나 Esc 로 닫는다. 열려 있는 동안 휠 · 숫자키로 탭이 넘어가지 않게 막는다. */
+function Zoom({ shot, name, onClose }: { shot: Shot; name: string; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { e.stopImmediatePropagation(); if (e.key === 'Escape' || e.key === 'Enter') onClose(); };
+    const onWheel = (e: WheelEvent) => e.stopImmediatePropagation();
+    window.addEventListener('keydown', onKey, true);
+    window.addEventListener('wheel', onWheel, true);
+    return () => {
+      window.removeEventListener('keydown', onKey, true);
+      window.removeEventListener('wheel', onWheel, true);
+    };
+  }, [onClose]);
+  return createPortal(
+    <div className="pj-zoom" role="dialog" aria-label={shot.label} onClick={onClose}>
+      <img src={encodeURI(shot.src)} alt={`${name} · ${shot.label}`} />
+      <span>{shot.label} · 누르면 닫힘</span>
+    </div>,
+    document.body,
   );
 }

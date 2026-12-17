@@ -45,11 +45,6 @@
 .ov-contact { display: grid; gap: 4px; text-align: right; font-family: var(--mono); font-size: 15px; color: var(--fg-3); }
 .ov-contact a:hover { color: var(--fg); }
 
-.ov-high { display: grid; border-bottom: 1px solid var(--line-2); }
-.ov-high li { display: flex; flex-direction: column; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.ov-high li:last-child { border-bottom: 0; }
-.ov-high b { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
-.ov-high span { font-size: 17px; color: var(--fg-2); }
 
 /* 섹션 */
 .ov-sec { margin-top: 44px; }
@@ -63,7 +58,6 @@
 .ov-row-title { font-size: 21px; font-weight: 700; letter-spacing: -0.015em; }
 .ov-row-period { margin-left: auto; font-family: var(--mono); font-size: 15px; color: var(--fg-3); white-space: nowrap; }
 .ov-row-sub { margin-top: 4px; font-size: 16px; color: var(--fg-3); }
-.ov-award { font-family: var(--mono); font-size: 15px; color: var(--accent); border: 1px solid var(--accent); padding: 1px 6px; border-radius: 3px; }
 .ov-prize { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; min-width: 64px; }
 .ov-prize.top { color: var(--accent); }
 .ov-points { margin-top: 8px; display: grid; gap: 4px; }
@@ -97,8 +91,6 @@
   .ov-head h1 { font-size: 34px; }
   .ov-role { font-size: 16px; }
   .ov-contact { text-align: left; }
-  .ov-high b { font-size: 22px; }
-  .ov-high span { font-size: 16px; }
   .ov-sec { margin-top: 36px; }
   .ov-sec h2 { font-size: 24px; }
   .ov-row-title { font-size: 19px; }

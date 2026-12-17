@@ -8,27 +8,20 @@
 export const profile = {
   name: '최수환',
   nameEn: 'Choi Suhwan',
-  // 2026-11 방향 전환: 프론트 → 풀스택 + AI. 근거는 capabilities 의 각 줄에 프로젝트로 붙어 있다.
-  role: 'Full-stack · AX Developer',
+  // 2026-12: 직무를 한정하지 않는 개발자 소개로 변경. 근거는 capabilities 의 각 줄에 프로젝트로 붙어 있다.
+  role: 'Software Developer',
   // 관통선: 한걸음(GPT) → Attune(감정→3D) → AI 명함 체험 → 야파(AI 다인 대화 서버) → AI 신뢰성 논문.
   // taglineEm 은 tagline 끝에서 강조색으로 보일 부분.
-  // 캡스톤(LLM 은 두 곳만)과 야파(규칙은 서버)에 공통된 판단 — "AI 시대에 왜 이 사람인가"의 답
-  tagline: 'AI와 코드의 역할을 나누는',
-  taglineEm: '풀스택 개발자',
+  // 캡스톤(26개 버전 측정) · 논문(실험) · 하루 스튜디오(출시)에 공통된 일하는 방식
+  tagline: '숫자로 확인하고,',
+  taglineEm: '출시까지 해내는 개발자',
   // 소개 탭에는 두 줄짜리만. 긴 소개(intro)는 한 장 보기에 남는다.
-  introShort: '팀 프로젝트는 팀 리더와 프론트엔드, 개인 프로젝트는 서버 · AI · 출시까지. 인천대 컴퓨터공학부 · 학점 4.08 / 4.5',
+  introShort: 'LLM 에이전트, MLOps 연구, 웹 · 앱 서비스를 직접 개발하고 배포합니다. 인천대학교 컴퓨터공학부 · 학점 4.08 / 4.5',
   intro: '팀 프로젝트: 팀 리더(SafeScan 7인 · Attune 4인), 프론트엔드 리드(CodiN 7인). 개인 프로젝트: 상담 AI 에이전트(정답률 10% → 86%), 야파(AI 다인 대화 서버), 하루타 백엔드(Express · Postgres · CI). 연구: MLOps × 블록체인(KSC 2025 제1저자). 인천대 컴퓨터공학부 · 학점 4.08 / 4.5',
   email: 'ghks36912@naver.com',
   location: '인천광역시 연수구',
   github: 'https://github.com/SooHwanIT',
   since: 2023, // 개발 활동 시작 연도 (스펙시트 "Uptime" 등에 사용)
-  // 첫 화면에서 인사 담당자가 바로 읽을 세 줄 (소개 탭 하단 HIGHLIGHTS)
-  highlights: [
-    // ' — ' 앞은 큰 글자, 뒤는 작은 글자(화면에 대시는 나오지 않는다)
-    '정답률 10% → 86% — 상담 AI 에이전트 · 진로캠프 캡스톤 1등',
-    '1인 풀스택 운영 — 야파(AI 다인 대화 서버) · 하루타(Express · Postgres · CI)',
-    '수상 8회 — 1등 1 · 대상 1 · 우수상 3 · 인기상 2 · 동상 1',
-  ],
   timezone: 'Asia/Seoul',
   city: 'Incheon',
   education: [
@@ -55,9 +48,9 @@ export const LAYERS: Layer[] = ['화면', '서버', 'AI', '앱', '운영'];
  * 근거(refs)를 누르면 그 탭(프로젝트면 그 프로젝트)으로 이동한다. 근거가 없는 기술은 적지 않는다.
  */
 export type CapRef = { label: string; section: SectionId; project?: string };
-export const capabilities: { key: Layer; tech: string; refs: CapRef[] }[] = [
+export const capabilities: { key: string; tech: string; refs: CapRef[] }[] = [
   {
-    key: '화면',
+    key: 'Frontend',
     tech: 'React · Next.js · TypeScript · Three.js',
     refs: [
       { label: 'CodiN', section: 'projects', project: 'codin' },
@@ -66,40 +59,35 @@ export const capabilities: { key: Layer; tech: string; refs: CapRef[] }[] = [
     ],
   },
   {
-    key: '서버',
-    tech: 'Node.js · Express · Postgres · Python · Cloudflare Workers',
+    key: 'Backend',
+    tech: 'Node.js · Express · PostgreSQL · WebSocket',
     refs: [
-      { label: '상담 에이전트', section: 'projects', project: 'agent' },
-      { label: '야파 대화 엔진', section: 'projects', project: 'yappa' },
-      { label: '하루타 백엔드', section: 'projects', project: 'halu' },
-    ],
-  },
-  {
-    // 제품 안의 AI(야파 · Attune)와 개발 도구로서의 AI(하루 스튜디오 에이전트 운용)를 한 줄에
-    key: 'AI',
-    tech: 'Gemini · GPT API · 기능별 모델 나눠 쓰기 · 에이전트 운용',
-    refs: [
-      { label: '상담 에이전트', section: 'projects', project: 'agent' },
-      { label: '야파', section: 'projects', project: 'yappa' },
       { label: '하루 스튜디오', section: 'projects', project: 'halu' },
+      { label: 'Yappa', section: 'projects', project: 'yappa' },
     ],
   },
   {
-    key: '앱',
-    tech: 'React Native · Kotlin · Capacitor · 홈 위젯',
+    key: 'AI · MLOps',
+    tech: 'Python · RAG · LLM Evaluation · MLflow',
     refs: [
-      { label: '학식 앱', section: 'projects', project: 'meal' },
-      { label: '도서관 QR', section: 'projects', project: 'libqr' },
-      { label: '야파', section: 'projects', project: 'yappa' },
+      { label: '상담 AI 에이전트', section: 'projects', project: 'agent' },
+      { label: 'MLOps 논문', section: 'activities' },
     ],
   },
   {
-    key: '운영',
-    tech: 'Play 출시 자동화 · AI 비용 관리 · 실사용자',
+    key: 'Mobile',
+    tech: 'React Native · Kotlin · Capacitor',
     refs: [
-      { label: '출시 도구', section: 'projects', project: 'halu' },
-      { label: '야파 비용 화면', section: 'projects', project: 'yappa' },
       { label: '학식 앱', section: 'projects', project: 'meal' },
+      { label: '도서관 QR 앱', section: 'projects', project: 'libqr' },
+    ],
+  },
+  {
+    key: 'DevOps',
+    tech: 'Docker · GitHub Actions · Cloudflare Workers',
+    refs: [
+      { label: '하루 스튜디오', section: 'projects', project: 'halu' },
+      { label: 'Yappa', section: 'projects', project: 'yappa' },
     ],
   },
 ];
@@ -114,11 +102,11 @@ export type Project = {
   period: string;
   kind: '팀' | '개인';
   role: string;
-  award?: string;
   stack: string[];
   points: string[]; // 결과 1줄 + 기술 1줄
   links?: Link[];
   shots?: Shot[]; // 없으면 화면 틀 자체를 그리지 않는다
+  diagram?: string; // public/projects/<이 폴더>/arch.webp · flow.webp 가 있다 (tools/diagrams.mjs 로 만든다)
   portrait?: boolean; // 세로(모바일) 화면 — 큰 틀에 전부 나란히 세운다
   featured?: boolean; // 먼저 보여줄 프로젝트 — 라벨 없이 목록 앞쪽 그룹 + 큰 글자로만 구분
   layers: Layer[]; // 직접 맡은 범위 — 팀 프로젝트는 실제 맡은 칸만 켠다
@@ -127,82 +115,87 @@ export type Project = {
   result?: string; // 그 일로 나온 결과 한 줄
 };
 
+/** 아키텍처 · 유저 플로우 그림 두 장 */
+export const diagramShots = (p: Project): Shot[] => p.diagram ? [
+  { src: `/projects/${p.diagram}/arch.webp`, label: '아키텍처', fit: 'contain' },
+  { src: `/projects/${p.diagram}/flow.webp`, label: '유저 플로우', fit: 'contain' },
+] : [];
+
 export const projects: Project[] = [
   {
     // 근거: github.com/SooHwanIT/capstone_team1 — README(인천대 IT 개발 진로캠프 캡스톤 1조), runs/scoreboard.md(v0–v25),
     // docs/최종보고서.md · 아키텍처_설계.md. 그림 두 장은 tools/capstone-figures.mjs 가 scoreboard.md 에서 만든다.
     id: 'agent',
+    diagram: 'agent',
     name: '상담 AI 에이전트',
-    summary: '이커머스 고객 상담 에이전트 · 진로캠프 캡스톤',
+    summary: '이커머스 고객 상담 LLM 에이전트',
     period: '2026.11',
     kind: '팀',
-    role: '설계 · 개발 전반 담당, 업무 분배 · 3인 팀',
+    role: '아키텍처 설계 · 개발 전반, 업무 분배 · 3인 팀',
     layers: ['화면', '서버', 'AI'],
-    award: '캡스톤 1등',
     featured: true,
     stack: ['Python', 'qwen2.5-14b', 'BM25 · bge-m3', 'Streamlit'],
     duties: [
-      'LLM이 할 일과 코드가 할 일을 나누는 전체 구조 설계',
-      '자동 채점 도구와 데모 화면을 만들고 26개 버전의 점수 비교',
-      '개발이 처음인 팀원들에게 자료 분석을 맡기고 필요한 작업 조율',
+      'LLM은 의도 분류 · 답변 생성만, 조회 · 정책 판단은 코드로 처리하는 워크플로 설계',
+      'BM25 + bge-m3 하이브리드 검색 기반 RAG 파이프라인 구축',
+      '자동 평가 파이프라인 구축, 26개 버전 성능 비교',
     ],
-    result: '정답률 10% → 83–86% · 보안 질문 19/19 통과 · 응답 11.2초 → 5–6초',
+    result: '정답률 10% → 83–86% · 보안 · 예외 테스트 19건 통과 · 평균 응답 5–6초',
     points: [
       '같은 LLM으로 정답률 10% → 83–86% · 보안 · 예외 질문 19/19 통과',
       '한 번에 한 가지씩 바꾸고 30문항 자동 평가 · 26개 버전 기록',
     ],
-    ai: '코드 작성은 AI 코딩 에이전트, 어떤 방법을 쓸지는 점수를 보고 직접 결정',
+    ai: '구현에 AI 코딩 에이전트 활용, 기술 채택은 평가 결과를 기준으로 직접 결정',
     links: [{ label: 'GitHub', url: 'https://github.com/SooHwanIT/capstone_team1' }],
     shots: [
-      { src: '/projects/agent/score.svg', label: '정답률 변화 · 실측 기록', fit: 'contain' },
-      { src: '/projects/agent/arch.svg', label: '구조 · LLM 은 두 곳만', fit: 'contain' },
+      { src: '/projects/agent/score.svg', label: '버전별 정답률', fit: 'contain' },
     ],
   },
   {
     id: 'safescan',
+    diagram: 'safescan',
     name: 'SafeScan',
-    summary: 'Claude와 연결해 쓰는 웹 보안 자동 검사 도구 · 해커톤',
+    summary: '오픈소스 보안 도구를 통합한 웹 취약점 점검 프레임워크',
     period: '2026.10',
     kind: '팀',
     role: '팀 리더 · 기획 · 핵심 개발 · 7인 팀',
     layers: ['화면', '서버', 'AI'],
-    award: '해커톤 인기상',
     featured: true,
     stack: ['Node.js', 'React', 'MCP', 'Claude'],
     duties: [
-      '팀원이 검사 기능을 각자 만들어 끼울 수 있는 공통 구조 설계 · 개발',
-      '검사 실행부터 발견된 문제 관리까지 한곳에서 하는 대시보드 개발',
-      'Claude가 프로젝트를 읽고 수정안을 제출하도록 연결(MCP)',
+      '플러그인 구조 설계, 점검 실행 엔진 · CLI 개발',
+      '점검 실행 · 이슈 관리 대시보드 개발',
+      'MCP 서버 개발로 Claude 연동, AI 코드 수정안 제안 기능 구현',
     ],
-    result: '1박 2일에 완성 · 예제 쇼핑몰에서 검사 7종으로 문제 85건을 38초에 발견',
+    result: '1박 2일 개발 · 테스트용 쇼핑몰에서 보안 이슈 85건 탐지 (38초)',
     points: [
       '보안 도구 7종을 한 화면에서 실행 · 이슈 관리 · AI 수정안',
       '1박 2일 해커톤 인기상(Techeer 멘토 평가)',
     ],
     links: [{ label: 'GitHub', url: 'https://github.com/2026-team-p/safescan' }],
     shots: [
-      { src: '/projects/safescan/issues.webp', label: '발견된 문제 관리' },
-      { src: '/projects/safescan/result.webp', label: '검사 결과 · 모듈별 수치' },
-      { src: '/projects/safescan/setup.webp', label: '프로젝트에 맞는 검사 고르기' },
+      { src: '/projects/safescan/issues.webp', label: '이슈 관리' },
+      { src: '/projects/safescan/result.webp', label: '점검 결과' },
+      { src: '/projects/safescan/setup.webp', label: '점검 설정' },
     ],
   },
   {
     id: 'codin',
+    diagram: 'codin',
     name: 'CodiN',
-    summary: '인천대 정보기술대학 공식 SNS',
+    summary: '인천대 정보기술대학 공식 커뮤니티 서비스',
     period: '2025.08 – 2026.06',
     kind: '팀',
     role: '프론트엔드 리드 · 7인 팀',
     layers: ['화면'],
-    award: '개발대회 대상',
     featured: true,
     stack: ['Next.js', 'TypeScript', 'FCM'],
     duties: [
-      '프론트엔드 프로젝트 초기 구성, 폴더 구조 정리, 팀원 PR 병합',
-      '메인 · 게시판 · 글쓰기 · 댓글 · 신고 · 마이페이지 화면 개발',
-      '푸시 알림(FCM) 연동, 게시글이 늦게 뜨는 문제의 체감 속도 개선',
+      '프론트엔드 초기 세팅 · 프로젝트 구조 설계, PR 병합 관리',
+      '메인 · 게시판 · 댓글 · 신고 · 마이페이지 UI 개발',
+      'FCM 푸시 알림 연동, 게시글 로딩 UX 개선',
     ],
-    result: '실사용자 50명 피드백 반영 후 정보기술대학 전교 배포 · 대상',
+    result: '실사용자 50명 피드백 반영 후 정보기술대학 전체 배포',
     points: [
       '실사용자 50인 피드백 반영 후 전교 배포',
       '메인 · 게시판 · 댓글 · 신고 · 마이페이지 · 알림 화면 담당',
@@ -222,24 +215,24 @@ export const projects: Project[] = [
   },
   {
     id: 'attune',
+    diagram: 'attune',
     name: 'Attune',
-    summary: '멀티모달 AI 심리 상담 · 졸업작품',
+    summary: '3D 아바타 기반 AI 심리 상담 서비스 · 졸업작품',
     period: '2025.07 – 2026.05',
     kind: '팀',
     // 원본: 4인(백엔드 2 · 프론트 1 · AI/ML 1). AI 모델은 AI/ML 팀원 담당 → 맡은 범위에서 AI 를 끈다
     role: '팀 리더 · 프론트엔드 전담 · 4인 팀',
     layers: ['화면'],
-    award: '창의적 종합설계 인기상',
     featured: true,
     stack: ['React', 'Three.js', 'VRM', 'WebSocket'],
     duties: [
-      '사용자 흐름 정리, TDD 도입, 역할 분배 등 11개월 일정 관리',
-      'Three.js로 감정에 따라 표정과 시선이 바뀌는 3D 상담사 개발',
-      '상담이 끊기지 않도록 WebSocket 연결 · 재연결과 세션 관리',
+      '일정 · 업무 분배 관리, 유저 플로우 설계, TDD 도입',
+      'Three.js(VRM) 기반 3D 아바타 표정 · 립싱크 · 애니메이션 구현',
+      'WebSocket 실시간 음성 · 영상 전송, 연결 · 응답 시간 초과 처리',
     ],
-    result: '11개월 만에 배포 완료 · 졸업작품 전시회 관람객 투표 인기상',
+    result: '11개월간 개발 · 서비스 배포 완료',
     points: [
-      '감정 분석 결과에 따라 3D 아바타 표정 · 시선이 실시간 반응',
+      '말하면 3D 아바타가 자막 · 음성 · 립싱크로 실시간 응답',
       '11개월 팀 운영 · 배포 완료',
     ],
     links: [
@@ -257,31 +250,31 @@ export const projects: Project[] = [
   },
   {
     id: 'hangeoleum',
+    diagram: 'hangeoleum',
     name: '한걸음',
     summary: '가족 친목 모바일 앱',
     period: '2023',
     kind: '팀',
-    role: '프론트엔드 사실상 전담 · 4인 팀 · 1학년',
+    role: '프론트엔드 개발 · 4인 팀',
     layers: ['화면', '앱'],
-    award: '콘테SW트 우수상',
-    stack: ['React Native', 'GPT API'],
+    stack: ['React Native', 'Axios'],
     duties: [
-      '메인 · 질문과 답변 · 편지 · 앨범 · 가족 퀴즈 화면 개발',
-      'GPT API로 가족 대화 질문을 만드는 기능 연동 (일부 구현)',
-      '개발이 막힌 팀원과 1:1로 대화해 발표 · 홍보로 역할 조정',
+      '메인 · Q&A · 편지 · 앨범 · 퀴즈 UI 개발',
+      'API 계층 구성, 서버 GPT가 만든 오늘의 질문 · 가족 답변 화면 연동',
+      '팀원 면담을 통한 발표 · 홍보 업무 재분배',
     ],
-    result: 'COEX 14팀 최종 발표 · 현장 투표 2위 · 우수상',
+    result: 'COEX 최종 발표 14팀 중 현장 투표 2위',
     points: [
-      'GPT API로 가족 맞춤 대화 질문 생성 (일부 구현)',
+      '서버 GPT가 매일 만드는 가족 질문 · 답변 화면 개발',
       'COEX 14팀 최종 발표 · 현장 투표 2위 · 우수상',
     ],
     links: [{ label: 'GitHub', url: 'https://github.com/ForOneStep' }],
     // 2026.11 재정비 컷(remake/flat-ui, 서버가 죽어 mock 데이터) + 2023 현장 사진
     shots: [
+      { src: '/projects/hangeoleum/한걸음 프론트 사진.webp', label: '2023 출품 화면', focus: '50% 50%' },
       { src: '/projects/hangeoleum/app-home.webp', label: '홈 · 오늘의 질문 (2026 재정비)', fit: 'contain' },
       { src: '/projects/hangeoleum/app-answers.webp', label: '가족 답 피드', fit: 'contain' },
       { src: '/projects/hangeoleum/app-quiz.webp', label: '가족 퀴즈 결과', fit: 'contain' },
-      { src: '/projects/hangeoleum/한걸음 프론트 사진.webp', label: '2023 출품 화면', focus: '50% 50%' },
       { src: '/projects/hangeoleum/한걸음 투표 사진.webp', label: 'COEX 현장 투표', focus: '50% 50%' },
       { src: '/projects/hangeoleum/한걸음 수상 사진.webp', label: '우수상 수상', focus: '50% 50%' },
       { src: '/projects/hangeoleum/한걸음 단체사진.webp', label: '팀', focus: '50% 50%' },
@@ -289,17 +282,18 @@ export const projects: Project[] = [
   },
   {
     id: 'meal',
+    diagram: 'meal',
     name: '인천대 학식 앱',
-    summary: '학식 메뉴 위젯 앱 · 웹',
+    summary: '학식 메뉴 조회 앱 · 홈 화면 위젯',
     period: '2023 – 2026',
     kind: '개인',
-    role: '1인 · 기획부터 개발, 출시까지',
+    role: '1인 개발 · 기획부터 출시까지',
     layers: ['화면', '앱', '운영'],
-    stack: ['React Native', 'Widget', 'Web'],
+    stack: ['React Native', 'Android Widget', 'Next.js'],
     duties: [
-      '휴대폰 홈 화면에서 메뉴를 바로 보는 위젯 개발',
-      '서버 수집이 캡차로 막히자 앱에서 직접 수집하도록 변경',
-      '오늘 메뉴만 기기에 저장해 위젯이 바로 뜨도록 개선',
+      'Android 홈 화면 위젯 개발',
+      '서버 크롤링 차단 이후 클라이언트 수집 방식으로 전환',
+      '로컬 캐싱 적용으로 위젯 로딩 속도 개선',
     ],
     result: '앱 출시 · 다운로드 100+ · 에브리타임 좋아요 190',
     points: [
@@ -317,19 +311,20 @@ export const projects: Project[] = [
   },
   {
     id: 'libqr',
+    diagram: 'library-qr',
     name: '도서관 QR 앱',
-    summary: '도서관 입장 QR 위젯 앱',
+    summary: '도서관 출입 QR 앱 · 홈 화면 위젯',
     period: '2024 – 2026',
     kind: '개인',
     role: '기획 · 앱 개발 · 출시 담당',
     layers: ['앱', '운영'],
-    stack: ['React Native', 'Kotlin', 'Widget'],
+    stack: ['React Native', 'Android Widget'],
     duties: [
-      '도서관 입구에서 불편을 발견하고 에브리타임으로 수요조사',
-      '선배가 만든 QR 생성 코드를 앱과 홈 화면 위젯에 연결해 출시',
-      '2026년 재정비: 끊긴 QR 서버 대신 기기에서 직접 QR 생성',
+      '에브리타임 수요조사로 사용자 니즈 검증',
+      'QR 생성 모듈(선배 개발)을 앱 · 홈 화면 위젯에 연동',
+      'QR API 중단 이후 온디바이스 생성 방식으로 전환 (2026)',
     ],
-    result: '도서관 입장 QR 준비 시간 30초 → 5초',
+    result: '출입 QR 준비 시간 30초 → 5초',
     points: [
       '위젯에서 QR 즉시 표시, 발급 30초 → 5초 · 에브리타임 수요조사로 검증 후 착수',
       '2026.11 재정비: 끊긴 QR API 를 기기 내 생성으로 교체 · 토큰 캐시로 재로그인 제거',
@@ -346,23 +341,23 @@ export const projects: Project[] = [
   {
     // 역할에 "AI 에이전트 운용"을 명시한다 — 면접에서 코드 질문이 와도 서술과 어긋나지 않게.
     id: 'halu',
+    diagram: 'halu',
     name: '하루 스튜디오',
-    summary: '하루 단위 앱을 만드는 1인 스튜디오 · 앱 7 + 원샷 15',
+    summary: '앱 7개를 개발하는 1인 앱 스튜디오',
     period: '2025.08 – 운영 중',
     kind: '개인',
-    role: '1인 · AI 에이전트 운용',
+    role: '1인 개발 · 기획부터 배포까지',
     layers: ['화면', '서버', '앱', '운영'],
-    featured: true,
-    ai: '코드 작성은 AI 코딩 에이전트, 기획 · 출시 기준 · 출시 여부는 직접 결정',
+    ai: '구현에 AI 코딩 에이전트 활용, 테스트 통과를 배포 조건으로 적용',
     // 하루타 백엔드 — Express+TS · Postgres · JWT/refresh · rate-limit · vitest+e2e · ci.yml,
     //       voca-halu src/worker.js — Workers AI TTS 3단계 대체 호출 · 엣지 캐시 30일 · Actions 배포
-    stack: ['Express · TS', 'Postgres', 'Cloudflare Workers', 'Capacitor'],
+    stack: ['Express · TS', 'Cloudflare Workers', 'PostgreSQL', 'Capacitor'],
     duties: [
-      '앱 기획부터 Play 출시까지 전 과정 결정 · 운영',
-      '검사 → 빌드 → 서명 → 업로드를 명령 한 줄로 묶은 출시 도구 제작',
-      'AI가 작성한 코드는 테스트를 통과해야만 출시하도록 기준 설정',
+      '서비스 기획, 백엔드 API · DB 설계 (Express · PostgreSQL)',
+      'CI 파이프라인 구축: 타입 검사 · 린트 · 테스트 · 빌드 자동화',
+      '빌드 · 서명 · Play 업로드 배포 자동화 스크립트 개발',
     ],
-    result: '하루타 실계정 41 · 앱 4개 Play 비공개 테스트 · 테스트 5,000+',
+    result: '하루타 실사용 계정 41개 · 앱 4개 Play 비공개 테스트 · 자동 테스트 5,000+',
     points: [
       '하루타 웹 운영(실계정 41) · 하루이 Windows 배포 · Play 비공개 테스트 4',
       '검사 → 빌드 → 서명 → Play 업로드 한 줄 출시 도구 제작 · 테스트 5,000+',
@@ -373,31 +368,32 @@ export const projects: Project[] = [
       { label: '포카보카 코드', url: 'https://github.com/SooHwanIT/voca-halu' },
     ],
     shots: [
-      { src: '/projects/halu/12-plate.webp', label: '하루이 · 위젯 모음', focus: '50% 50%' },
-      { src: '/projects/haluta/하루타 메인 사진.webp', label: '하루타 · 타자 연습' },
-      { src: '/projects/halu/1-daily.webp', label: '하루이 · 오늘', fit: 'contain' },
       { src: '/projects/halu/10-widget-week.webp', label: '하루이 · 주간', fit: 'contain' },
+      { src: '/projects/haluta/하루타 메인 사진.webp', label: '하루타 · 타자 연습' },
+      { src: '/projects/halu/12-plate.webp', label: '하루이 · 위젯 모음', focus: '50% 50%' },
+      { src: '/projects/halu/1-daily.webp', label: '하루이 · 오늘', fit: 'contain' },
       { src: '/projects/haluta/하루타 결과화면.webp', label: '하루타 · 결과 · 랭킹' },
     ],
   },
   {
     // 근거: 야파 저장소 README · docs/AI_RESEARCH.md · android-app/PIPELINE.md · docs/BACKUP.md (2026-11 기준).
     id: 'yappa',
+    diagram: 'yappa',
     name: '야파 Yappa',
-    summary: 'AI 친구들과 영어로 수다 · 게임하는 회화 앱',
+    summary: 'AI 캐릭터와 대화하는 영어 회화 앱',
     period: '2026.11 – 운영 중',
     kind: '개인',
-    role: '1인 · AI 에이전트 운용',
+    role: '1인 개발 · 기획부터 배포까지',
     layers: ['화면', '서버', 'AI', '앱', '운영'],
-    ai: '코드 작성은 AI 코딩 에이전트, 게임 진행 구조와 모델 배치는 직접 설계',
+    ai: '구현에 AI 코딩 에이전트 활용, 게임 진행 구조와 모델 구성은 직접 설계',
     featured: true,
     stack: ['Gemini', 'Capacitor'],
     duties: [
-      '게임 규칙 · 차례 · 점수는 서버가 맡고 AI는 대사만 하도록 설계',
-      '기능별로 AI 모델을 나누고, 응답이 늦으면 다음 모델을 호출하도록 구성',
-      '사용자별 AI 비용을 확인하는 관리 화면 기획 · 운영',
+      '게임 상태는 서버가 관리하고 LLM은 대사 생성만 담당하는 구조 설계',
+      '기능별 LLM 모델 분리, 응답 지연 시 Fallback 모델 호출 구현',
+      '사용자 · 기능별 LLM 비용 모니터링 대시보드 구축',
     ],
-    result: '투표 단계에서 멈추던 문제 해결 · 게임 10종 · Play 비공개 테스트 제출',
+    result: '게임 진행 중단 오류 해결 · 게임 10종 · Play 비공개 테스트 제출',
     points: [
       'AI 셋과 마피아 · 단톡, 진행 규칙은 서버 · AI 는 턴별 지시만',
       '틀린 문장 즉시 교정 → 간격 복습 · Play 비공개 테스트 제출',
@@ -513,7 +509,7 @@ export const projects: Project[] = [
 const FEATURED_ORDER = ['agent', 'safescan', 'attune', 'codin', 'yappa'];
 export const featuredProjects: Project[] = FEATURED_ORDER.map((id) => projects.find((x) => x.id === id)!).filter((x) => x?.featured);
 export const otherProjects: Project[] = projects.filter((x) => !featuredProjects.includes(x));
-// 탭에는 정체성(풀스택 · AI · 출시)과 가까운 것만. etyvoca · Relia · 멀티 타이머 · 기타는 한 장 보기에만 남긴다.
+// 탭에는 정체성(AI · 서버 · 출시)과 가까운 것만. etyvoca · Relia · 멀티 타이머 · 기타는 한 장 보기에만 남긴다.
 const TAB_HIDDEN = ['etyvoca', 'relia', 'timer', 'etc'];
 export const otherProjectsInTab: Project[] = otherProjects.filter((x) => !TAB_HIDDEN.includes(x.id));
 
@@ -540,8 +536,8 @@ const confirmedAwards: Award[] = [
     note: '이커머스 상담 AI 에이전트 · 3인 팀',
     role: '설계 · 개발 전반 담당, 업무 분배 (3인 팀)',
     desc: [
-      '전 팀 같은 LLM(qwen2.5-14b) · 멘토 투표 순위 1등',
-      '정답률 10% → 83–86% · 보안 · 예외 질문 19/19 · 26개 버전 측정 기록 공개',
+      '모든 팀이 같은 AI 모델을 쓰는 조건에서 멘토 투표 1등',
+      '정답률 10% → 83–86%, 26개 버전의 측정 기록을 모두 공개',
     ],
     image: '/projects/agent/score.svg',
     imageCaption: '정답률 변화(실측)',
@@ -571,7 +567,7 @@ const confirmedAwards: Award[] = [
     host: '인천대학교',
     desc: [
       '감정에 반응하는 3D 아바타 상담 화면 개발 · 현장 시연',
-      '11개월간 회의 목표 설정 · 역할 분배 · 관람객 투표로 수상',
+      '11개월간 팀 일정과 역할 분배 관리 · 관람객 투표로 수상',
     ],
     image: '/projects/attune/어튠 상담 페이지.webp',
     imageCaption: 'Attune 상담 화면',
@@ -662,8 +658,8 @@ export const paper = {
   title: 'MLOps 환경에서 AI 데이터 및 모델 신뢰성 향상을 위한 블록체인 기술',
   lab: { name: '분산 웹 연구실 학부 연구생', org: '인천대 정보기술대학', period: '2025.07 – 2025.12' },
   points: [
-    '주제 선정부터 설계, 구현, 실험, 논문 작성, 포스터 발표까지 담당',
-    '학습 코드나 설정값이 몰래 바뀌면 모델 등록을 자동으로 막는 시스템 구현',
+    '연구 주제 선정, 시스템 설계 · 구현 · 실험, 논문 작성, 포스터 발표',
+    '코드 · 파라미터 위변조를 탐지해 모델 등록을 차단하는 MLflow 연동 시스템 구현',
     '한국정보과학회 학술대회 논문 · DBpia 등록',
     '6개월간 주 2–3편 논문 읽기 · 매주 발표',
   ],

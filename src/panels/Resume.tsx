@@ -19,75 +19,67 @@ export function Resume({ onClose }: { onClose: () => void }) {
 
       <article className="rv-paper">
         <header className="rv-head">
-          <div>
-            <h1>{r.name}</h1>
-            <p className="rv-role">{r.role}</p>
-            <p className="rv-line">{r.line}</p>
+          <div className="rv-top">
+            <p className="rv-name">{r.name}</p>
+            <div className="rv-contact">{r.contact.map((c) => <span key={c}>{c}</span>)}</div>
           </div>
-          <div className="rv-contact">
-            {r.contact.map((c) => <span key={c}>{c}</span>)}
-            <span>{r.education.school} · {r.education.status} · 학점 {r.education.gpa}</span>
-          </div>
+          <h1>{r.headline}</h1>
+          <p className="rv-intro">{r.intro}</p>
+          <p className="rv-edu">{r.education}</p>
         </header>
 
-        <ul className="rv-summary">
-          {r.summary.map((s) => <li key={s}>{s}</li>)}
+        <ul className="rv-facts">
+          {r.facts.map((f) => <li key={f.n}><b>{f.n}</b><span>{f.t}</span></li>)}
         </ul>
 
         <section className="rv-sec">
           <h2>프로젝트</h2>
           {r.projects.map((p) => (
             <div className="rv-proj" key={p.name}>
-              <div className="rv-proj-h">
-                <h3>{p.name}</h3>
-                <span className="rv-period">{p.period}</span>
+              <div className="rv-side">
+                <b>{p.name}</b>
+                <span>{p.period}</span>
+                <span>{p.role}</span>
               </div>
-              <div className="rv-proj-m">{p.team} · {p.stack}{p.link ? ` · ${p.link}` : ''}</div>
-              <ul>{p.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
-              {p.ai && <p className="rv-ai"><b>AI 사용</b>{p.ai}</p>}
+              <div className="rv-main">
+                <h3>{p.title}</h3>
+                {p.problem && <p className="rv-problem">{p.problem}</p>}
+                <ul>{p.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
+                <p className="rv-result"><b>성과</b>{p.result}</p>
+                <p className="rv-meta">{p.stack}{p.link && <> <i>|</i> {p.link}</>}</p>
+                {p.ai && <p className="rv-meta">{p.ai}</p>}
+              </div>
             </div>
           ))}
-          <div className="rv-others">
-            {r.others.map((o) => (
-              <div key={o.name}><b>{o.name}</b> {o.note}</div>
-            ))}
+        </section>
+
+        <section className="rv-sec">
+          <h2>기타 프로젝트</h2>
+          <div className="rv-rows">
+            {r.others.map((o) => <div key={o.name}><b>{o.name}</b><span>{o.note}</span></div>)}
           </div>
         </section>
 
         <section className="rv-sec">
           <h2>수상</h2>
-          <table className="rv-awards">
-            <tbody>
-              {r.awards.map((a) => (
-                <tr key={a.name}>
-                  <td className="y">{a.year}</td>
-                  <td>{a.name}</td>
-                  <td className="p">{a.prize}</td>
-                  <td className="s">{a.scope}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <ul className="rv-awards">
+            {r.awards.map((a) => <li key={a.name}><span>{a.year}</span><b>{a.prize}</b>{a.name}</li>)}
+          </ul>
         </section>
 
-        <div className="rv-two">
-          <section className="rv-sec">
-            <h2>연구</h2>
-            <ul>{r.research.map((x) => <li key={x}>{x}</li>)}</ul>
-            <h2>활동</h2>
-            <ul>{r.activities.map((x) => <li key={x}>{x}</li>)}</ul>
-          </section>
-          <section className="rv-sec">
-            <h2>교육 · 멘토링</h2>
-            <ul>{r.teaching.map((x) => <li key={x}>{x}</li>)}</ul>
-            <h2>기술</h2>
-            <dl className="rv-skills">
-              {r.skills.map((s) => (
-                <div key={s.k}><dt>{s.k}</dt><dd>{s.v}</dd></div>
-              ))}
-            </dl>
-          </section>
-        </div>
+        <section className="rv-sec">
+          <h2>활동</h2>
+          <div className="rv-rows">
+            {r.activities.map((a) => <div key={a.name}><span>{a.period}</span><span><b>{a.name}</b> {a.note}</span></div>)}
+          </div>
+        </section>
+
+        <section className="rv-sec">
+          <h2>기술 스택</h2>
+          <div className="rv-rows">
+            {r.skills.map((k) => <div key={k.k}><b>{k.k}</b><span>{k.v}</span></div>)}
+          </div>
+        </section>
       </article>
     </div>
   );

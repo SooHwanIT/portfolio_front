@@ -34,9 +34,6 @@
 .pj-row.featured .n { font-size: 22px; }
 .pj-row.featured:not(.on) .n { color: var(--fg-2); }
 .pj-row.featured:not(.on) .k { color: var(--fg-2); }
-.pj-row .s { grid-column: 2 / -1; font-size: 15px; color: var(--fg-3); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pj-row .s.aw { font-weight: 500; color: var(--accent); }
-.pj-row.featured:not(.on) .s.aw { color: var(--fg-2); }
 
 /* ── 오른쪽 인화지 ── */
 .pj-sheet-wrap { position: relative; min-height: 0; min-width: 0; }
@@ -49,110 +46,67 @@
 /* 1. 제목 */
 .pj-title { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
 .pj-title h2 { font-size: clamp(30px, 2.1vw, 34px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap; }
-.pj-award { font-family: var(--mono); font-size: 15px; color: var(--accent); border: 1px solid var(--accent); padding: 2px 7px; border-radius: 3px; white-space: nowrap; }
 .pj-sum { color: var(--fg-2); font-size: 18.5px; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* 2. 링크 */
-.pj-links { display: flex; gap: 16px; margin-top: clamp(8px, 1.3vh, 12px); }
+.pj-links { display: flex; align-items: center; gap: 16px; margin-top: clamp(8px, 1.3vh, 12px); }
+/* 그림 종류: 아키텍처 · 유저 플로우 · 화면 */
+.pj-views { margin-left: auto; display: flex; border: 1px solid var(--line-2); }
+.pj-views button { font: 600 14px/1 var(--sans); color: var(--fg-3); background: none; border: 0; padding: 6px 12px; cursor: pointer; }
+.pj-views button + button { border-left: 1px solid var(--line-2); }
+.pj-views button:hover { color: var(--fg); }
+.pj-views button.on { color: var(--bg); background: var(--accent); }
+.pj-cut.pj-dia { max-width: 100%; aspect-ratio: 1600 / 620; }
 
-/* 3. 프레임 */
-.pj-frames {
-  flex: 1 1 auto; min-height: 0;
-  display: flex; flex-direction: column; justify-content: flex-start;
-  margin-top: clamp(10px, 1.8vh, 18px);
-}
+/* 3. 그림 — 남은 높이를 다 쓴다. 왼쪽 큰 그림(원본 비율 · 원본 밝기), 오른쪽 작은 그림 목록 */
+.pj-frames { flex: 1 1 auto; min-height: 0; display: flex; gap: 14px; margin-top: clamp(10px, 1.8vh, 18px); }
 .pj-cut {
-  position: relative; width: 100%;
-  aspect-ratio: 2 / 1;
-  max-height: clamp(170px, 30vh, 330px);
-  flex: 0 1 auto; min-height: 0;
-  border: 1px solid var(--line-2);
-  background: var(--bg-2);
-  overflow: hidden;
+  position: relative; flex: 0 1 auto; align-self: flex-start;
+  height: 100%; max-height: 440px; max-width: 74%; aspect-ratio: var(--ar, 1.7778);
+  border: 1px solid var(--line-2); background: var(--bg-2); overflow: hidden; cursor: zoom-in;
 }
-.pj-cut-move { position: absolute; inset: -8px; }
-/* 사진 비율을 따라가는 틀: 늘리거나 잘라내지 않는다 */
-.pj-cut-fit { width: auto; align-self: flex-start; height: clamp(170px, 30vh, 330px); max-width: 100%; aspect-ratio: var(--ar, 1); }
-.pj-cut-fit .pj-cut-move { inset: 0; }
-.pj-cut-fit .pj-cut-img { object-fit: contain; }
-.pj-cut-img {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; display: block;
-  filter: brightness(.8) contrast(1.04);
-  user-select: none; -webkit-user-drag: none;
-}
-/* 세로(모바일) 화면: 큰 틀 하나에 전부 나란히 세운다 — 잘라내지 않고 contain */
-.pj-cut-portrait { aspect-ratio: auto; height: clamp(200px, 34vh, 360px); max-height: none; }
-.pj-phones {
-  position: absolute; inset: 0;
-  display: flex; align-items: stretch; justify-content: center; gap: 1px;
-  padding: 10px 0;
-}
-.pj-phones img {
-  display: block; height: 100%; width: auto; max-width: 24%;
-  object-fit: contain;
-  filter: brightness(.9) contrast(1.02);
-  user-select: none; -webkit-user-drag: none;
-}
-.pj-phones img + img { border-left: 1px solid var(--line); padding-left: 1px; }
+.pj-cut-move { position: absolute; inset: 0; }
+.pj-cut-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; user-select: none; -webkit-user-drag: none; }
+.pj-cut-portrait { width: 100%; max-width: 100%; aspect-ratio: auto; cursor: default; border: 0; background: none; }
+.pj-phones { position: absolute; inset: 0; display: flex; align-items: stretch; gap: 12px; }
+.pj-phones img { display: block; height: 100%; width: auto; max-width: 24%; object-fit: contain; object-position: 0 0; cursor: zoom-in; user-select: none; -webkit-user-drag: none; }
 
-.pj-strip {
-  display: grid; grid-auto-flow: column; gap: 1px;
-  margin-top: 1px;
-  width: fit-content; max-width: 100%;
-  background: var(--line); border: 1px solid var(--line);
-}
-.pj-thumb {
-  position: relative; display: block; height: 72px; width: 100%; min-width: 0;
-  padding: 0; overflow: hidden; background: var(--bg-2);
-}
-.pj-thumb img {
-  display: block; width: 100%; height: 100%; object-fit: cover;
-  filter: brightness(.55) contrast(1.04); transition: filter .15s;
-  -webkit-user-drag: none;
-}
-.pj-thumb:hover img, .pj-thumb.on img { filter: brightness(.85) contrast(1.04); }
-.pj-thumb.on { outline: 1px solid var(--accent); outline-offset: -1px; z-index: 1; }
-.pj-thumb:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
-.pj-thumb.empty { width: 144px; }
+.pj-aside { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.pj-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 6px; }
+.pj-thumb { display: block; width: 100%; max-width: 130px; aspect-ratio: 16 / 10; min-width: 0; padding: 0; overflow: hidden; background: var(--bg-2); border: 1px solid var(--line-2); }
+.pj-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .7; transition: opacity .15s; -webkit-user-drag: none; }
+.pj-thumb:hover img, .pj-thumb.on img { opacity: 1; }
+.pj-thumb.on, .pj-thumb:focus-visible { border-color: var(--accent); outline: none; }
 
 /* 4. 캡션 */
-.pj-cap {
-  min-height: 20px; line-height: 1.5; margin-top: 4px;
-  font-family: var(--mono); font-size: 15px; letter-spacing: .04em; color: var(--fg-3);
-  font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.pj-cap .sep { margin: 0 6px; }
+.pj-cap { font-size: 15px; line-height: 1.5; color: var(--fg-3); word-break: keep-all; }
 
-@media (max-height: 760px) {
-  .pj-thumb, .pj-thumb.empty { height: 44px; }
-}
+/* 크게 보기 */
+.pj-zoom { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; background: rgba(8, 9, 11, .92); cursor: zoom-out; }
+.pj-zoom img { max-width: 100%; max-height: calc(100vh - 92px); min-height: min(70vh, 100%); object-fit: contain; }
+.pj-zoom span { font-size: 15px; color: var(--fg-2); }
+
 @media (max-width: 960px) {
   .pj { grid-template-columns: 1fr; }
 }
 
 /* 낮은 화면(≤760px 높이)에서는 큰 컷과 본문을 한 단계 줄여 스크롤 없이 맞춘다 */
 @media (max-height: 760px) {
-  .pj-cut { max-height: 24vh !important; }
-  .pj-cut-fit { height: 24vh; }
-  .pj-cut-portrait { height: 28vh; max-height: none !important; }
   .pj-sum { font-size: 17px; }
 }
 @media (max-height: 760px) {
   .pj-row { padding-top: 3px; padding-bottom: 3px; }
   .pj-row.featured .n { font-size: 20px; line-height: 1.3; }
-  .pj-row .s { font-size: 15px; line-height: 1.3; }
   .pj-group + .pj-group { margin-top: 8px; }
   .pj-group-label { padding: 4px 0; }
 }
 
 /* 개인 프로젝트 행은 한 줄(이름 + 종류)로 접어 목록 전체가 한 화면에 들어가게 한다. 요약은 오른쪽 인화지에 있다. */
-.pj-row:not(.featured) .s { display: none; }
 .pj-row:not(.featured) { padding-top: clamp(5px, 0.9vh, 8px); padding-bottom: clamp(5px, 0.9vh, 8px); }
 @media (max-height: 760px) {
   .pj-row:not(.featured) { padding-top: 3px; padding-bottom: 3px; }
 }
 
-/* 역할 → 직접 한 일 → 결과 */
+/* 역할 → 담당 업무 → 성과 */
 .pj-duty {
   display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: clamp(5px, 0.9vh, 9px) 12px; align-items: baseline;
   margin-top: clamp(8px, 1.4vh, 14px); padding-top: clamp(8px, 1.4vh, 14px);
@@ -169,4 +123,4 @@
 
 /* 한 줄 말줄임 글자의 아래 획이 잘리지 않게 */
 .pj-sum { line-height: 1.55; }
-.pj-cap { line-height: 1.6; min-height: 24px; }
+
