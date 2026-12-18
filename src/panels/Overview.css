@@ -142,3 +142,12 @@
 .ov-shots img { flex: none; height: 200px; width: auto; max-width: 85%; object-fit: contain; background: var(--bg-2); border: 1px solid var(--line); scroll-snap-align: start; }
 .ov-shots.portrait img { height: 260px; }
 @media print { .ov-shots { display: none; } }
+
+/* 아키텍처 · 유저 플로우 그림 — 글자가 읽히도록 본문 너비 그대로 위아래로. 누르면 원본 크기로 연다 */
+.ov-dia { display: grid; gap: 12px; margin-top: 14px; }
+.ov-dia-fig { display: block; color: inherit; text-decoration: none; }
+.ov-dia-fig img { display: block; width: 100%; aspect-ratio: 1600 / 620; object-fit: contain; background: var(--bg-2); border: 1px solid var(--line); }
+.ov-dia-fig span { display: block; margin-top: 4px; font-size: 14px; color: var(--fg-3); }
+.ov-dia-fig:hover img { border-color: var(--line-2); }
+@media print { .ov-dia { break-inside: avoid; } }
+.ov-goal { margin-top: 8px; font-size: 17px; line-height: 1.6; color: var(--fg); word-break: keep-all; }

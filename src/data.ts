@@ -13,10 +13,11 @@ export const profile = {
   // 관통선: 한걸음(GPT) → Attune(감정→3D) → AI 명함 체험 → 야파(AI 다인 대화 서버) → AI 신뢰성 논문.
   // taglineEm 은 tagline 끝에서 강조색으로 보일 부분.
   // 캡스톤(26개 버전 측정) · 논문(실험) · 하루 스튜디오(출시)에 공통된 일하는 방식
-  tagline: '숫자로 확인하고,',
-  taglineEm: '출시까지 해내는 개발자',
+  tagline: '끝낼 때까지가 아니라,',
+  taglineEm: '될 때까지 합니다',
   // 소개 탭에는 두 줄짜리만. 긴 소개(intro)는 한 장 보기에 남는다.
-  introShort: 'LLM 에이전트, MLOps 연구, 웹 · 앱 서비스를 직접 개발하고 배포합니다. 인천대학교 컴퓨터공학부 · 학점 4.08 / 4.5',
+  // ** 사이는 강조색, \n 은 줄바꿈
+  introShort: '**LLM 에이전트**, **MLOps 연구**, **웹 · 앱 서비스**를\n직접 개발하고 배포합니다.\n인천대학교 컴퓨터공학부 · 학점 4.08 / 4.5',
   intro: '팀 프로젝트: 팀 리더(SafeScan 7인 · Attune 4인), 프론트엔드 리드(CodiN 7인). 개인 프로젝트: 상담 AI 에이전트(정답률 10% → 86%), 야파(AI 다인 대화 서버), 하루타 백엔드(Express · Postgres · CI). 연구: MLOps × 블록체인(KSC 2025 제1저자). 인천대 컴퓨터공학부 · 학점 4.08 / 4.5',
   email: 'ghks36912@naver.com',
   location: '인천광역시 연수구',
@@ -111,6 +112,7 @@ export type Project = {
   featured?: boolean; // 먼저 보여줄 프로젝트 — 라벨 없이 목록 앞쪽 그룹 + 큰 글자로만 구분
   layers: Layer[]; // 직접 맡은 범위 — 팀 프로젝트는 실제 맡은 칸만 켠다
   ai?: string; // AI 활용 한 줄 — 제품 안의 AI와 개발 도구로서의 AI를 숨기지 않고 적는다
+  goal?: string; // 목표 — 왜 만들었고 무엇을 해내야 했는지 2–3줄. ** 사이는 강조색
   duties?: string[]; // 직접 한 일 2–3개. 있으면 points 대신 보인다. 한 줄 40자 안팎, 동사형 명사로 끝낸다
   result?: string; // 그 일로 나온 결과 한 줄
 };
@@ -135,6 +137,7 @@ export const projects: Project[] = [
     layers: ['화면', '서버', 'AI'],
     featured: true,
     stack: ['Python', 'qwen2.5-14b', 'BM25 · bge-m3', 'Streamlit'],
+    goal: '**작은 로컬 LLM**(Qwen2.5 14B) 하나로 실제 상담원 수준의 이커머스 고객 상담을 해내는 것이 목표였습니다. 모델을 키우는 대신 판단은 코드에 맡기고 검색 · 사실 검증을 붙여, 같은 모델로 **정답률 10% → 83–86%**를 만들었습니다.',
     duties: [
       'LLM은 의도 분류 · 답변 생성만, 조회 · 정책 판단은 코드로 처리하는 워크플로 설계',
       'BM25 + bge-m3 하이브리드 검색 기반 RAG 파이프라인 구축',
@@ -162,6 +165,7 @@ export const projects: Project[] = [
     layers: ['화면', '서버', 'AI'],
     featured: true,
     stack: ['Node.js', 'React', 'MCP', 'Claude'],
+    goal: '흩어져 있는 오픈소스 보안 도구(Semgrep · ZAP · Trivy 등)를 **하나의 플러그인 규격**으로 묶어, 명령 한 번으로 웹 서비스를 점검하는 도구를 만드는 과제였습니다. 1박 2일 안에 7명이 동시에 개발할 수 있는 구조가 필요했고, 찾은 이슈는 **Claude가 수정안**까지 제안하게 했습니다.',
     duties: [
       '플러그인 구조 설계, 점검 실행 엔진 · CLI 개발',
       '점검 실행 · 이슈 관리 대시보드 개발',
@@ -190,6 +194,7 @@ export const projects: Project[] = [
     layers: ['화면'],
     featured: true,
     stack: ['Next.js', 'TypeScript', 'FCM'],
+    goal: '인천대 정보기술대학 학생들이 실제로 쓸 **공식 커뮤니티(SNS)**를 만드는 과제였습니다. 게시판 · 댓글 · 알림처럼 매일 쓰는 기능을 웹과 앱(WebView)에서 함께 제공해야 했고, 실사용자 50명의 피드백을 거쳐 **정보기술대학 전체에 배포**했습니다.',
     duties: [
       '프론트엔드 초기 세팅 · 프로젝트 구조 설계, PR 병합 관리',
       '메인 · 게시판 · 댓글 · 신고 · 마이페이지 UI 개발',
@@ -197,12 +202,11 @@ export const projects: Project[] = [
     ],
     result: '실사용자 50명 피드백 반영 후 정보기술대학 전체 배포',
     points: [
-      '실사용자 50인 피드백 반영 후 전교 배포',
+      '실사용자 50명 피드백 반영 후 정보기술대학 전체 배포',
       '메인 · 게시판 · 댓글 · 신고 · 마이페이지 · 알림 화면 담당',
     ],
     links: [
       { label: 'GitHub', url: 'https://github.com/CodIN-INU' },
-      { label: '서비스', url: 'https://codin.inu.ac.kr/login' },
       { label: '소개', url: 'https://codin-recruit.vercel.app/' },
     ],
     portrait: true,
@@ -225,6 +229,7 @@ export const projects: Project[] = [
     layers: ['화면'],
     featured: true,
     stack: ['React', 'Three.js', 'VRM', 'WebSocket'],
+    goal: '말하면 표정과 목소리로 반응하는 **3D 아바타 심리 상담** 서비스입니다. 얼굴 · 음성 · 텍스트 감정을 함께 읽어 답에 반영하고, **CBT 5단계** 순서로 상담을 이어 가며, 답은 **3초 안에** 돌아와야 한다는 목표를 TDD 항목으로 세워 하나씩 검증했습니다.',
     duties: [
       '일정 · 업무 분배 관리, 유저 플로우 설계, TDD 도입',
       'Three.js(VRM) 기반 3D 아바타 표정 · 립싱크 · 애니메이션 구현',
@@ -258,6 +263,7 @@ export const projects: Project[] = [
     role: '프론트엔드 개발 · 4인 팀',
     layers: ['화면', '앱'],
     stack: ['React Native', 'Axios'],
+    goal: '대화가 줄어든 가족이 **매일 하나의 질문**에 답하며 서로를 알아 가게 하는 앱입니다. 서버가 GPT로 가족 맞춤 질문을 만들면, 앱에서 답을 나누고 편지 · 퀴즈 · 앨범으로 이어지도록 화면을 만들었습니다.',
     duties: [
       '메인 · Q&A · 편지 · 앨범 · 퀴즈 UI 개발',
       'API 계층 구성, 서버 GPT가 만든 오늘의 질문 · 가족 답변 화면 연동',
@@ -290,6 +296,7 @@ export const projects: Project[] = [
     role: '1인 개발 · 기획부터 출시까지',
     layers: ['화면', '앱', '운영'],
     stack: ['React Native', 'Android Widget', 'Next.js'],
+    goal: '학식 메뉴를 보려고 매번 학교 홈페이지를 여는 불편을 없애려고 만든 앱입니다. **홈 화면 위젯**만 봐도 오늘 메뉴가 보이는 것이 목표였고, 학교 사이트가 서버 크롤링을 막은 뒤에는 **기기가 직접 식단을 가져오는** 방식으로 바꿨습니다.',
     duties: [
       'Android 홈 화면 위젯 개발',
       '서버 크롤링 차단 이후 클라이언트 수집 방식으로 전환',
@@ -319,6 +326,7 @@ export const projects: Project[] = [
     role: '기획 · 앱 개발 · 출시 담당',
     layers: ['앱', '운영'],
     stack: ['React Native', 'Android Widget'],
+    goal: '도서관에 들어갈 때마다 앱을 열고 로그인해 QR을 띄우던 **30초**를 줄이는 것이 목표였습니다. 에브리타임 수요조사로 필요를 확인한 뒤 **위젯을 누르면 바로 QR**이 뜨게 만들었고, QR API가 끊긴 뒤에는 기기에서 직접 만들도록 바꿨습니다.',
     duties: [
       '에브리타임 수요조사로 사용자 니즈 검증',
       'QR 생성 모듈(선배 개발)을 앱 · 홈 화면 위젯에 연동',
@@ -352,6 +360,7 @@ export const projects: Project[] = [
     // 하루타 백엔드 — Express+TS · Postgres · JWT/refresh · rate-limit · vitest+e2e · ci.yml,
     //       voca-halu src/worker.js — Workers AI TTS 3단계 대체 호출 · 엣지 캐시 30일 · Actions 배포
     stack: ['Express · TS', 'Cloudflare Workers', 'PostgreSQL', 'Capacitor'],
+    goal: '혼자서 여러 앱을 **기획부터 출시 · 운영까지** 꾸준히 돌릴 수 있는 체계를 만드는 것이 목표였습니다. 앱마다 같은 백엔드 구조를 쓰고 테스트 · 빌드 · 서명 · Play 업로드까지 **자동화**해, 1인으로 앱 4개를 Play 비공개 테스트까지 올렸습니다.',
     duties: [
       '서비스 기획, 백엔드 API · DB 설계 (Express · PostgreSQL)',
       'CI 파이프라인 구축: 타입 검사 · 린트 · 테스트 · 빌드 자동화',
@@ -387,7 +396,8 @@ export const projects: Project[] = [
     layers: ['화면', '서버', 'AI', '앱', '운영'],
     ai: '구현에 AI 코딩 에이전트 활용, 게임 진행 구조와 모델 구성은 직접 설계',
     featured: true,
-    stack: ['Gemini', 'Capacitor'],
+    stack: ['Gemini', 'Cloudflare Workers', 'Capacitor'],
+    goal: 'AI 캐릭터 친구들과 **놀면서 영어 회화를 익히는** 앱입니다. 마피아 같은 다인 대화 게임에서 LLM이 진행까지 맡으면 게임이 멈춰 버려서, **진행은 서버 코드가, 대사만 LLM이** 맡는 구조로 바꾸는 것이 핵심 과제였습니다.',
     duties: [
       '게임 상태는 서버가 관리하고 LLM은 대사 생성만 담당하는 구조 설계',
       '기능별 LLM 모델 분리, 응답 지연 시 Fallback 모델 호출 구현',
@@ -404,40 +414,6 @@ export const projects: Project[] = [
       { src: '/projects/yappa/party.webp', label: '마피아 · AI 친구 셋과 토론' },
       { src: '/projects/yappa/fix.webp', label: '1:1 톡 · 문장 교정' },
       { src: '/projects/yappa/home.webp', label: '홈 · 친구가 먼저 말 걸기' },
-    ],
-  },
-  {
-    id: 'etyvoca',
-    name: 'etyvoca',
-    summary: '토익 영단어 학습 웹',
-    period: '2024',
-    kind: '개인',
-    role: '단독 개발 · 운영',
-    layers: ['화면', '운영'],
-    stack: ['Next.js'],
-    duties: [
-      '단어 학습 · 퀴즈 · 통계 화면 기획과 개발',
-      '틀린 단어를 자동으로 모아 다시 풀게 하는 복습 기능 개발',
-      '단어 페이지를 미리 만들어 두어 첫 화면 로딩 속도 개선',
-    ],
-    result: '서비스 배포 · 운영 (etyvoca.cloud)',
-    points: [
-      '정적 생성으로 SEO · 초기 진입 속도 확보',
-      '오답 자동 누적 · 복습 큐',
-    ],
-    links: [
-      { label: '서비스', url: 'https://etyvoca.cloud/' },
-      { label: 'GitHub', url: 'https://github.com/SooHwanIT/VocaMaster_public' },
-    ],
-    shots: [
-      { src: '/projects/etyvoca/etyvoca-dashboard.webp', label: '대시보드' },
-      { src: '/projects/etyvoca/에타이보카 메인화면.webp', label: '메인' },
-      { src: '/projects/etyvoca/etyvoca-word-study-grid (1).webp', label: '단어 학습' },
-      { src: '/projects/etyvoca/etyvoca-quiz-choice (1).webp', label: '퀴즈' },
-      { src: '/projects/etyvoca/etyvoca-test-mode (1).webp', label: '테스트 모드' },
-      { src: '/projects/etyvoca/etyvoca-player-mode (1).webp', label: '플레이어 모드' },
-      { src: '/projects/etyvoca/etyvoca-stats (1).webp', label: '통계' },
-      { src: '/projects/etyvoca/etyvoca-bookmarks (1).webp', label: '북마크' },
     ],
   },
   {
@@ -509,8 +485,8 @@ export const projects: Project[] = [
 const FEATURED_ORDER = ['agent', 'safescan', 'attune', 'codin', 'yappa'];
 export const featuredProjects: Project[] = FEATURED_ORDER.map((id) => projects.find((x) => x.id === id)!).filter((x) => x?.featured);
 export const otherProjects: Project[] = projects.filter((x) => !featuredProjects.includes(x));
-// 탭에는 정체성(AI · 서버 · 출시)과 가까운 것만. etyvoca · Relia · 멀티 타이머 · 기타는 한 장 보기에만 남긴다.
-const TAB_HIDDEN = ['etyvoca', 'relia', 'timer', 'etc'];
+// 탭에는 정체성(AI · 서버 · 출시)과 가까운 것만. Relia · 멀티 타이머 · 기타는 한 장 보기에만 남긴다.
+const TAB_HIDDEN = ['relia', 'timer', 'etc'];
 export const otherProjectsInTab: Project[] = otherProjects.filter((x) => !TAB_HIDDEN.includes(x.id));
 
 export type Award = {
@@ -566,7 +542,7 @@ const confirmedAwards: Award[] = [
     role: '팀 리더 · 프론트엔드 전담 (4인 팀)',
     host: '인천대학교',
     desc: [
-      '감정에 반응하는 3D 아바타 상담 화면 개발 · 현장 시연',
+      '말에 실시간으로 반응하는 3D 아바타 상담 화면 개발 · 현장 시연',
       '11개월간 팀 일정과 역할 분배 관리 · 관람객 투표로 수상',
     ],
     image: '/projects/attune/어튠 상담 페이지.webp',
@@ -581,8 +557,8 @@ const confirmedAwards: Award[] = [
     role: '프론트엔드 리드 · 메인, 게시판, 알림 담당 (7인 팀)',
     host: '인천대학교 정보기술대학',
     desc: [
-      '메인 · 게시판 · 마이페이지 · 알림 화면 개발, 프론트엔드 초기 구성',
-      '실사용자 50인 피드백 공모전 통과 후 정보기술대학 전교 배포',
+      '메인 · 게시판 · 마이페이지 화면, FCM 푸시 알림 개발, 프론트엔드 초기 구성',
+      '실사용자 50명 피드백을 반영해 정보기술대학 전체 배포',
     ],
     image: '/awards/정보기술대학 공식 SNS 개발대회 상장.webp',
     imageCaption: '상장',
@@ -636,10 +612,10 @@ const confirmedAwards: Award[] = [
     short: 'SW 경진대회',
     year: '2023',
     note: '한걸음 팀 · 현장 투표 2위',
-    role: '프론트엔드 사실상 전담 (4인 팀 · 1학년)',
+    role: '프론트엔드 담당 (4인 팀 · 1학년)',
     host: '인천대학교 정보기술대학',
     desc: [
-      '가족 친목 앱 "한걸음"으로 1학년 때 4인 팀 프론트엔드를 사실상 전담',
+      '가족 친목 앱 "한걸음"의 메인 · Q&A · 편지 · 앨범 · 퀴즈 화면 개발',
       'COEX 현장 14팀 최종 발표 · 현장 투표 2위',
     ],
     image: '/projects/hangeoleum/한걸음 수상 사진.webp',

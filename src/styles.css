@@ -269,3 +269,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 
 /* 넓은 화면 덩어리를 받는 동안 — 빈 어두운 화면(번쩍임 없이) */
 .app-loading { height: 100vh; background: var(--bg); }
+
+/* 강조 키워드 — 글 속 **...** */
+.hl { color: var(--accent); font-weight: 600; }
+@media print { .hl { color: inherit; font-weight: 700; } }

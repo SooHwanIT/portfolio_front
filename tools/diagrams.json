@@ -12,12 +12,14 @@
       {
        "id": "chat",
        "t": "Streamlit 상담",
-       "s": "고객 채팅 · 답변 · 처리 결과"
+       "s": "고객 채팅 · 답변 · 처리 결과",
+       "ic": "streamlit"
       },
       {
        "id": "view",
        "t": "파이프라인 뷰",
-       "s": "단계별 트레이스 · 버전 비교"
+       "s": "단계별 트레이스 · 버전 비교",
+       "ic": "g:chart"
       }
      ]
     },
@@ -27,22 +29,26 @@
       {
        "id": "guard",
        "t": "입력 · 출력 가드",
-       "s": "인젝션 · 타인 주문 차단"
+       "s": "인젝션 · 타인 주문 차단",
+       "ic": "g:shield"
       },
       {
        "id": "fetch",
        "t": "주문 확정 · 조회",
-       "s": "재시도 · 중복 호출 차단"
+       "s": "재시도 · 중복 호출 차단",
+       "ic": "g:gear"
       },
       {
        "id": "rules",
        "t": "규칙 엔진",
-       "s": "반품 · 환불 판단, 상담원 연결"
+       "s": "반품 · 환불 판단, 상담원 연결",
+       "ic": "g:rules"
       },
       {
        "id": "verify",
        "t": "사실 검증",
-       "s": "위험 문장 검출 · 누락 보정"
+       "s": "위험 문장 검출 · 누락 보정",
+       "ic": "g:check"
       }
      ]
     },
@@ -52,22 +58,26 @@
       {
        "id": "faq",
        "t": "FAQ 빠른 경로",
-       "s": "유사도 0.88 이상 즉시 답변"
+       "s": "유사도 0.88 이상 즉시 답변",
+       "ic": "g:bolt"
       },
       {
        "id": "intent",
        "t": "의도 분류 LLM",
-       "s": "JSON Schema 다중 라벨"
+       "s": "JSON Schema 다중 라벨",
+       "ic": "qwen"
       },
       {
        "id": "search",
        "t": "하이브리드 검색",
-       "s": "BM25 + bge-m3 · RRF"
+       "s": "BM25 + bge-m3 · RRF",
+       "ic": "huggingface"
       },
       {
        "id": "answer",
        "t": "답변 생성 LLM",
-       "s": "Qwen2.5-14B · 확정 사실만"
+       "s": "Qwen2.5-14B · 확정 사실만",
+       "ic": "qwen"
       }
      ]
     },
@@ -77,12 +87,14 @@
       {
        "id": "orders",
        "t": "주문 · 배송 DB",
-       "s": "주문 · 배송 · 쿠폰 Mock API"
+       "s": "주문 · 배송 · 쿠폰 Mock API",
+       "ic": "g:db"
       },
       {
        "id": "kb",
        "t": "정책 문서 · FAQ",
-       "s": "승인 · 적용 기간 메타 필터"
+       "s": "승인 · 적용 기간 메타 필터",
+       "ic": "g:doc"
       }
      ]
     }
@@ -91,7 +103,9 @@
     {
      "from": "chat",
      "to": "guard",
-     "label": "질문"
+     "label": "질문",
+     "step": 1,
+     "st": "질문 입력"
     },
     {
      "from": "guard",
@@ -100,12 +114,16 @@
     {
      "from": "guard",
      "to": "intent",
-     "label": "통과"
+     "label": "통과",
+     "step": 2,
+     "st": "가드 통과"
     },
     {
      "from": "intent",
      "to": "fetch",
-     "label": "의도"
+     "label": "의도",
+     "step": 3,
+     "st": "의도 분류"
     },
     {
      "from": "fetch",
@@ -114,12 +132,17 @@
     },
     {
      "from": "fetch",
-     "to": "rules"
+     "to": "rules",
+     "label": "정책 판단",
+     "step": 4,
+     "st": "정책 판단"
     },
     {
      "from": "rules",
      "to": "search",
-     "label": "근거 검색"
+     "label": "근거 검색",
+     "step": 5,
+     "st": "근거 검색"
     },
     {
      "from": "search",
@@ -127,17 +150,24 @@
     },
     {
      "from": "search",
-     "to": "answer"
+     "to": "answer",
+     "label": "근거",
+     "step": 6,
+     "st": "답변 생성"
     },
     {
      "from": "answer",
      "to": "verify",
-     "label": "초안"
+     "label": "초안",
+     "step": 7,
+     "st": "사실 검증"
     },
     {
      "from": "verify",
      "to": "chat",
-     "label": "답변"
+     "label": "답변",
+     "step": 8,
+     "st": "답변 전달"
     },
     {
      "from": "verify",
@@ -197,18 +227,21 @@
        "id": "cli",
        "t": "CLI",
        "s": "scan · issues · bench · new",
-       "mine": true
+       "mine": true,
+       "ic": "g:terminal"
       },
       {
        "id": "ui",
        "t": "React 대시보드",
        "s": "점검 설정 · 실행 로그 · 이슈",
-       "mine": true
+       "mine": true,
+       "ic": "react"
       },
       {
        "id": "claude",
        "t": "Claude Code",
-       "s": "MCP로 연결, 수정안 작성"
+       "s": "MCP로 연결, 수정안 작성",
+       "ic": "claude"
       }
      ]
     },
@@ -219,19 +252,22 @@
        "id": "api",
        "t": "API 서버",
        "s": "Node.js · REST · SSE",
-       "mine": true
+       "mine": true,
+       "ic": "nodedotjs"
       },
       {
        "id": "jobs",
        "t": "AI 작업 큐",
        "s": "추천 · 수정안 작업 관리",
-       "mine": true
+       "mine": true,
+       "ic": "g:queue"
       },
       {
        "id": "mcp",
        "t": "MCP 서버",
        "s": "stdio · 작업 알림 · 도구",
-       "mine": true
+       "mine": true,
+       "ic": "modelcontextprotocol"
       }
      ]
     },
@@ -242,18 +278,21 @@
        "id": "registry",
        "t": "플러그인 레지스트리",
        "s": "모듈 자동 탐색 · 규격 검증",
-       "mine": true
+       "mine": true,
+       "ic": "g:plug"
       },
       {
        "id": "runner",
        "t": "스캔 엔진",
        "s": "4단계 실행 · 모듈 격리",
-       "mine": true
+       "mine": true,
+       "ic": "g:gear"
       },
       {
        "id": "issues",
        "t": "이슈 저장소",
-       "s": "이슈 묶기 · 재검사 이력"
+       "s": "이슈 묶기 · 재검사 이력",
+       "ic": "g:db"
       }
      ]
     },
@@ -263,17 +302,20 @@
       {
        "id": "tools",
        "t": "보안 도구 7종",
-       "s": "Semgrep · ZAP · Trivy 등"
+       "s": "Semgrep · ZAP · Trivy 등",
+       "ic": "owasp"
       },
       {
        "id": "anthropic",
        "t": "Claude API",
-       "s": "API 키 사용 시 직접 호출"
+       "s": "API 키 사용 시 직접 호출",
+       "ic": "anthropic"
       },
       {
        "id": "project",
        "t": "점검 대상 프로젝트",
-       "s": "결과 · 이슈 파일 저장"
+       "s": "결과 · 이슈 파일 저장",
+       "ic": "g:folder"
       }
      ]
     }
@@ -287,12 +329,16 @@
     {
      "from": "ui",
      "to": "api",
-     "label": "REST · SSE"
+     "label": "REST · SSE",
+     "step": 1,
+     "st": "점검 요청"
     },
     {
      "from": "api",
      "to": "runner",
-     "label": "점검 실행"
+     "label": "점검 실행",
+     "step": 2,
+     "st": "엔진 실행"
     },
     {
      "from": "api",
@@ -320,16 +366,23 @@
     {
      "from": "runner",
      "to": "tools",
-     "label": "도구 실행"
+     "label": "도구 실행",
+     "step": 3,
+     "st": "보안 도구 실행"
     },
     {
      "from": "runner",
-     "to": "issues"
+     "to": "issues",
+     "label": "이슈",
+     "step": 4,
+     "st": "이슈 정리"
     },
     {
      "from": "issues",
      "to": "project",
-     "label": "저장"
+     "label": "저장",
+     "step": 5,
+     "st": "결과 파일 저장"
     }
    ]
   },
@@ -387,25 +440,29 @@
        "id": "prep",
        "t": "상담 준비",
        "s": "카메라 · 마이크 점검 · 연결",
-       "mine": true
+       "mine": true,
+       "ic": "g:camera"
       },
       {
        "id": "counsel",
        "t": "상담 화면",
        "s": "16kHz 음성 · 영상 프레임 전송",
-       "mine": true
+       "mine": true,
+       "ic": "react"
       },
       {
        "id": "avatar",
        "t": "3D 아바타",
        "s": "Three.js VRM · 표정 · 립싱크",
-       "mine": true
+       "mine": true,
+       "ic": "threedotjs"
       },
       {
        "id": "record",
        "t": "상담 리포트",
        "s": "Recharts 감정 변화 차트",
-       "mine": true
+       "mine": true,
+       "ic": "g:chart"
       }
      ]
     },
@@ -415,12 +472,14 @@
       {
        "id": "rest",
        "t": "REST API",
-       "s": "인증 · 상담 세션 · 리포트"
+       "s": "인증 · 상담 세션 · 리포트",
+       "ic": "g:server"
       },
       {
        "id": "ws",
        "t": "상담 WebSocket",
-       "s": "입장권 연결 · 단계 상태 전달"
+       "s": "입장권 연결 · 단계 상태 전달",
+       "ic": "g:socket"
       }
      ]
     },
@@ -430,17 +489,20 @@
       {
        "id": "stt",
        "t": "음성 인식",
-       "s": "STT 결과 반환"
+       "s": "STT 결과 반환",
+       "ic": "g:mic"
       },
       {
        "id": "llm",
        "t": "상담 LLM",
-       "s": "CBT 5단계 응답 · 단계 전환"
+       "s": "CBT 5단계 응답 · 단계 전환",
+       "ic": "g:brain"
       },
       {
        "id": "report",
        "t": "리포트 생성",
-       "s": "요약 · 감정 변화 · 키워드"
+       "s": "요약 · 감정 변화 · 키워드",
+       "ic": "g:doc"
       }
      ]
     }
@@ -449,40 +511,57 @@
     {
      "from": "prep",
      "to": "rest",
-     "label": "입장권"
+     "label": "입장권",
+     "step": 1,
+     "st": "입장권"
     },
     {
      "from": "prep",
      "to": "ws",
-     "label": "연결"
+     "label": "연결",
+     "step": 2,
+     "st": "연결"
     },
     {
      "from": "counsel",
      "to": "ws",
-     "label": "음성 · 영상"
+     "label": "음성 · 영상",
+     "step": 3,
+     "st": "음성 · 영상 전송"
     },
     {
      "from": "ws",
      "to": "counsel",
-     "label": "답변 · 단계"
+     "label": "답변 · 단계",
+     "step": 7,
+     "st": "자막 · 음성"
     },
     {
      "from": "counsel",
-     "to": "avatar"
+     "to": "avatar",
+     "label": "표정 · 립싱크",
+     "step": 8,
+     "st": "립싱크"
     },
     {
      "from": "ws",
-     "to": "stt"
+     "to": "stt",
+     "step": 4,
+     "st": "음성 인식"
     },
     {
      "from": "stt",
      "to": "llm",
-     "label": "텍스트"
+     "label": "텍스트",
+     "step": 5,
+     "st": "LLM 답변"
     },
     {
      "from": "llm",
      "to": "ws",
-     "label": "답변"
+     "label": "답변",
+     "step": 6,
+     "st": "답변 전송"
     },
     {
      "from": "ws",
@@ -545,25 +624,29 @@
       {
        "id": "rn",
        "t": "앱 (WebView)",
-       "s": "React Native · FCM 수신"
+       "s": "React Native · FCM 수신",
+       "ic": "react"
       },
       {
        "id": "web",
        "t": "Next.js 웹",
        "s": "App Router · React Query",
-       "mine": true
+       "mine": true,
+       "ic": "nextdotjs"
       },
       {
        "id": "api",
        "t": "API 클라이언트",
        "s": "Axios 인터셉터 · 토큰 재발급",
-       "mine": true
+       "mine": true,
+       "ic": "axios"
       },
       {
        "id": "noti",
        "t": "알림 연동",
        "s": "로그인 신호 · 푸시 구독",
-       "mine": true
+       "mine": true,
+       "ic": "firebase"
       }
      ]
     },
@@ -573,17 +656,20 @@
       {
        "id": "auth",
        "t": "codin-auth",
-       "s": "로그인 · JWT 재발급"
+       "s": "로그인 · JWT 재발급",
+       "ic": "jsonwebtokens"
       },
       {
        "id": "core",
        "t": "codin-core",
-       "s": "Spring Boot · 게시판 · 댓글"
+       "s": "Spring Boot · 게시판 · 댓글",
+       "ic": "springboot"
       },
       {
        "id": "lecture",
        "t": "codin-lecture",
-       "s": "빈 강의실 · 강의 검색"
+       "s": "빈 강의실 · 강의 검색",
+       "ic": "springboot"
       }
      ]
     },
@@ -593,17 +679,20 @@
       {
        "id": "mongo",
        "t": "MongoDB",
-       "s": "게시글 · 댓글 · 알림"
+       "s": "게시글 · 댓글 · 알림",
+       "ic": "mongodb"
       },
       {
        "id": "redis",
        "t": "Redis",
-       "s": "토큰 · 캐시"
+       "s": "토큰 · 캐시",
+       "ic": "redis"
       },
       {
        "id": "mysql",
        "t": "MySQL · ES",
-       "s": "강의 데이터 · 검색"
+       "s": "강의 데이터 · 검색",
+       "ic": "mysql"
       }
      ]
     },
@@ -613,12 +702,14 @@
       {
        "id": "fcm",
        "t": "Firebase FCM",
-       "s": "푸시 발송"
+       "s": "푸시 발송",
+       "ic": "firebase"
       },
       {
        "id": "s3",
        "t": "AWS S3",
-       "s": "게시글 이미지"
+       "s": "게시글 이미지",
+       "ic": "g:bucket"
       }
      ]
     }
@@ -627,11 +718,16 @@
     {
      "from": "rn",
      "to": "web",
-     "label": "WebView"
+     "label": "WebView",
+     "step": 1,
+     "st": "앱이 웹 화면 로드"
     },
     {
      "from": "web",
-     "to": "api"
+     "to": "api",
+     "label": "요청",
+     "step": 2,
+     "st": "API 요청"
     },
     {
      "from": "noti",
@@ -646,7 +742,9 @@
     {
      "from": "api",
      "to": "core",
-     "label": "REST"
+     "label": "REST",
+     "step": 3,
+     "st": "codin-core 처리"
     },
     {
      "from": "api",
@@ -659,7 +757,10 @@
     },
     {
      "from": "core",
-     "to": "mongo"
+     "to": "mongo",
+     "label": "조회",
+     "step": 4,
+     "st": "MongoDB 조회"
     },
     {
      "from": "core",
@@ -729,17 +830,20 @@
       {
        "id": "app",
        "t": "Android 앱",
-       "s": "Capacitor · 웹 화면 로드"
+       "s": "Capacitor · 웹 화면 로드",
+       "ic": "android"
       },
       {
        "id": "web",
        "t": "모바일 웹",
-       "s": "PWA · 톡 · 파티 · 복습"
+       "s": "PWA · 톡 · 파티 · 복습",
+       "ic": "g:phone"
       },
       {
        "id": "admin",
        "t": "관리자 화면",
-       "s": "LLM 비용 대시보드"
+       "s": "LLM 비용 대시보드",
+       "ic": "g:chart"
       }
      ]
     },
@@ -749,17 +853,20 @@
       {
        "id": "director",
        "t": "게임 진행 엔진",
-       "s": "단계 · 투표 · 승패 결정"
+       "s": "단계 · 투표 · 승패 결정",
+       "ic": "cloudflareworkers"
       },
       {
        "id": "router",
        "t": "LLM 라우터",
-       "s": "기능별 모델 · Fallback"
+       "s": "기능별 모델 · Fallback",
+       "ic": "g:route"
       },
       {
        "id": "learn",
        "t": "학습 · 선톡",
-       "s": "교정 · 간격 복습 · 푸시"
+       "s": "교정 · 간격 복습 · 푸시",
+       "ic": "g:book"
       }
      ]
     },
@@ -769,17 +876,20 @@
       {
        "id": "events",
        "t": "사용량 로그",
-       "s": "사용자 · 기능 · 모델별 토큰"
+       "s": "사용자 · 기능 · 모델별 토큰",
+       "ic": "g:db"
       },
       {
        "id": "rel",
        "t": "학습 기록",
-       "s": "기억 · 친밀도 · 복습 일정"
+       "s": "기억 · 친밀도 · 복습 일정",
+       "ic": "g:db"
       },
       {
        "id": "do",
        "t": "Durable Object",
-       "s": "SQLite 저장소"
+       "s": "SQLite 저장소",
+       "ic": "sqlite"
       }
      ]
     },
@@ -789,12 +899,14 @@
       {
        "id": "gtext",
        "t": "Gemini 텍스트",
-       "s": "Flash-Lite · JSON 응답"
+       "s": "Flash-Lite · JSON 응답",
+       "ic": "googlegemini"
       },
       {
        "id": "gemb",
        "t": "Gemini 임베딩",
-       "s": "기억 검색 · 256차원"
+       "s": "기억 검색 · 256차원",
+       "ic": "googlegemini"
       }
      ]
     }
@@ -803,7 +915,9 @@
     {
      "from": "app",
      "to": "director",
-     "label": "/api/turn"
+     "label": "/api/turn",
+     "step": 1,
+     "st": "턴 요청"
     },
     {
      "from": "web",
@@ -813,12 +927,16 @@
     {
      "from": "director",
      "to": "router",
-     "label": "턴 지시"
+     "label": "턴 지시",
+     "step": 2,
+     "st": "다음 대사 지시"
     },
     {
      "from": "router",
      "to": "gtext",
-     "label": "대사 생성"
+     "label": "대사 생성",
+     "step": 3,
+     "st": "Gemini 대사 생성"
     },
     {
      "from": "router",
@@ -901,25 +1019,29 @@
        "id": "home",
        "t": "오늘의 질문",
        "s": "질문 · 가족 답변 피드",
-       "mine": true
+       "mine": true,
+       "ic": "react"
       },
       {
        "id": "letterquiz",
        "t": "편지 · 퀴즈",
        "s": "익명 편지함 · 가족 퀴즈",
-       "mine": true
+       "mine": true,
+       "ic": "g:mail"
       },
       {
        "id": "album",
        "t": "앨범",
        "s": "사진 업로드 · 댓글",
-       "mine": true
+       "mine": true,
+       "ic": "g:image"
       },
       {
        "id": "apilayer",
        "t": "API 계층",
        "s": "Axios · Mock 전환",
-       "mine": true
+       "mine": true,
+       "ic": "axios"
       }
      ]
     },
@@ -929,17 +1051,20 @@
       {
        "id": "rest",
        "t": "REST API",
-       "s": "컨트롤러 7종 · Swagger"
+       "s": "컨트롤러 7종 · Swagger",
+       "ic": "springboot"
       },
       {
        "id": "sched",
        "t": "질문 스케줄러",
-       "s": "@Scheduled 매일 06시"
+       "s": "@Scheduled 매일 06시",
+       "ic": "g:clock"
       },
       {
        "id": "gptsvc",
        "t": "질문 생성",
-       "s": "가족 관계 · 키워드 프롬프트"
+       "s": "가족 관계 · 키워드 프롬프트",
+       "ic": "g:brain"
       }
      ]
     },
@@ -949,17 +1074,20 @@
       {
        "id": "mysql",
        "t": "MySQL",
-       "s": "가족 · 질문 · 답변 · 편지"
+       "s": "가족 · 질문 · 답변 · 편지",
+       "ic": "mysql"
       },
       {
        "id": "s3",
        "t": "Amazon S3",
-       "s": "앨범 사진"
+       "s": "앨범 사진",
+       "ic": "g:bucket"
       },
       {
        "id": "openai",
        "t": "OpenAI API",
-       "s": "질문 문장 생성"
+       "s": "질문 문장 생성",
+       "ic": "g:brain"
       }
      ]
     }
@@ -967,7 +1095,10 @@
    "edges": [
     {
      "from": "home",
-     "to": "apilayer"
+     "to": "apilayer",
+     "label": "조회",
+     "step": 4,
+     "st": "앱에서 질문 열기"
     },
     {
      "from": "letterquiz",
@@ -980,12 +1111,16 @@
     {
      "from": "apilayer",
      "to": "rest",
-     "label": "HTTP"
+     "label": "HTTP",
+     "step": 5,
+     "st": "API 요청"
     },
     {
      "from": "rest",
      "to": "mysql",
-     "label": "JPA"
+     "label": "JPA",
+     "step": 6,
+     "st": "DB 조회"
     },
     {
      "from": "rest",
@@ -994,17 +1129,24 @@
     },
     {
      "from": "sched",
-     "to": "gptsvc"
+     "to": "gptsvc",
+     "label": "매일 아침",
+     "step": 1,
+     "st": "매일 아침 실행"
     },
     {
      "from": "gptsvc",
      "to": "openai",
-     "label": "프롬프트"
+     "label": "프롬프트",
+     "step": 2,
+     "st": "GPT 질문 생성"
     },
     {
      "from": "gptsvc",
      "to": "mysql",
-     "label": "질문 저장"
+     "label": "질문 저장",
+     "step": 3,
+     "st": "질문 저장"
     }
    ]
   },
@@ -1057,17 +1199,20 @@
       {
        "id": "mealscreen",
        "t": "식단 화면",
-       "s": "React Native · 요일 · 식당 탭"
+       "s": "React Native · 요일 · 식당 탭",
+       "ic": "react"
       },
       {
        "id": "widget",
        "t": "홈 화면 위젯",
-       "s": "Android Widget"
+       "s": "Android Widget",
+       "ic": "android"
       },
       {
        "id": "web",
        "t": "웹 앱",
-       "s": "Next.js 14 · PWA"
+       "s": "Next.js 14 · PWA",
+       "ic": "nextdotjs"
       }
      ]
     },
@@ -1077,22 +1222,26 @@
       {
        "id": "collector",
        "t": "식단 수집기",
-       "s": "Axios + Cheerio 파싱"
+       "s": "Axios + Cheerio 파싱",
+       "ic": "g:download"
       },
       {
        "id": "handler",
        "t": "위젯 핸들러",
-       "s": "오늘 식단 · 식당 전환"
+       "s": "오늘 식단 · 식당 전환",
+       "ic": "g:widget"
       },
       {
        "id": "store",
        "t": "AsyncStorage",
-       "s": "주간 식단 · 갱신 날짜"
+       "s": "주간 식단 · 갱신 날짜",
+       "ic": "g:storage"
       },
       {
        "id": "nextserver",
        "t": "Next.js 서버",
-       "s": "ISR 30분 · /api/menu"
+       "s": "ISR 30분 · /api/menu",
+       "ic": "nextdotjs"
       }
      ]
     },
@@ -1102,7 +1251,8 @@
       {
        "id": "inu",
        "t": "학교 식단 페이지",
-       "s": "식당 5곳 주간 식단"
+       "s": "식당 5곳 주간 식단",
+       "ic": "g:school"
       }
      ]
     }
@@ -1111,22 +1261,30 @@
     {
      "from": "mealscreen",
      "to": "store",
-     "label": "캐시 읽기"
+     "label": "캐시 읽기",
+     "step": 1,
+     "st": "캐시 확인"
     },
     {
      "from": "mealscreen",
      "to": "collector",
-     "label": "캐시 없음"
+     "label": "캐시 없음",
+     "step": 2,
+     "st": "없으면 수집"
     },
     {
      "from": "collector",
      "to": "inu",
-     "label": "HTML"
+     "label": "HTML",
+     "step": 3,
+     "st": "학교 페이지 읽기"
     },
     {
      "from": "collector",
      "to": "store",
-     "label": "저장"
+     "label": "저장",
+     "step": 4,
+     "st": "캐시에 저장"
     },
     {
      "from": "widget",
@@ -1195,17 +1353,20 @@
       {
        "id": "login",
        "t": "로그인",
-       "s": "계정은 기기에만 저장"
+       "s": "계정은 기기에만 저장",
+       "ic": "g:user"
       },
       {
        "id": "qrscreen",
        "t": "QR 화면",
-       "s": "react-native-qrcode-svg"
+       "s": "react-native-qrcode-svg",
+       "ic": "g:qr"
       },
       {
        "id": "auth",
        "t": "인증 모듈",
-       "s": "토큰 30분 · QR 24시간 캐시"
+       "s": "토큰 30분 · QR 24시간 캐시",
+       "ic": "g:key"
       }
      ]
     },
@@ -1215,17 +1376,20 @@
       {
        "id": "widget",
        "t": "QR 위젯",
-       "s": "Android Widget"
+       "s": "Android Widget",
+       "ic": "android"
       },
       {
        "id": "handler",
        "t": "위젯 핸들러",
-       "s": "캐시 먼저 표시 · 눌러 갱신"
+       "s": "캐시 먼저 표시 · 눌러 갱신",
+       "ic": "g:widget"
       },
       {
        "id": "png",
        "t": "QR 이미지 생성",
-       "s": "QR 행렬 → PNG 직접 인코딩"
+       "s": "QR 행렬 → PNG 직접 인코딩",
+       "ic": "g:qr"
       }
      ]
     },
@@ -1235,7 +1399,8 @@
       {
        "id": "store",
        "t": "AsyncStorage",
-       "s": "토큰 · QR 값 · 저장 시각"
+       "s": "토큰 · QR 값 · 저장 시각",
+       "ic": "g:storage"
       }
      ]
     },
@@ -1245,12 +1410,14 @@
       {
        "id": "pyxis",
        "t": "도서관 API",
-       "s": "로그인 · 모바일 회원증"
+       "s": "로그인 · 모바일 회원증",
+       "ic": "g:book"
       },
       {
        "id": "gchart",
        "t": "Google Chart API",
-       "s": "이전 QR 이미지 · 서비스 종료"
+       "s": "이전 QR 이미지 · 서비스 종료",
+       "ic": "google"
       }
      ]
     }
@@ -1277,17 +1444,24 @@
     },
     {
      "from": "widget",
-     "to": "handler"
+     "to": "handler",
+     "label": "탭",
+     "step": 1,
+     "st": "위젯 탭"
     },
     {
      "from": "handler",
      "to": "png",
-     "label": "QR 값"
+     "label": "QR 값",
+     "step": 3,
+     "st": "기기에서 QR 생성"
     },
     {
      "from": "handler",
      "to": "store",
-     "label": "캐시 읽기"
+     "label": "캐시 읽기",
+     "step": 2,
+     "st": "캐시에서 회원 정보"
     },
     {
      "from": "widget",
@@ -1342,22 +1516,26 @@
       {
        "id": "web",
        "t": "하루타 웹",
-       "s": "React 19 · Vite · Zustand"
+       "s": "React 19 · Vite · Zustand",
+       "ic": "react"
       },
       {
        "id": "app",
        "t": "Android 앱",
-       "s": "Capacitor · 오프라인 동작"
+       "s": "Capacitor · 오프라인 동작",
+       "ic": "android"
       },
       {
        "id": "voca",
        "t": "포카보카",
-       "s": "정적 웹 · localStorage"
+       "s": "정적 웹 · localStorage",
+       "ic": "g:browser"
       },
       {
        "id": "win",
        "t": "하루이",
-       "s": "Electron 윈도우 위젯"
+       "s": "Electron 윈도우 위젯",
+       "ic": "electron"
       }
      ]
     },
@@ -1367,17 +1545,20 @@
       {
        "id": "hw",
        "t": "하루타 API",
-       "s": "Express 라우트 → Workers"
+       "s": "Express 라우트 → Workers",
+       "ic": "express"
       },
       {
        "id": "cron",
        "t": "Cron 트리거",
-       "s": "랭킹 정산 · 리그 · 알림"
+       "s": "랭킹 정산 · 리그 · 알림",
+       "ic": "g:clock"
       },
       {
        "id": "vw",
        "t": "포카보카 Worker",
-       "s": "정적 자산 · TTS 프록시"
+       "s": "정적 자산 · TTS 프록시",
+       "ic": "cloudflareworkers"
       }
      ]
     },
@@ -1387,12 +1568,14 @@
       {
        "id": "db",
        "t": "PostgreSQL",
-       "s": "Neon serverless"
+       "s": "Neon serverless",
+       "ic": "postgresql"
       },
       {
        "id": "ai",
        "t": "Workers AI TTS",
-       "s": "3단계 Fallback · 30일 캐시"
+       "s": "3단계 Fallback · 30일 캐시",
+       "ic": "cloudflare"
       }
      ]
     },
@@ -1402,17 +1585,20 @@
       {
        "id": "ci",
        "t": "GitHub Actions",
-       "s": "린트 · 테스트 · e2e"
+       "s": "린트 · 테스트 · e2e",
+       "ic": "githubactions"
       },
       {
        "id": "ship",
        "t": "halu-ship",
-       "s": "검사 → 빌드 → 서명 확인"
+       "s": "검사 → 빌드 → 서명 확인",
+       "ic": "g:terminal"
       },
       {
        "id": "play",
        "t": "Play Console",
-       "s": "Publisher API 업로드"
+       "s": "Publisher API 업로드",
+       "ic": "googleplay"
       }
      ]
     }
@@ -1421,7 +1607,9 @@
     {
      "from": "web",
      "to": "hw",
-     "label": "REST · JWT"
+     "label": "REST · JWT",
+     "step": 1,
+     "st": "웹 · 앱 요청"
     },
     {
      "from": "app",
@@ -1436,7 +1624,9 @@
     {
      "from": "hw",
      "to": "db",
-     "label": "SQL"
+     "label": "SQL",
+     "step": 2,
+     "st": "PostgreSQL 조회"
     },
     {
      "from": "cron",

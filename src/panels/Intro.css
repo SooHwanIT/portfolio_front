@@ -62,3 +62,4 @@
   .ab { overflow: visible; height: auto; }
   .ab-grid { grid-template-columns: 1fr; height: auto; }
 }
+.ab-intro { white-space: pre-line; max-width: none; }

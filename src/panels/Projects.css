@@ -46,7 +46,7 @@
 /* 1. 제목 */
 .pj-title { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
 .pj-title h2 { font-size: clamp(30px, 2.1vw, 34px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap; }
-.pj-sum { color: var(--fg-2); font-size: 18.5px; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pj-sum { color: var(--fg-3); font-size: 17px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* 2. 링크 */
 .pj-links { display: flex; align-items: center; gap: 16px; margin-top: clamp(8px, 1.3vh, 12px); }
 /* 그림 종류: 아키텍처 · 유저 플로우 · 화면 */
@@ -55,7 +55,7 @@
 .pj-views button + button { border-left: 1px solid var(--line-2); }
 .pj-views button:hover { color: var(--fg); }
 .pj-views button.on { color: var(--bg); background: var(--accent); }
-.pj-cut.pj-dia { max-width: 100%; aspect-ratio: 1600 / 620; }
+.pj-cut.pj-dia { max-width: 100%; aspect-ratio: 1600 / 660; }
 
 /* 3. 그림 — 남은 높이를 다 쓴다. 왼쪽 큰 그림(원본 비율 · 원본 밝기), 오른쪽 작은 그림 목록 */
 .pj-frames { flex: 1 1 auto; min-height: 0; display: flex; gap: 14px; margin-top: clamp(10px, 1.8vh, 18px); }
@@ -123,4 +123,4 @@
 
 /* 한 줄 말줄임 글자의 아래 획이 잘리지 않게 */
 .pj-sum { line-height: 1.55; }
-
+.pj-duty .goal { font-size: 16px; line-height: 1.5; color: var(--fg-2); }

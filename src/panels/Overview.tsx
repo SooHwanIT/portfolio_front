@@ -1,6 +1,7 @@
 import './Overview.css';
 import type { CSSProperties } from 'react';
-import { activities, awards, capabilities, featuredProjects, otherProjects, paper, profile, projects, teaching, teachingExtra } from '../data';
+import { Hl } from '../hl';
+import { activities, awards, capabilities, diagramShots, featuredProjects, otherProjects, paper, profile, projects, teaching, teachingExtra } from '../data';
 
 /**
  * 한 장 보기 — 다섯 탭의 사실을 전환 효과 없이 위에서 아래로 한 번에 읽는 문서.
@@ -155,16 +156,10 @@ export function Overview({ onClose, mobile = false }: { onClose?: () => void; mo
           </ul>
         </section>
 
-        {/* ── 기술 · 학력 ── */}
+        {/* ── 학력 (기술 스택은 01에) ── */}
         <section className="ov-sec">
-          <h2><span className="no">01</span>기술 · 학력</h2>
+          <h2><span className="no">06</span>학력</h2>
           <dl className="ov-dl">
-            {profile.stacks.map((s) => (
-              <div key={s.label} className="ov-dl-row">
-                <dt>{s.label}</dt>
-                <dd>{s.items.join(' · ')}</dd>
-              </div>
-            ))}
             {profile.education.map((e) => (
               <div key={e.school} className="ov-dl-row">
                 <dt>Education</dt>
@@ -181,6 +176,7 @@ export function Overview({ onClose, mobile = false }: { onClose?: () => void; mo
 function ProjectRow({ p, withShots = false }: { p: (typeof projects)[number]; withShots?: boolean }) {
   // 대표 프로젝트만 화면 컷 최대 3장 — 휴대폰에서 글만 있으면 증거가 약하다. 인쇄에서는 숨긴다.
   const shots = withShots ? (p.shots ?? []).slice(0, 3) : [];
+  const dia = diagramShots(p);
   return (
     <li className="ov-row">
       <div className="ov-row-head">
@@ -188,11 +184,22 @@ function ProjectRow({ p, withShots = false }: { p: (typeof projects)[number]; wi
         <span className="ov-row-period">{p.period}</span>
       </div>
       <div className="ov-row-sub">{p.summary}</div>
+      {p.goal && <p className="ov-goal"><Hl t={p.goal} /></p>}
       <div className="ov-row-layers">역할 · {p.role}</div>
-      <ul className="ov-points">{(p.duties ?? p.points).map((d) => <li key={d}>{d}</li>)}</ul>
+      <ul className="ov-points">{(p.duties ?? p.points).map((d) => <li key={d}><Hl t={d} /></li>)}</ul>
       {p.result && <div className="ov-row-result"><b>성과</b>{p.result}</div>}
       {p.ai && <div className="ov-row-sub">AI 활용 · {p.ai}</div>}
       <div className="ov-row-sub">기술 스택 · {p.stack.join(' · ')}</div>
+      {dia.length > 0 && (
+        <div className="ov-dia">
+          {dia.map((d) => (
+            <a key={d.src} className="ov-dia-fig" href={d.src} target="_blank" rel="noreferrer">
+              <img src={d.src} alt={`${p.name} · ${d.label}`} loading="lazy" decoding="async" />
+              <span>{d.label}</span>
+            </a>
+          ))}
+        </div>
+      )}
       {shots.length > 0 && (
         <div className={`ov-shots${p.portrait ? ' portrait' : ''}`}>
           {shots.map((sh) => (

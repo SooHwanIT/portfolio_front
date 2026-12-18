@@ -28,8 +28,8 @@ $bAcc = New-Object System.Drawing.SolidBrush $acc
 $g.FillRectangle($bAcc, 72, 80, 14, 14)
 $g.DrawString('01  CHOI SUHWAN  ·  SOFTWARE DEVELOPER  ·  REV 2026.12', $fEye, $bFg3, 100, 74)
 $g.DrawString('최수환', $fName, $bFg, 60, 160)
-$g.DrawString('숫자로 확인하고,', $fTag, $bFg2, 70, 330)
-$g.DrawString('출시까지 해내는 개발자', $fTag, $bAcc, 70, 382)
+$g.DrawString('끝낼 때까지가 아니라,', $fTag, $bFg2, 70, 330)
+$g.DrawString('될 때까지 합니다', $fTag, $bAcc, 70, 382)
 $g.DrawString('AI 상담 정답률 10% → 86%  ·  MLOps 논문 제1저자  ·  수상 8회', $fFoot, $bFg3, 72, $h-76)
 # film holes along the right edge
 for ($i=0; $i -lt 10; $i++) { $g.DrawRectangle($pen, $w-104, 150 + $i*34, 14, 10) }

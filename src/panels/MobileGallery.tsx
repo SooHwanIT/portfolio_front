@@ -1,4 +1,5 @@
 import './MobileGallery.css';
+import { Hl } from '../hl';
 import { useRef, useState } from 'react';
 import { activities, awards, diagramShots, featuredProjects, otherProjectsInTab, paper, profile, teaching, teachingExtra, type Project } from '../data';
 
@@ -114,8 +115,9 @@ function AppRow({ p }: { p: Project }) {
         <h2>{p.name}</h2>
       </div>
       <p className="mg-sum">{p.summary}</p>
+      {p.goal && <p className="mg-goal"><Hl t={p.goal} /></p>}
       <p className="mg-role">{p.role}</p>
-      <ul className="mg-duties">{(p.duties ?? p.points).map((d) => <li key={d}>{d}</li>)}</ul>
+      <ul className="mg-duties">{(p.duties ?? p.points).map((d) => <li key={d}><Hl t={d} /></li>)}</ul>
       <Shots shots={diagramShots(p).map((sh) => ({ src: sh.src, alt: `${p.name} · ${sh.label}` }))} />
       <Shots shots={(p.shots ?? []).map((sh) => ({ src: sh.src, alt: `${p.name} · ${sh.label}` }))} portrait={p.portrait} />
       {link && <a className="mg-link" href={link.url} target="_blank" rel="noreferrer">{link.label} ↗</a>}

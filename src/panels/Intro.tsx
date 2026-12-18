@@ -1,4 +1,5 @@
 import './Intro.css';
+import { Hl } from '../hl';
 import { motion, useTransform } from 'framer-motion';
 import { capabilities, profile } from '../data';
 import { useNav } from '../nav';
@@ -30,7 +31,7 @@ export function Intro() {
             <em>{profile.taglineEm}</em>
           </motion.h2>
           <motion.p className="ab-intro" {...rowAnim} transition={{ duration: .35, delay: STAGGER }}>
-            {profile.introShort}
+            <Hl t={profile.introShort} />
           </motion.p>
         </div>
 

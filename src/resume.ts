@@ -19,9 +19,9 @@ export type ResumeProject = {
 
 export const resume = {
   name: '최수환',
-  headline: '숫자로 확인하고, 출시까지 해내는 개발자',
+  headline: '끝낼 때까지가 아니라, 될 때까지 합니다',
   intro:
-    'LLM 에이전트를 26개 버전으로 평가 · 개선해 정답률을 10%에서 86%까지 높였습니다. AI 모델 위변조를 탐지하는 MLOps 시스템으로 제1저자 논문을 썼고, 개인 서비스의 배포와 운영까지 직접 맡고 있습니다.',
+    '상담 LLM 에이전트의 판단을 코드로 옮기고, 26개 버전을 직접 측정하며 고쳤습니다. AI 모델 위변조를 탐지하는 MLOps 시스템으로 제1저자 논문을 썼고, 개인 서비스의 배포와 운영까지 혼자 맡고 있습니다.',
   // 공개 사이트라 전화번호는 넣지 않는다 — PDF 를 낼 때만 직접 추가
   contact: ['ghks36912@naver.com', 'suhwan.me', 'github.com/SooHwanIT'],
   education: '인천대학교 컴퓨터공학부 재학 · 학점 4.08 / 4.5',
@@ -101,7 +101,7 @@ export const resume = {
       ],
       result: '실사용자 50명 피드백 반영 후 전체 배포 · 개발대회 대상',
       stack: 'Next.js · TypeScript · FCM',
-      link: 'codin.inu.ac.kr',
+      link: 'github.com/CodIN-INU',
     },
     {
       title: '실시간 3D 아바타 AI 상담 서비스 개발',

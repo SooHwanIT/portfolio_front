@@ -2,6 +2,7 @@ import './Projects.css';
 import { useEffect, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useTransform } from 'framer-motion';
+import { Hl } from '../hl';
 import { diagramShots, featuredProjects, otherProjectsInTab, type Project, type Shot } from '../data';
 import { useNav } from '../nav';
 import { useStageTilt } from '../components/stageTilt';
@@ -103,21 +104,21 @@ function Sheet({ p, cur, dir, onPick }: { p: Project; cur: number; dir: number; 
     <>
       <div className="pj-title">
         <h2>{p.name}</h2>
+        <p className="pj-sum">{p.summary}</p>
       </div>
-      <p className="pj-sum">{p.summary}</p>
 
       {/* 평가자가 먼저 찾는 것: 무슨 역할로, 무엇을 직접 했고, 어떤 결과가 났는가 */}
       <dl className="pj-duty">
+        {p.goal && (<><dt>목표</dt><dd className="goal"><Hl t={p.goal} /></dd></>)}
         <dt>역할</dt>
         <dd className="role">{p.role}<span className="k">{p.period}</span></dd>
         <dt>담당 업무</dt>
         <dd>
           <ul className="points">
-            {(p.duties ?? p.points).map((d) => <li key={d}>{d}</li>)}
+            {(p.duties ?? p.points).map((d) => <li key={d}><Hl t={d} /></li>)}
           </ul>
         </dd>
         {p.result && (<><dt>성과</dt><dd className="r">{p.result}</dd></>)}
-        {p.ai && (<><dt>AI 활용</dt><dd className="ai">{p.ai}</dd></>)}
         <dt>기술 스택</dt>
         <dd className="st">{p.stack.join(' · ')}</dd>
       </dl>
