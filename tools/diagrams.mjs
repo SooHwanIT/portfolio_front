@@ -33,7 +33,7 @@ const THEMES = {
 };
 // 그림형(흰 바탕 · 큰 로고 · 색 묶음 상자) — 아키텍처 그림에 쓴다. 흐름선 색만 프로젝트 색을 따른다
 const PIC_ACC = { safescan: '#12a86b', halu: '#e8890c', libqr: '#1d3a8a', agent: '#e5484d' };
-const picTheme = (id) => { const t = THEMES[id] ?? THEMES.halu; return { c: 'pic zones', v: { ...t.v, bg: '#ffffff', fg: '#1d2433', sub: '#6b7280', mut: '#374151', line: '#e5e7eb', card: '#ffffff', edge: '#a3abb9', acc: PIC_ACC[id] ?? t.v.acc, ink: '#ffffff', zone: '#f5f7fa', r: '14px', sh: 'none', hf: "'Noto Sans KR'" } }; };
+const picTheme = (id) => { const t = THEMES[id] ?? THEMES.halu; return { c: 'pic zones', v: { ...t.v, bg: '#ffffff', fg: '#1d2433', sub: '#6b7280', mut: '#374151', line: '#e5e7eb', card: '#ffffff', edge: '#8a93a3', acc: PIC_ACC[id] ?? t.v.acc, ink: '#ffffff', zone: '#f5f7fa', r: '14px', sh: 'none', hf: "'Noto Sans KR'" } }; };
 const themeOf = (id, kind) => kind === 'arch' ? picTheme(id) : (THEMES[id] ?? THEMES.halu);
 const themeStyle = (t) => Object.entries(t.v).map(([k, v]) => `--${k}:${v}`).join(';');
 
@@ -97,19 +97,19 @@ svg.e{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-ind
 .who{position:absolute;left:56px;top:112px;font-size:19px;color:var(--sub)}
 .who em{font-style:normal;color:var(--fg);font-weight:700}
 /* 그림형 */
-.pic .cols{gap:64px}
+.pic .cols{gap:84px;top:44px;bottom:44px;left:64px;right:64px}
 .pic .col{padding:12px 10px 10px}
-.pic .col h2{font:800 18px/1 'Noto Sans KR',sans-serif;letter-spacing:0;text-transform:none;color:var(--zt,#374151);border:0;margin:0;padding:2px 6px 4px}
-.pic .col .ns{gap:4px}
+.pic .col h2{font:800 22px/1 'Noto Sans KR',sans-serif;letter-spacing:0;text-transform:none;color:var(--zt,#374151);border:0;margin:0;padding:2px 6px 4px}
+.pic .col .ns{gap:26px}
 .pic .n{background:transparent;border:0;box-shadow:none;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:2px 6px;align-self:center;max-width:300px}
 .pic .n .tx{flex:none}
-.pic .ic{width:50px;height:50px;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.06),inset 0 0 0 1px rgba(16,24,40,.10)}
-.pic .ic svg{width:30px;height:30px}
-.pic .n b{font-size:18px;white-space:nowrap}
+.pic .ic{width:92px;height:92px;border-radius:24px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.06),inset 0 0 0 1px rgba(16,24,40,.10)}
+.pic .ic svg{width:54px;height:54px}
+.pic .n b{font-size:22px;font-weight:600;color:#374151;white-space:nowrap}
 .pic .n span{font-size:13.5px;margin-top:2px;white-space:nowrap}
-.pic .n.me .ic{box-shadow:0 0 0 3px #ffd43b,0 1px 2px rgba(16,24,40,.06)}
+
 .pic .n.me::after{content:none}
-.pic .colme h2::after{background:#ffd43b;color:#3d2e00}
+.pic .colme h2::after{content:none}
 .pic .lgd{position:absolute;right:56px;bottom:24px;font-size:15px;color:#6b7280;display:flex;align-items:center;gap:8px}
 .pic .lgd i{width:18px;height:18px;border-radius:5px;background:#fff;box-shadow:0 0 0 3px #ffd43b}
 `;
@@ -165,9 +165,11 @@ function icon(ic, id) {
 
 function archHtml(id, a) {
   const cols = a.columns.map((c, ci) => `<div class="col${c.nodes.every((n) => n.mine) ? ' colme' : ''}" data-c="${ci}"><h2>${esc(c.name)}</h2><div class="ns">${
-    c.nodes.map((n) => `<div class="n${n.mine ? ' me' : ''}" data-id="${esc(n.id)}">${icon(n.ic, n.id)}<div class="tx"><b>${esc(n.t)}</b>${n.s ? `<span>${esc(n.s)}</span>` : ''}</div></div>`).join('')
+    c.nodes.map((n) => `<div class="n${n.mine ? ' me' : ''}" data-id="${esc(n.id)}">${icon(n.ic, n.id)}<div class="tx"><b>${esc(n.t)}</b></div></div>`).join('')
   }</div></div>`).join('');
-    const anyStep = (a.edges ?? []).some((e) => e.step);
+  return `<div class="cols">${cols}</div>`; // 깔끔하게: 아이콘과 이름, 묶음, 선만 남긴다
+  // eslint-disable-next-line no-unreachable
+  const anyStep = false;
   return `<div class="hd"><span class="k">ARCHITECTURE</span><h1>${esc(a.title)}</h1><p>${esc(a.sub ?? '')}</p></div>
 <div class="cols">${cols}</div>${a.columns.some((c) => c.nodes.some((n) => n.mine) && !c.nodes.every((n) => n.mine)) ? '<div class="lgd"><i></i>직접 개발</div>' : ''}${anyStep ? `<div class="steps${(a.edges ?? []).filter((e) => e.step).length > 6 ? ' many' : ''}"><em>주요 흐름</em>${(a.edges ?? []).filter((e) => e.step).sort((p, q) => p.step - q.step).map((e) => `<span><u>${e.step}</u>${esc(e.st ?? e.label ?? '')}</span>`).join('<i>→</i>')}</div>` : ''}`;
 }
@@ -245,10 +247,10 @@ const EDGES = (edges) => `(() => {
     }
     const p = document.createElementNS(ns, 'path');
     const main = !!r.e.step;
-    p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', main ? C.acc : C.edge); p.setAttribute('stroke-width', main ? '3.5' : '1.8');
+    p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', main ? C.acc : C.edge); p.setAttribute('stroke-width', '2.2');
     if (r.e.dash) p.setAttribute('stroke-dasharray', '7 6');
     p.setAttribute('marker-end', main ? 'url(#s)' : 'url(#m)'); svg.appendChild(p);
-    if (main) { // 번호 동그라미: 같은 칸 안 선은 꺾이는 세로 구간 가운데, 나머지는 이름 왼쪽
+    if (main && false) { // 번호 동그라미: 같은 칸 안 선은 꺾이는 세로 구간 가운데, 나머지는 이름 왼쪽
       const g = document.createElementNS(ns, 'g');
       const c = document.createElementNS(ns, 'circle'); c.setAttribute('r', '15'); c.setAttribute('fill', C.acc); c.setAttribute('stroke', C.bg); c.setAttribute('stroke-width', '3');
       const n = document.createElementNS(ns, 'text'); n.setAttribute('text-anchor', 'middle'); n.setAttribute('font-size', '17'); n.setAttribute('font-weight', '700'); n.setAttribute('fill', C.ink); n.setAttribute('font-family', 'Consolas,monospace'); n.textContent = r.e.step;
@@ -260,7 +262,7 @@ const EDGES = (edges) => `(() => {
       r.badge.querySelector('text').setAttribute('x', pt.x); r.badge.querySelector('text').setAttribute('y', pt.y + 6);
       svg.appendChild(r.badge);
     }
-    if (r.e.label && !r.same && !main) { // 같은 칸 안 화살표는 이름 없이 — 오른쪽 여백이 좁다
+    if (false && r.e.label && !r.same && !main) { // 같은 칸 안 화살표는 이름 없이 — 오른쪽 여백이 좁다
       const t = document.createElementNS(ns, 'text');
       t.setAttribute('x', lx + (r.badge ? 17 : 0)); t.setAttribute('y', ly - 8); t.setAttribute('text-anchor', 'middle');
       t.setAttribute('font-size', main ? '19' : '16'); t.setAttribute('font-weight', main ? '600' : '400'); t.setAttribute('fill', C.sub); t.setAttribute('paint-order', 'stroke');
@@ -330,9 +332,10 @@ for (const [id, d] of Object.entries(spec)) {
   const out = path.join(root, 'public', 'projects', d.dir ?? id);
   fs.mkdirSync(out, { recursive: true });
   for (const kind of ['arch', 'flow']) {
-    const body = kind === 'arch' ? archHtml(id, d.arch) : flowHtml(id, d.flow);
+    const A = d.arch.clean ?? d.arch; // 사이트 그림은 간단판으로
+    const body = kind === 'arch' ? archHtml(id, A) : flowHtml(id, d.flow);
     await page.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body class="${themeOf(id, kind).c}" style="${themeStyle(themeOf(id, kind))}">${body}</body></html>`);
-    await page.evaluate(kind === 'arch' ? EDGES(d.arch.edges ?? []) : FLOW_ARROWS(d.flow.branch));
+    await page.evaluate(kind === 'arch' ? EDGES(A.edges ?? []) : FLOW_ARROWS(d.flow.branch));
     const over = await page.evaluate(() => [...document.querySelectorAll('.n,.st,.hd')].filter((e) => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().bottom > innerHeight).map((e) => e.textContent.slice(0, 20)));
     if (over.length) console.log(`  ! ${id}/${kind} 넘침:`, over.join(' | '));
     const png = await page.screenshot();

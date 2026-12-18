@@ -482,7 +482,7 @@ export const projects: Project[] = [
 ];
 
 /** 대표 프로젝트는 5개까지만(평가자는 적게, 깊게 본다). 이 순서로 맨 앞에 선다. */
-const FEATURED_ORDER = ['agent', 'safescan', 'attune', 'codin', 'yappa'];
+const FEATURED_ORDER = ['codin', 'attune', 'agent', 'safescan', 'yappa'];
 export const featuredProjects: Project[] = FEATURED_ORDER.map((id) => projects.find((x) => x.id === id)!).filter((x) => x?.featured);
 export const otherProjects: Project[] = projects.filter((x) => !featuredProjects.includes(x));
 // 탭에는 정체성(AI · 서버 · 출시)과 가까운 것만. Relia · 멀티 타이머 · 기타는 한 장 보기에만 남긴다.

@@ -175,7 +175,83 @@
      "label": "트레이스",
      "dash": true
     }
-   ]
+   ],
+   "clean": {
+    "columns": [
+     {
+      "name": "Client",
+      "nodes": [
+       {
+        "id": "chat",
+        "t": "Streamlit",
+        "ic": "streamlit"
+       }
+      ]
+     },
+     {
+      "name": "Workflow",
+      "nodes": [
+       {
+        "id": "wf",
+        "t": "가드 · 규칙",
+        "ic": "g:shield"
+       }
+      ]
+     },
+     {
+      "name": "AI",
+      "nodes": [
+       {
+        "id": "llm",
+        "t": "Qwen2.5 14B",
+        "ic": "qwen"
+       },
+       {
+        "id": "search",
+        "t": "bge-m3",
+        "ic": "huggingface"
+       }
+      ]
+     },
+     {
+      "name": "Data",
+      "nodes": [
+       {
+        "id": "orders",
+        "t": "주문 DB",
+        "ic": "g:db"
+       },
+       {
+        "id": "kb",
+        "t": "정책 문서",
+        "ic": "g:doc"
+       }
+      ]
+     }
+    ],
+    "edges": [
+     {
+      "from": "chat",
+      "to": "wf"
+     },
+     {
+      "from": "wf",
+      "to": "llm"
+     },
+     {
+      "from": "wf",
+      "to": "search"
+     },
+     {
+      "from": "search",
+      "to": "kb"
+     },
+     {
+      "from": "wf",
+      "to": "orders"
+     }
+    ]
+   }
   },
   "flow": {
    "title": "문의 한 건이 답변이 되기까지",
@@ -384,7 +460,92 @@
      "step": 5,
      "st": "결과 파일 저장"
     }
-   ]
+   ],
+   "clean": {
+    "columns": [
+     {
+      "name": "Client",
+      "nodes": [
+       {
+        "id": "cli",
+        "t": "CLI",
+        "ic": "g:terminal"
+       },
+       {
+        "id": "ui",
+        "t": "React",
+        "ic": "react"
+       },
+       {
+        "id": "claude",
+        "t": "Claude Code",
+        "ic": "claude"
+       }
+      ]
+     },
+     {
+      "name": "Server",
+      "nodes": [
+       {
+        "id": "api",
+        "t": "Node.js",
+        "ic": "nodedotjs"
+       },
+       {
+        "id": "mcp",
+        "t": "MCP",
+        "ic": "modelcontextprotocol"
+       }
+      ]
+     },
+     {
+      "name": "Engine",
+      "nodes": [
+       {
+        "id": "runner",
+        "t": "스캔 엔진",
+        "ic": "g:gear"
+       }
+      ]
+     },
+     {
+      "name": "Tools",
+      "nodes": [
+       {
+        "id": "tools",
+        "t": "보안 도구 7종",
+        "ic": "owasp"
+       }
+      ]
+     }
+    ],
+    "edges": [
+     {
+      "from": "ui",
+      "to": "api"
+     },
+     {
+      "from": "claude",
+      "to": "mcp"
+     },
+     {
+      "from": "api",
+      "to": "runner"
+     },
+     {
+      "from": "mcp",
+      "to": "runner"
+     },
+     {
+      "from": "cli",
+      "to": "runner"
+     },
+     {
+      "from": "runner",
+      "to": "tools"
+     }
+    ]
+   }
   },
   "flow": {
    "title": "점검부터 조치 완료까지",
@@ -573,7 +734,78 @@
      "to": "record",
      "label": "리포트"
     }
-   ]
+   ],
+   "clean": {
+    "columns": [
+     {
+      "name": "Client",
+      "nodes": [
+       {
+        "id": "counsel",
+        "t": "React",
+        "ic": "react"
+       },
+       {
+        "id": "avatar",
+        "t": "Three.js",
+        "ic": "threedotjs"
+       }
+      ]
+     },
+     {
+      "name": "Server",
+      "nodes": [
+       {
+        "id": "ws",
+        "t": "WebSocket",
+        "ic": "g:socket"
+       },
+       {
+        "id": "rest",
+        "t": "REST API",
+        "ic": "g:server"
+       }
+      ]
+     },
+     {
+      "name": "AI",
+      "nodes": [
+       {
+        "id": "stt",
+        "t": "STT",
+        "ic": "g:mic"
+       },
+       {
+        "id": "llm",
+        "t": "LLM",
+        "ic": "g:brain"
+       }
+      ]
+     }
+    ],
+    "edges": [
+     {
+      "from": "counsel",
+      "to": "ws"
+     },
+     {
+      "from": "counsel",
+      "to": "rest"
+     },
+     {
+      "from": "ws",
+      "to": "stt"
+     },
+     {
+      "from": "ws",
+      "to": "llm"
+     },
+     {
+      "from": "ws",
+      "to": "avatar"
+     }
+    ]
+   }
   },
   "flow": {
    "title": "아바타와 5단계 상담, 끝나면 리포트",
@@ -779,7 +1011,101 @@
      "from": "core",
      "to": "s3"
     }
-   ]
+   ],
+   "clean": {
+    "columns": [
+     {
+      "name": "Client",
+      "nodes": [
+       {
+        "id": "rn",
+        "t": "React Native",
+        "ic": "react"
+       },
+       {
+        "id": "web",
+        "t": "Next.js",
+        "ic": "nextdotjs"
+       }
+      ]
+     },
+     {
+      "name": "Server",
+      "nodes": [
+       {
+        "id": "core",
+        "t": "Spring Boot",
+        "ic": "springboot"
+       }
+      ]
+     },
+     {
+      "name": "Data",
+      "nodes": [
+       {
+        "id": "mongo",
+        "t": "MongoDB",
+        "ic": "mongodb"
+       },
+       {
+        "id": "redis",
+        "t": "Redis",
+        "ic": "redis"
+       },
+       {
+        "id": "mysql",
+        "t": "MySQL",
+        "ic": "mysql"
+       }
+      ]
+     },
+     {
+      "name": "External",
+      "nodes": [
+       {
+        "id": "fcm",
+        "t": "FCM",
+        "ic": "firebase"
+       },
+       {
+        "id": "s3",
+        "t": "S3",
+        "ic": "g:bucket"
+       }
+      ]
+     }
+    ],
+    "edges": [
+     {
+      "from": "rn",
+      "to": "web"
+     },
+     {
+      "from": "web",
+      "to": "core"
+     },
+     {
+      "from": "core",
+      "to": "mongo"
+     },
+     {
+      "from": "core",
+      "to": "redis"
+     },
+     {
+      "from": "core",
+      "to": "mysql"
+     },
+     {
+      "from": "core",
+      "to": "fcm"
+     },
+     {
+      "from": "core",
+      "to": "s3"
+     }
+    ]
+   }
   },
   "flow": {
    "title": "글 읽고, 댓글 달고, 알림 받기",
@@ -966,7 +1292,69 @@
      "to": "events",
      "label": "비용 집계"
     }
-   ]
+   ],
+   "clean": {
+    "columns": [
+     {
+      "name": "Client",
+      "nodes": [
+       {
+        "id": "app",
+        "t": "Android",
+        "ic": "android"
+       },
+       {
+        "id": "web",
+        "t": "PWA",
+        "ic": "g:phone"
+       }
+      ]
+     },
+     {
+      "name": "Cloudflare",
+      "nodes": [
+       {
+        "id": "director",
+        "t": "Workers",
+        "ic": "cloudflareworkers"
+       }
+      ]
+     },
+     {
+      "name": "Data · AI",
+      "nodes": [
+       {
+        "id": "do",
+        "t": "Durable Object",
+        "ic": "sqlite"
+       },
+       {
+        "id": "gtext",
+        "t": "Gemini",
+        "ic": "googlegemini"
+       }
+      ]
+     }
+    ],
+    "edges": [
+     {
+      "from": "app",
+      "to": "director"
+     },
+     {
+      "from": "web",
+      "to": "director"
+     },
+     {
+      "from": "director",
+      "to": "do"
+     },
+     {
+      "from": "director",
+      "to": "gtext"
+     }
+    ]
+   }
   },
   "flow": {
    "title": "AI 친구와 놀다 보면 내 실수가 복습이 된다",
@@ -1148,7 +1536,78 @@
      "step": 3,
      "st": "질문 저장"
     }
-   ]
+   ],
+   "clean": {
+    "columns": [
+     {
+      "name": "App",
+      "nodes": [
+       {
+        "id": "home",
+        "t": "React Native",
+        "ic": "react"
+       }
+      ]
+     },
+     {
+      "name": "Server",
+      "nodes": [
+       {
+        "id": "rest",
+        "t": "Spring Boot",
+        "ic": "springboot"
+       },
+       {
+        "id": "sched",
+        "t": "스케줄러",
+        "ic": "g:clock"
+       }
+      ]
+     },
+     {
+      "name": "Data · AI",
+      "nodes": [
+       {
+        "id": "mysql",
+        "t": "MySQL",
+        "ic": "mysql"
+       },
+       {
+        "id": "s3",
+        "t": "S3",
+        "ic": "g:bucket"
+       },
+       {
+        "id": "openai",
+        "t": "OpenAI",
+        "ic": "g:brain"
+       }
+      ]
+     }
+    ],
+    "edges": [
+     {
+      "from": "home",
+      "to": "rest"
+     },
+     {
+      "from": "rest",
+      "to": "mysql"
+     },
+     {
+      "from": "rest",
+      "to": "s3"
+     },
+     {
+      "from": "sched",
+      "to": "mysql"
+     },
+     {
+      "from": "sched",
+      "to": "openai"
+     }
+    ]
+   }
   },
   "flow": {
    "title": "질문 하나로 가족 대화를 시작한다",
@@ -1305,7 +1764,78 @@
      "to": "inu",
      "label": "HTML"
     }
-   ]
+   ],
+   "clean": {
+    "columns": [
+     {
+      "name": "Client",
+      "nodes": [
+       {
+        "id": "mealscreen",
+        "t": "React Native",
+        "ic": "react"
+       },
+       {
+        "id": "widget",
+        "t": "위젯",
+        "ic": "android"
+       },
+       {
+        "id": "web",
+        "t": "Next.js",
+        "ic": "nextdotjs"
+       }
+      ]
+     },
+     {
+      "name": "수집 · 캐시",
+      "nodes": [
+       {
+        "id": "collector",
+        "t": "Cheerio",
+        "ic": "g:download"
+       },
+       {
+        "id": "nextserver",
+        "t": "ISR",
+        "ic": "nextdotjs"
+       }
+      ]
+     },
+     {
+      "name": "External",
+      "nodes": [
+       {
+        "id": "inu",
+        "t": "학교 식단",
+        "ic": "g:school"
+       }
+      ]
+     }
+    ],
+    "edges": [
+     {
+      "from": "mealscreen",
+      "to": "collector"
+     },
+     {
+      "from": "widget",
+      "to": "collector"
+     },
+     {
+      "from": "web",
+      "to": "nextserver"
+     },
+     {
+      "from": "collector",
+      "to": "inu"
+     },
+     {
+      "from": "nextserver",
+      "to": "inu"
+     }
+    ]
+   }
   },
   "flow": {
    "title": "홈 화면에서 오늘 학식을 바로 본다",
@@ -1469,7 +1999,65 @@
      "label": "2026 이전",
      "dash": true
     }
-   ]
+   ],
+   "clean": {
+    "columns": [
+     {
+      "name": "App",
+      "nodes": [
+       {
+        "id": "qrscreen",
+        "t": "React Native",
+        "ic": "react"
+       },
+       {
+        "id": "widget",
+        "t": "위젯",
+        "ic": "android"
+       }
+      ]
+     },
+     {
+      "name": "Device",
+      "nodes": [
+       {
+        "id": "auth",
+        "t": "인증 · 캐시",
+        "ic": "g:key"
+       },
+       {
+        "id": "store",
+        "t": "AsyncStorage",
+        "ic": "g:storage"
+       }
+      ]
+     },
+     {
+      "name": "External",
+      "nodes": [
+       {
+        "id": "pyxis",
+        "t": "도서관 API",
+        "ic": "g:book"
+       }
+      ]
+     }
+    ],
+    "edges": [
+     {
+      "from": "qrscreen",
+      "to": "auth"
+     },
+     {
+      "from": "widget",
+      "to": "store"
+     },
+     {
+      "from": "auth",
+      "to": "pyxis"
+     }
+    ]
+   }
   },
   "flow": {
    "title": "도서관 앞에서 위젯 QR만 대면 된다",
@@ -1649,7 +2237,88 @@
      "to": "play",
      "label": "AAB 업로드"
     }
-   ]
+   ],
+   "clean": {
+    "columns": [
+     {
+      "name": "Client",
+      "nodes": [
+       {
+        "id": "web",
+        "t": "React",
+        "ic": "react"
+       },
+       {
+        "id": "app",
+        "t": "Android",
+        "ic": "android"
+       }
+      ]
+     },
+     {
+      "name": "Cloudflare",
+      "nodes": [
+       {
+        "id": "hw",
+        "t": "Workers",
+        "ic": "cloudflareworkers"
+       }
+      ]
+     },
+     {
+      "name": "Data · AI",
+      "nodes": [
+       {
+        "id": "db",
+        "t": "PostgreSQL",
+        "ic": "postgresql"
+       },
+       {
+        "id": "ai",
+        "t": "Workers AI",
+        "ic": "cloudflare"
+       }
+      ]
+     },
+     {
+      "name": "Release",
+      "nodes": [
+       {
+        "id": "ci",
+        "t": "GitHub Actions",
+        "ic": "githubactions"
+       },
+       {
+        "id": "play",
+        "t": "Play Console",
+        "ic": "googleplay"
+       }
+      ]
+     }
+    ],
+    "edges": [
+     {
+      "from": "web",
+      "to": "hw"
+     },
+     {
+      "from": "app",
+      "to": "hw"
+     },
+     {
+      "from": "hw",
+      "to": "db"
+     },
+     {
+      "from": "hw",
+      "to": "ai"
+     },
+     {
+      "from": "ci",
+      "to": "play"
+     }
+    ]
+   }
   },
   "flow": {
    "title": "게스트로 바로 치고, 가입하면 기록 그대로",
@@ -1687,5 +2356,6 @@
     "s": "결과를 임시 저장, 가입하면 바로 등록"
    }
   }
- }
+ },
+ "_clean": "arch.clean: 사이트 그림용 간단판 — 아이콘 · 이름 · 선만. 자세한 구조는 arch.columns 와 docs/아키텍처_구조.md"
 }

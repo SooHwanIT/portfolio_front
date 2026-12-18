@@ -19,18 +19,18 @@ export function Resume({ onClose }: { onClose: () => void }) {
 
       <article className="rv-paper">
         <header className="rv-head">
-          <div className="rv-top">
-            <p className="rv-name">{r.name}</p>
-            <div className="rv-contact">{r.contact.map((c) => <span key={c}>{c}</span>)}</div>
+          {/* 사진 · 전화번호는 제출용 PDF 를 만들 때만 채운다(tools/resume-pdf.mjs) — 비어 있으면 감춘다 */}
+          <div className="rv-photo" />
+          <div className="rv-id">
+            <h1 className="rv-name">{r.name}<span>{r.role}</span></h1>
+            <dl className="rv-info">
+              <dt>학력</dt><dd>{r.education}</dd>
+              <dt>연락처</dt><dd className="rv-contact"><span className="rv-tel" /><span>{r.email}</span></dd>
+              <dt>링크</dt><dd className="rv-contact">{r.links.map((c) => <span key={c}>{c}</span>)}</dd>
+            </dl>
           </div>
-          <h1>{r.headline}</h1>
-          <p className="rv-intro">{r.intro}</p>
-          <p className="rv-edu">{r.education}</p>
         </header>
-
-        <ul className="rv-facts">
-          {r.facts.map((f) => <li key={f.n}><b>{f.n}</b><span>{f.t}</span></li>)}
-        </ul>
+        <p className="rv-profile">{r.profile.join(' ')}</p>
 
         <section className="rv-sec">
           <h2>프로젝트</h2>

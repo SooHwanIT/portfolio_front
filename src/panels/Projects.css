@@ -124,3 +124,36 @@
 /* 한 줄 말줄임 글자의 아래 획이 잘리지 않게 */
 .pj-sum { line-height: 1.55; }
 .pj-duty .goal { font-size: 16px; line-height: 1.5; color: var(--fg-2); }
+
+/* ── 글과 그림을 한 화면에: 왼쪽 글, 오른쪽 아키텍처 · 유저 플로우 · 화면 ── */
+.pj { grid-template-columns: clamp(196px, 19%, 260px) minmax(0, 1fr); gap: clamp(20px, 2.4vw, 36px); }
+.pj-row .n { font-size: 16.5px; }
+.pj-row.featured .n { font-size: 18.5px; }
+.pj-row .k { font-size: 13px; }
+.pj-title { flex-wrap: nowrap; }
+.pj-title .pj-links { margin: 0 0 0 auto; flex: none; }
+.pj-body { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(16px, 2vw, 32px); margin-top: clamp(8px, 1.4vh, 14px); padding-top: clamp(8px, 1.4vh, 14px); border-top: 1px solid var(--line); }
+.pj-body .pj-duty { margin: 0; padding: 0; border: 0; align-content: start; grid-template-columns: 62px minmax(0, 1fr); min-height: 0; overflow: hidden; }
+.pj-body .pj-duty dt { font-size: 14px; }
+.pj-body .pj-duty dd, .pj-body .pj-duty .goal { font-size: 15px; line-height: 1.45; }
+.pj-body .pj-duty .points li { font-size: 15.5px; line-height: 1.4; }
+.pj-body .pj-duty .role { font-size: 16px; }
+.pj-body .pj-duty .st { font-size: 14px; }
+.pj-vis { min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.pj-fig { margin: 0; position: relative; min-height: 0; }
+.pj-fig figcaption { position: absolute; right: 6px; bottom: 6px; font: 600 12px/1 var(--sans); color: #fff; background: rgba(8, 9, 11, .72); padding: 4px 7px; pointer-events: none; }
+.pj-fig-dia { flex: 0 1 auto; aspect-ratio: 1600 / 660; max-width: 100%; border: 1px solid var(--line-2); background: #fff; cursor: zoom-in; overflow: hidden; }
+.pj-fig-dia img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.pj-fig-dia:hover, .pj-fig-dia:focus-visible { border-color: var(--accent); outline: none; }
+.pj-fig-shots { flex: 1 1 0; min-height: 90px; display: flex; flex-direction: column; }
+.pj-shot { flex: 1; min-height: 0; display: flex; gap: 6px; }
+.pj-shot-main { position: relative; flex: 1; min-width: 0; border: 1px solid var(--line-2); background: var(--bg-2); cursor: zoom-in; overflow: hidden; }
+.pj-shot-main img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.pj-shot .pj-strip { flex: none; width: 58px; display: flex; flex-direction: column; gap: 4px; overflow: hidden; }
+.pj-shot .pj-thumb { flex: 0 1 36px; min-height: 18px; max-width: none; aspect-ratio: auto; }
+.pj-fig-shots .pj-phones { position: relative; inset: auto; flex: 1; min-height: 0; display: flex; gap: 8px; }
+.pj-fig-shots .pj-phones img { height: 100%; width: auto; max-width: calc(25% - 6px); object-fit: contain; object-position: 0 0; border-radius: 6px; cursor: zoom-in; }
+/* 순서: 화면 → 아키텍처 → 유저 플로우(작게) */
+.pj-fig-shots { order: 0; min-height: 120px; }
+.pj-fig-dia { order: 1; }
+.pj-fig-flow { order: 2; align-self: flex-start; width: 50%; }

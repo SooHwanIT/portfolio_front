@@ -1,11 +1,10 @@
 import './Projects.css';
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion, useTransform } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Hl } from '../hl';
 import { diagramShots, featuredProjects, otherProjectsInTab, type Project, type Shot } from '../data';
 import { useNav } from '../nav';
-import { useStageTilt } from '../components/stageTilt';
 import { play } from '../darkroom/sound';
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -82,152 +81,86 @@ export function Projects() {
   );
 }
 
-function Sheet({ p, cur, dir, onPick }: { p: Project; cur: number; dir: number; onPick: (i: number) => void }) {
+function Sheet({ p, cur, onPick }: { p: Project; cur: number; dir: number; onPick: (i: number) => void }) {
   const shots = p.shots ?? [];
   const n = shots.length;
   const idx = n ? Math.min(cur, n - 1) : 0;
   const shot: Shot | undefined = shots[idx];
-
-  const tilt = useStageTilt();
-  const px = useTransform(tilt.x, [-1, 1], [-6, 6]);
-  const [zoom, setZoom] = useState<Shot | null>(null);
-
-  // 처음에는 아키텍처부터 — 무엇을 어떻게 만들었는지가 먼저 보이게
   const dia = diagramShots(p);
-  const [view, setView] = useState<number | 'shots'>(dia.length ? 0 : 'shots');
-
-  // 실제 가로세로비를 읽어 틀을 그 비율로 만든다 — 잘라내지 않는다.
-  const [ars, setArs] = useState<Record<string, number>>({});
-  const ar = shot ? ars[shot.src] : undefined;
+  const [zoom, setZoom] = useState<Shot | null>(null);
+  const open = (s: Shot) => () => setZoom(s);
+  const key = (s: Shot) => (e: React.KeyboardEvent) => { if (e.key === 'Enter') setZoom(s); };
 
   return (
     <>
       <div className="pj-title">
         <h2>{p.name}</h2>
         <p className="pj-sum">{p.summary}</p>
+        <div className="pj-links">
+          {p.links?.map((l) => (
+            <a key={l.url} className="row-link" href={l.url} target="_blank" rel="noreferrer">{l.label} ↗</a>
+          ))}
+        </div>
       </div>
 
-      {/* 평가자가 먼저 찾는 것: 무슨 역할로, 무엇을 직접 했고, 어떤 결과가 났는가 */}
-      <dl className="pj-duty">
-        {p.goal && (<><dt>목표</dt><dd className="goal"><Hl t={p.goal} /></dd></>)}
-        <dt>역할</dt>
-        <dd className="role">{p.role}<span className="k">{p.period}</span></dd>
-        <dt>담당 업무</dt>
-        <dd>
-          <ul className="points">
-            {(p.duties ?? p.points).map((d) => <li key={d}><Hl t={d} /></li>)}
-          </ul>
-        </dd>
-        {p.result && (<><dt>성과</dt><dd className="r">{p.result}</dd></>)}
-        <dt>기술 스택</dt>
-        <dd className="st">{p.stack.join(' · ')}</dd>
-      </dl>
+      {/* 왼쪽 글(목표 · 역할 · 한 일 · 성과), 오른쪽 그림(아키텍처 · 유저 플로우 · 화면)을 한 화면에 함께 */}
+      <div className="pj-body">
+        <dl className="pj-duty">
+          {p.goal && (<><dt>목표</dt><dd className="goal"><Hl t={p.goal} /></dd></>)}
+          <dt>역할</dt>
+          <dd className="role">{p.role}<span className="k">{p.period}</span></dd>
+          <dt>담당 업무</dt>
+          <dd>
+            <ul className="points">
+              {(p.duties ?? p.points).map((d) => <li key={d}><Hl t={d} /></li>)}
+            </ul>
+          </dd>
+          {p.result && (<><dt>성과</dt><dd className="r">{p.result}</dd></>)}
+          <dt>기술 스택</dt>
+          <dd className="st">{p.stack.join(' · ')}</dd>
+        </dl>
 
-      <div className="pj-links">
-        {p.links?.map((l) => (
-          <a key={l.url} className="row-link" href={l.url} target="_blank" rel="noreferrer">{l.label} ↗</a>
-        ))}
-        {dia.length > 0 && (
-          <div className="pj-views" role="tablist" aria-label="그림 종류">
-            {[...dia.map((d, i) => [i, d.label] as const), ...(n ? [['shots', '화면'] as const] : [])].map(([k, label]) => (
-              <button key={label} type="button" role="tab" aria-selected={view === k} className={view === k ? 'on' : ''} onClick={() => { if (view !== k) { setView(k); play('advance'); } }}>{label}</button>
-            ))}
-          </div>
-        )}
+        <div className="pj-vis">
+          {dia.map((d, i) => (
+            <figure key={d.src} className={`pj-fig pj-fig-dia${i ? ' pj-fig-flow' : ''}`} role="button" tabIndex={0} aria-label={`${d.label} 크게 보기`} onClick={open(d)} onKeyDown={key(d)}>
+              <img src={d.src} alt={`${p.name} · ${d.label}`} draggable={false} />
+              <figcaption>{d.label}</figcaption>
+            </figure>
+          ))}
+          {n > 0 && p.portrait && (
+            <figure className="pj-fig pj-fig-shots">
+              <div className="pj-phones">
+                {shots.map((s) => (
+                  <img key={s.src} src={encodeURI(s.src)} alt={`${p.name} · ${s.label}`} draggable={false} onClick={open(s)} />
+                ))}
+              </div>
+            </figure>
+          )}
+          {n > 0 && !p.portrait && (
+            <figure className="pj-fig pj-fig-shots">
+              <div className="pj-shot">
+                <div className="pj-shot-main" role="button" tabIndex={0} aria-label={`${shot!.label} 크게 보기`} onClick={open(shot!)} onKeyDown={key(shot!)}>
+                  <AnimatePresence initial={false}>
+                    <motion.img key={shot!.src} src={encodeURI(shot!.src)} alt={`${p.name} · ${shot!.label}`} draggable={false}
+                      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { delay: 0.2, duration: 0 } }} transition={{ duration: 0.2, ease: EASE }} />
+                  </AnimatePresence>
+                </div>
+                {n > 1 && (
+                  <div className="pj-strip">
+                    {shots.map((s, i) => (
+                      <button key={s.src} type="button" className={`pj-thumb${i === idx ? ' on' : ''}`} aria-label={s.label} aria-pressed={i === idx}
+                        onMouseEnter={() => onPick(i)} onFocus={() => onPick(i)} onClick={() => onPick(i)}>
+                        <img src={encodeURI(s.src)} alt="" draggable={false} style={{ objectPosition: s.focus ?? '50% 0%' }} />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <figcaption>화면 · {shot!.label}</figcaption>
+            </figure>
+          )}
+        </div>
       </div>
-
-      {view !== 'shots' && dia[view] && (
-        <div className="pj-frames">
-          <div className="pj-cut pj-dia" role="button" tabIndex={0} aria-label={`${dia[view].label} 크게 보기`}
-            onClick={() => setZoom(dia[view])} onKeyDown={(e) => { if (e.key === 'Enter') setZoom(dia[view]); }}>
-            <AnimatePresence initial={false}>
-              <motion.img key={dia[view].src} className="pj-cut-img" src={dia[view].src} alt={`${p.name} · ${dia[view].label}`} draggable={false}
-                initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { delay: 0.2, duration: 0 } }} transition={{ duration: 0.25 }} />
-            </AnimatePresence>
-          </div>
-        </div>
-      )}
-
-      {view === 'shots' && n > 0 && p.portrait && (
-        <div className="pj-frames">
-          <div className="pj-cut pj-cut-portrait">
-            <motion.div className="pj-phones" style={{ x: px }}>
-              {shots.map((s, i) => (
-                <motion.img
-                  key={s.src}
-                  src={encodeURI(s.src)}
-                  alt={`${p.name} · ${s.label}`}
-                  draggable={false}
-                  onClick={() => setZoom(s)}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 + i * 0.07, duration: 0.4, ease: EASE }}
-                />
-              ))}
-            </motion.div>
-          </div>
-        </div>
-      )}
-
-      {view === 'shots' && n > 0 && !p.portrait && (
-        <div className="pj-frames">
-          <div
-            className="pj-cut"
-            role="button"
-            tabIndex={0}
-            aria-label={`${shot!.label} 크게 보기`}
-            style={ar ? ({ '--ar': String(ar) } as CSSProperties) : undefined}
-            onClick={() => setZoom(shot!)}
-            onKeyDown={(e) => { if (e.key === 'Enter') setZoom(shot!); }}
-          >
-            <div className="pj-cut-move">
-              <AnimatePresence initial={false}>
-                <motion.img
-                  key={shot!.src}
-                  className="pj-cut-img"
-                  src={encodeURI(shot!.src)}
-                  alt={`${p.name} · ${shot!.label}`}
-                  draggable={false}
-                  onLoad={(e) => {
-                    const img = e.currentTarget;
-                    if (img.naturalWidth && img.naturalHeight) {
-                      const v = img.naturalWidth / img.naturalHeight;
-                      const key = decodeURI(img.getAttribute('src') ?? '');
-                      setArs((m) => (m[key] ? m : { ...m, [key]: v }));
-                    }
-                  }}
-                  initial={{ clipPath: dir ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }}
-                  animate={{ clipPath: 'inset(0 0% 0 0%)' }}
-                  // 이전 컷은 새 컷의 와이프가 끝날 때까지 밑에 남아 있다가 사라진다.
-                  exit={{ opacity: 0, transition: { delay: 0.4, duration: 0 } }}
-                  transition={{ duration: 0.4, ease: EASE }}
-                />
-              </AnimatePresence>
-            </div>
-          </div>
-
-          <div className="pj-aside">
-          <div className="pj-strip">
-            {shots.map((s, i) => (
-              <button
-                key={s.src}
-                type="button"
-                className={`pj-thumb${i === idx ? ' on' : ''}`}
-                aria-label={s.label}
-                aria-pressed={i === idx}
-                onMouseEnter={() => onPick(i)}
-                onFocus={() => onPick(i)}
-                onClick={() => onPick(i)}
-              >
-                <img src={encodeURI(s.src)} alt="" draggable={false} style={{ objectPosition: s.focus ?? '50% 0%' }} />
-              </button>
-            ))}
-          </div>
-
-          <div className="pj-cap">{shot!.label}</div>
-          </div>
-        </div>
-      )}
       {zoom && <Zoom shot={zoom} name={p.name} onClose={() => setZoom(null)} />}
     </>
   );
