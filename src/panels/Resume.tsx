@@ -4,7 +4,8 @@ import { resume } from '../resume';
 
 /** 이력서 — A4 인쇄용. 화면에서는 종이처럼 보이고, 인쇄하면 두 쪽 PDF. */
 export function Resume({ onClose }: { onClose: () => void }) {
-  const r = resume;
+  // 직무별 제출용은 tools/resume-pdf.mjs 가 docs/resume/*.json 을 넣어 덮어쓴다 — 공개 사이트에는 기본판만 있다
+  const r: typeof resume = { ...resume, ...(window as { __RESUME__?: Partial<typeof resume> }).__RESUME__ };
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', onKey);

@@ -1,0 +1,1510 @@
+{
+ "_": "아키텍처 그림(사이트용). 자리는 그림 1600×660 기준으로 직접 잡는다. node tools/arch.mjs 로 그린다. 근거는 tools/diagrams.json 의 _src 와 각 저장소의 배포 설정",
+ "attune": {
+  "_src": "팀 아키텍처 그림(사용자 제공) — GitHub Actions → Docker Hub → AWS EC2(Nginx · Spring Boot · FastAPI · MySQL · Redis · AI 모델), 프론트는 Vercel",
+  "groups": [
+   {
+    "label": "AWS EC2",
+    "ic": "g:aws",
+    "mark": "g:docker",
+    "x1": 280,
+    "y1": 22,
+    "x2": 1200,
+    "y2": 638,
+    "color": "#f59e0b"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "dev",
+    "t": "Developer",
+    "ic": "g:laptop",
+    "x": 120,
+    "y": 66
+   },
+   {
+    "id": "gh",
+    "t": "GitHub",
+    "ic": "github",
+    "x": 120,
+    "y": 218
+   },
+   {
+    "id": "gha",
+    "t": "GitHub Actions",
+    "ic": "githubactions",
+    "x": 120,
+    "y": 370
+   },
+   {
+    "id": "hub",
+    "t": "Docker Hub",
+    "ic": "g:docker",
+    "x": 120,
+    "y": 522
+   },
+   {
+    "id": "nginx",
+    "t": "Nginx",
+    "ic": "nginx",
+    "x": 740,
+    "y": 96
+   },
+   {
+    "id": "spring",
+    "t": "Spring Boot",
+    "ic": "springboot",
+    "x": 520,
+    "y": 300
+   },
+   {
+    "id": "fast",
+    "t": "FastAPI",
+    "ic": "fastapi",
+    "x": 960,
+    "y": 300
+   },
+   {
+    "id": "mysql",
+    "t": "MySQL",
+    "ic": "mysql",
+    "x": 400,
+    "y": 508
+   },
+   {
+    "id": "redis",
+    "t": "Redis",
+    "ic": "redis",
+    "x": 740,
+    "y": 508
+   },
+   {
+    "id": "ai",
+    "t": "AI Models",
+    "ic": "g:brain",
+    "col": "#0f9b8e",
+    "tc": "#0f9b8e",
+    "x": 1080,
+    "y": 508
+   },
+   {
+    "id": "fe",
+    "t": "React · TS · Vite",
+    "ics": [
+     "react",
+     "typescript",
+     "vite"
+    ],
+    "x": 1440,
+    "y": 66
+   },
+   {
+    "id": "gh2",
+    "t": "GitHub",
+    "ic": "github",
+    "x": 1440,
+    "y": 218
+   },
+   {
+    "id": "vercel",
+    "t": "Vercel",
+    "ic": "vercel",
+    "x": 1440,
+    "y": 370
+   },
+   {
+    "id": "user",
+    "t": "User",
+    "ic": "g:user",
+    "x": 1440,
+    "y": 522
+   }
+  ],
+  "edges": [
+   {
+    "from": "dev",
+    "to": "gh"
+   },
+   {
+    "from": "gh",
+    "to": "gha"
+   },
+   {
+    "from": "gha",
+    "to": "hub"
+   },
+   {
+    "from": "hub.r",
+    "to": [
+     272,
+     522
+    ],
+    "dash": true,
+    "color": "#3b82f6"
+   },
+   {
+    "from": "nginx.b",
+    "to": "spring.t"
+   },
+   {
+    "from": "nginx.b",
+    "to": "fast.t"
+   },
+   {
+    "from": "fast.l",
+    "to": "spring.r",
+    "dash": true,
+    "color": "#dc2626"
+   },
+   {
+    "from": "spring.b",
+    "to": "mysql.t"
+   },
+   {
+    "from": "spring.b",
+    "to": "redis.t"
+   },
+   {
+    "from": "fast.b",
+    "to": "redis.t"
+   },
+   {
+    "from": "fast.b",
+    "to": "ai.t"
+   },
+   {
+    "from": "fe",
+    "to": "gh2"
+   },
+   {
+    "from": "gh2",
+    "to": "vercel"
+   },
+   {
+    "from": "vercel",
+    "to": "user"
+   },
+   {
+    "from": "user.l",
+    "via": [
+     [
+      1300,
+      522
+     ],
+     [
+      1300,
+      96
+     ]
+    ],
+    "to": "nginx.r",
+    "both": true
+   }
+  ]
+ },
+ "codin": {
+  "_src": "CodIN-INU/codin-backend-repo .github/workflows/deploy-codin-*.yml · docker/prod/docker-compose.yml, front-end/.github/workflows/deploy.yml · Dockerfile, codin_app/package.json. 서버 호스트 종류는 확인 안 됨 → 'Docker 서버'",
+  "theme": {
+   "edge": "#5b6b8c"
+  },
+  "groups": [
+   {
+    "label": "Spring Boot MSA",
+    "ic": "springboot",
+    "x1": 880,
+    "y1": 22,
+    "x2": 1180,
+    "y2": 638,
+    "color": "#6db33f"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "browser",
+    "t": "브라우저",
+    "ic": "g:browser",
+    "x": 110,
+    "y": 150
+   },
+   {
+    "id": "rn",
+    "t": "React Native 앱",
+    "ic": "react",
+    "x": 110,
+    "y": 470
+   },
+   {
+    "id": "next",
+    "t": "Next.js 웹",
+    "ic": "nextdotjs",
+    "x": 390,
+    "y": 310
+   },
+   {
+    "id": "api",
+    "t": "API 클라이언트",
+    "ic": "axios",
+    "x": 650,
+    "y": 310
+   },
+   {
+    "id": "auth",
+    "t": "codin-auth",
+    "ic": "springboot",
+    "x": 1030,
+    "y": 140
+   },
+   {
+    "id": "lecture",
+    "t": "codin-lecture",
+    "ic": "springboot",
+    "x": 1030,
+    "y": 310
+   },
+   {
+    "id": "core",
+    "t": "codin-core",
+    "ic": "springboot",
+    "x": 1030,
+    "y": 520
+   },
+   {
+    "id": "redis",
+    "t": "Redis",
+    "ic": "redis",
+    "x": 1400,
+    "y": 140
+   },
+   {
+    "id": "mysql",
+    "t": "MySQL · ES",
+    "ic": "",
+    "x": 1400,
+    "y": 310,
+    "ics": [
+     "mysql",
+     "elasticsearch"
+    ]
+   },
+   {
+    "id": "mongo",
+    "t": "MongoDB",
+    "ic": "mongodb",
+    "x": 1400,
+    "y": 520
+   },
+   {
+    "id": "fcm",
+    "t": "Firebase FCM",
+    "ic": "firebase",
+    "x": 650,
+    "y": 560
+   }
+  ],
+  "edges": [
+   {
+    "from": "browser.r",
+    "to": "next.l"
+   },
+   {
+    "from": "rn.r",
+    "to": "next.l",
+    "label": "WebView",
+    "ly": 30
+   },
+   {
+    "from": "next",
+    "to": "api"
+   },
+   {
+    "from": "api.r",
+    "to": "auth.l",
+    "via": [
+     [
+      800,
+      310
+     ],
+     [
+      800,
+      140
+     ]
+    ]
+   },
+   {
+    "from": "api.r",
+    "to": "lecture.l"
+   },
+   {
+    "from": "api.r",
+    "to": "core.l",
+    "via": [
+     [
+      800,
+      310
+     ],
+     [
+      800,
+      520
+     ]
+    ]
+   },
+   {
+    "from": "auth",
+    "to": "redis"
+   },
+   {
+    "from": "lecture.r",
+    "to": [
+     1328,
+     310
+    ]
+   },
+   {
+    "from": "core",
+    "to": "mongo"
+   },
+   {
+    "from": "core.b",
+    "to": "fcm.r",
+    "via": [
+     [
+      1030,
+      620
+     ],
+     [
+      760,
+      620
+     ],
+     [
+      760,
+      560
+     ]
+    ],
+    "color": "#2f6bff",
+    "dash": true
+   },
+   {
+    "from": "fcm.l",
+    "to": "rn.b",
+    "via": [
+     [
+      110,
+      560
+     ]
+    ],
+    "color": "#2f6bff",
+    "dash": true,
+    "label": "푸시",
+    "lx": -30,
+    "ly": -14
+   }
+  ]
+ },
+ "agent": {
+  "_src": "SooHwanIT/capstone_team1 — run.ps1(SSH 터널 · Streamlit 실행), llm_client.py(OpenAI 호환 API), core/tools.py · data.py(Mock JSON), core/retrieval.py",
+  "groups": [
+   {
+    "label": "LLM — 이해 · 문장 생성만",
+    "ic": "qwen",
+    "x1": 300,
+    "y1": 22,
+    "x2": 1560,
+    "y2": 268,
+    "color": "#8b5cf6",
+    "right": true
+   },
+   {
+    "label": "코드 — 판단 · 검증",
+    "ic": "python",
+    "x1": 300,
+    "y1": 300,
+    "x2": 1560,
+    "y2": 638,
+    "color": "#e5484d",
+    "right": true
+   }
+  ],
+  "nodes": [
+   {
+    "id": "user",
+    "t": "고객",
+    "ic": "g:user",
+    "x": 150,
+    "y": 470
+   },
+   {
+    "id": "guard",
+    "t": "입력 가드",
+    "ic": "g:shield",
+    "x": 430,
+    "y": 470,
+    "col": "#e5484d"
+   },
+   {
+    "id": "intent",
+    "t": "의도 분류",
+    "ic": "qwen",
+    "x": 640,
+    "y": 150
+   },
+   {
+    "id": "rules",
+    "t": "규칙 · 주문 조회",
+    "ic": "g:rules",
+    "x": 850,
+    "y": 470,
+    "col": "#e5484d"
+   },
+   {
+    "id": "search",
+    "t": "BM25 · bge-m3",
+    "ic": "huggingface",
+    "x": 1060,
+    "y": 470
+   },
+   {
+    "id": "answer",
+    "t": "답변 생성",
+    "ic": "qwen",
+    "x": 1300,
+    "y": 150
+   },
+   {
+    "id": "verify",
+    "t": "사실 검증",
+    "ic": "g:check",
+    "x": 1300,
+    "y": 470,
+    "col": "#e5484d"
+   }
+  ],
+  "edges": [
+   {
+    "from": "user.r",
+    "to": "guard.l"
+   },
+   {
+    "from": "guard",
+    "to": "intent"
+   },
+   {
+    "from": "intent",
+    "to": "rules"
+   },
+   {
+    "from": "rules",
+    "to": "search"
+   },
+   {
+    "from": "search.t",
+    "to": "answer"
+   },
+   {
+    "from": "answer",
+    "to": "verify"
+   },
+   {
+    "from": "verify.b",
+    "to": "user.b",
+    "via": [
+     [
+      1300,
+      615
+     ],
+     [
+      150,
+      615
+     ]
+    ],
+    "color": "#e5484d",
+    "label": "확정된 사실만 답변",
+    "ly": -12
+   }
+  ]
+ },
+ "safescan": {
+  "_src": "2026-team-p/safescan — bin/safescan.js, src/server, src/mcp, src/core/ai.js, modules/*/index.js(ZAP · Trivy 는 Docker, 나머지는 로컬 실행), .safescan/runs",
+  "theme": {
+   "bg": "#071a1c",
+   "fg": "#d8f3ea",
+   "edge": "#4f8074",
+   "dark": true
+  },
+  "groups": [
+   {
+    "label": "스캔 엔진 · 도구마다 4단계",
+    "ic": "nodedotjs",
+    "x1": 290,
+    "y1": 22,
+    "x2": 1130,
+    "y2": 638,
+    "color": "#3ddc97"
+   },
+   {
+    "label": "보안 도구 플러그인",
+    "ic": "g:plug",
+    "x1": 1200,
+    "y1": 22,
+    "x2": 1570,
+    "y2": 638,
+    "color": "#7dd3fc"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "cli",
+    "t": "CLI",
+    "ic": "g:terminal",
+    "x": 110,
+    "y": 120
+   },
+   {
+    "id": "ui",
+    "t": "대시보드",
+    "ic": "react",
+    "x": 110,
+    "y": 330
+   },
+   {
+    "id": "claude",
+    "t": "Claude · MCP",
+    "ic": "claude",
+    "x": 110,
+    "y": 540
+   },
+   {
+    "id": "reg",
+    "t": "플러그인 레지스트리",
+    "ic": "g:plug",
+    "x": 710,
+    "y": 130,
+    "col": "#3ddc97"
+   },
+   {
+    "id": "pre",
+    "t": "전처리",
+    "ic": "g:doc",
+    "x": 400,
+    "y": 350,
+    "col": "#3ddc97"
+   },
+   {
+    "id": "run",
+    "t": "실행",
+    "ic": "g:bolt",
+    "x": 600,
+    "y": 350,
+    "col": "#3ddc97"
+   },
+   {
+    "id": "post",
+    "t": "후처리",
+    "ic": "g:rules",
+    "x": 810,
+    "y": 350,
+    "col": "#3ddc97"
+   },
+   {
+    "id": "chk",
+    "t": "검증",
+    "ic": "g:check",
+    "x": 1010,
+    "y": 350,
+    "col": "#3ddc97"
+   },
+   {
+    "id": "issues",
+    "t": "이슈 · 재검사 기록",
+    "ic": "g:folder",
+    "x": 710,
+    "y": 555,
+    "col": "#3ddc97"
+   },
+   {
+    "id": "zap",
+    "t": "ZAP",
+    "ic": "owasp",
+    "x": 1300,
+    "y": 150
+   },
+   {
+    "id": "trivy",
+    "t": "Trivy",
+    "ic": "trivy",
+    "x": 1470,
+    "y": 150
+   },
+   {
+    "id": "semgrep",
+    "t": "Semgrep",
+    "ic": "g:shield",
+    "x": 1300,
+    "y": 340
+   },
+   {
+    "id": "gitleaks",
+    "t": "Gitleaks",
+    "ic": "g:key",
+    "x": 1470,
+    "y": 340
+   },
+   {
+    "id": "nuclei",
+    "t": "Nuclei",
+    "ic": "g:bolt",
+    "x": 1300,
+    "y": 530
+   },
+   {
+    "id": "npm",
+    "t": "npm audit",
+    "ic": "npm",
+    "x": 1470,
+    "y": 530
+   }
+  ],
+  "edges": [
+   {
+    "from": "cli.r",
+    "to": "pre.l",
+    "via": [
+     [
+      250,
+      120
+     ],
+     [
+      250,
+      350
+     ]
+    ]
+   },
+   {
+    "from": "ui.r",
+    "to": "pre.l"
+   },
+   {
+    "from": "claude.r",
+    "to": "pre.l",
+    "via": [
+     [
+      250,
+      540
+     ],
+     [
+      250,
+      350
+     ]
+    ]
+   },
+   {
+    "from": "pre",
+    "to": "run"
+   },
+   {
+    "from": "run",
+    "to": "post"
+   },
+   {
+    "from": "post",
+    "to": "chk"
+   },
+   {
+    "from": "reg.b",
+    "to": "run.t",
+    "dash": true,
+    "color": "#3ddc97",
+    "label": "규격 검증",
+    "lx": 20
+   },
+   {
+    "from": "chk.b",
+    "to": "issues.r",
+    "via": [
+     [
+      1010,
+      555
+     ]
+    ]
+   },
+   {
+    "from": "run.b",
+    "to": [
+     1192,
+     455
+    ],
+    "via": [
+     [
+      600,
+      455
+     ],
+     [
+      1160,
+      455
+     ]
+    ],
+    "color": "#7dd3fc"
+   }
+  ]
+ },
+ "yappa": {
+  "_src": "D:/suhwan_project/yappa — cf/wrangler.jsonc · worker.js(모든 요청을 Durable Object 하나로), fs-shim.js(DO SQLite), android-app/capacitor.config.json, public/assets/manifest.json. 배포는 wrangler deploy(수동)",
+  "theme": {
+   "bg": "#f6f5ff",
+   "edge": "#6f6aa8"
+  },
+  "groups": [
+   {
+    "label": "Cloudflare Workers · Durable Object",
+    "ic": "cloudflareworkers",
+    "x1": 280,
+    "y1": 22,
+    "x2": 1020,
+    "y2": 638,
+    "color": "#6c4dff"
+   },
+   {
+    "label": "Gemini",
+    "ic": "googlegemini",
+    "x1": 1120,
+    "y1": 22,
+    "x2": 1570,
+    "y2": 638,
+    "color": "#4285f4"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "app",
+    "t": "Android 앱",
+    "ic": "capacitor",
+    "x": 110,
+    "y": 200
+   },
+   {
+    "id": "pwa",
+    "t": "PWA",
+    "ic": "pwa",
+    "x": 110,
+    "y": 460
+   },
+   {
+    "id": "engine",
+    "t": "게임 진행 (코드)",
+    "ic": "g:gear",
+    "x": 470,
+    "y": 320,
+    "col": "#6c4dff"
+   },
+   {
+    "id": "router",
+    "t": "LLM 라우터",
+    "ic": "g:route",
+    "x": 830,
+    "y": 320,
+    "col": "#6c4dff"
+   },
+   {
+    "id": "db",
+    "t": "기억 · 진행 기록",
+    "ic": "sqlite",
+    "x": 470,
+    "y": 540
+   },
+   {
+    "id": "cost",
+    "t": "비용 로그",
+    "ic": "g:chart",
+    "x": 830,
+    "y": 540,
+    "col": "#6c4dff"
+   },
+   {
+    "id": "lite",
+    "t": "Flash-Lite",
+    "ic": "googlegemini",
+    "x": 1345,
+    "y": 180
+   },
+   {
+    "id": "next",
+    "t": "다음 모델",
+    "ic": "googlegemini",
+    "x": 1345,
+    "y": 460
+   }
+  ],
+  "edges": [
+   {
+    "from": "app.r",
+    "to": "engine.l"
+   },
+   {
+    "from": "pwa.r",
+    "to": "engine.l"
+   },
+   {
+    "from": "engine",
+    "to": "router",
+    "label": "대사만 요청"
+   },
+   {
+    "from": "engine",
+    "to": "db"
+   },
+   {
+    "from": "router",
+    "to": "cost"
+   },
+   {
+    "from": "router.r",
+    "to": "lite.l",
+    "via": [
+     [
+      980,
+      320
+     ],
+     [
+      980,
+      180
+     ]
+    ]
+   },
+   {
+    "from": "router.r",
+    "to": "next.l",
+    "via": [
+     [
+      980,
+      320
+     ],
+     [
+      980,
+      460
+     ]
+    ],
+    "dash": true,
+    "label": "6초 지연 시",
+    "lx": 40,
+    "ly": -14
+   }
+  ]
+ },
+ "hangeoleum": {
+  "_src": "ForOneStep/OneStep-server .github/workflows/github-actions.yml(빌드 → Docker Hub → EC2 docker run), GptService.java · S3Uploader.java, OneStep-client(React Native). MySQL 위치는 확인 안 됨 → 서버 밖에 둔다",
+  "theme": {
+   "bg": "#f7faf3",
+   "edge": "#6b7f5f"
+  },
+  "groups": [
+   {
+    "label": "Spring Boot 서버",
+    "ic": "springboot",
+    "x1": 430,
+    "y1": 22,
+    "x2": 1130,
+    "y2": 638,
+    "color": "#4f8a3c"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "fam",
+    "t": "가족",
+    "ic": "g:users",
+    "x": 100,
+    "y": 450
+   },
+   {
+    "id": "rn",
+    "t": "React Native 앱",
+    "ic": "react",
+    "x": 300,
+    "y": 450
+   },
+   {
+    "id": "sched",
+    "t": "스케줄러 (매일 06시)",
+    "ic": "g:clock",
+    "x": 600,
+    "y": 150,
+    "col": "#4f8a3c"
+   },
+   {
+    "id": "gen",
+    "t": "질문 생성",
+    "ic": "g:doc",
+    "x": 960,
+    "y": 150,
+    "col": "#4f8a3c"
+   },
+   {
+    "id": "rest",
+    "t": "REST API",
+    "ic": "springboot",
+    "x": 780,
+    "y": 450
+   },
+   {
+    "id": "openai",
+    "t": "OpenAI",
+    "ic": "g:brain",
+    "x": 1380,
+    "y": 150,
+    "col": "#10A37F"
+   },
+   {
+    "id": "mysql",
+    "t": "MySQL",
+    "ic": "mysql",
+    "x": 1380,
+    "y": 370
+   },
+   {
+    "id": "s3",
+    "t": "S3 (앨범)",
+    "ic": "g:bucket",
+    "x": 1380,
+    "y": 560
+   }
+  ],
+  "edges": [
+   {
+    "from": "fam",
+    "to": "rn"
+   },
+   {
+    "from": "rn",
+    "to": "rest"
+   },
+   {
+    "from": "sched",
+    "to": "gen"
+   },
+   {
+    "from": "gen",
+    "to": "openai",
+    "label": "가족 맞춤 프롬프트"
+   },
+   {
+    "from": "gen.b",
+    "to": "mysql.l",
+    "via": [
+     [
+      960,
+      370
+     ]
+    ]
+   },
+   {
+    "from": "rest.r",
+    "to": "mysql.l",
+    "via": [
+     [
+      1220,
+      450
+     ],
+     [
+      1220,
+      370
+     ]
+    ]
+   },
+   {
+    "from": "rest.r",
+    "to": "s3.l",
+    "via": [
+     [
+      1220,
+      450
+     ],
+     [
+      1220,
+      560
+     ]
+    ]
+   }
+  ]
+ },
+ "meal": {
+  "_src": "SooHwanIT/inu_haksick_native(fetchAllMealData.ts — 기기에서 직접 수집, HaksickWidget), inu_school_meal_web_app(Next.js 14 · Vercel, /api/*-menu 에서 cheerio 수집)",
+  "theme": {
+   "bg": "#fffaf3",
+   "edge": "#8a6a4f"
+  },
+  "groups": [
+   {
+    "label": "휴대폰 · React Native",
+    "ic": "android",
+    "x1": 420,
+    "y1": 200,
+    "x2": 1210,
+    "y2": 638,
+    "color": "#f07c1d"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "school",
+    "t": "학교 식단 페이지",
+    "ic": "g:school",
+    "x": 140,
+    "y": 410
+   },
+   {
+    "id": "server",
+    "t": "서버 수집",
+    "ic": "g:server",
+    "x": 560,
+    "y": 90
+   },
+   {
+    "id": "fetch",
+    "t": "식단 수집 (Cheerio)",
+    "ic": "g:download",
+    "x": 560,
+    "y": 410,
+    "col": "#f07c1d"
+   },
+   {
+    "id": "cache",
+    "t": "하루 단위 저장",
+    "ic": "g:storage",
+    "x": 840,
+    "y": 410,
+    "col": "#f07c1d"
+   },
+   {
+    "id": "screen",
+    "t": "식단 화면",
+    "ic": "react",
+    "x": 1080,
+    "y": 300
+   },
+   {
+    "id": "widget",
+    "t": "홈 화면 위젯",
+    "ic": "android",
+    "x": 1080,
+    "y": 530
+   },
+   {
+    "id": "user",
+    "t": "학생",
+    "ic": "g:user",
+    "x": 1420,
+    "y": 410
+   }
+  ],
+  "edges": [
+   {
+    "from": "school.t",
+    "to": "server.l",
+    "via": [
+     [
+      140,
+      90
+     ]
+    ],
+    "dash": true,
+    "color": "#9ca3af",
+    "cut": true
+   },
+   {
+    "from": "school",
+    "to": "fetch",
+    "label": "앱이 직접 수집",
+    "color": "#f07c1d"
+   },
+   {
+    "from": "fetch",
+    "to": "cache"
+   },
+   {
+    "from": "cache.r",
+    "to": "screen.l",
+    "via": [
+     [
+      960,
+      410
+     ],
+     [
+      960,
+      300
+     ]
+    ]
+   },
+   {
+    "from": "cache.r",
+    "to": "widget.l",
+    "via": [
+     [
+      960,
+      410
+     ],
+     [
+      960,
+      530
+     ]
+    ]
+   },
+   {
+    "from": "screen.r",
+    "to": "user.l",
+    "via": [
+     [
+      1300,
+      300
+     ],
+     [
+      1300,
+      410
+     ]
+    ]
+   },
+   {
+    "from": "widget.r",
+    "to": "user.l",
+    "via": [
+     [
+      1300,
+      530
+     ],
+     [
+      1300,
+      410
+     ]
+    ]
+   }
+  ]
+ },
+ "libqr": {
+  "dir": "library-qr",
+  "_src": "SooHwanIT/irum_qr_enter_widget — src/utils/Login.tsx · getMemberInfo.tsx(도서관 Pyxis API), widget/Qr.java, AsyncStorage. 서버 없음",
+  "theme": {
+   "bg": "#f7f8fb",
+   "edge": "#5c6782"
+  },
+  "groups": [
+   {
+    "label": "기기 안",
+    "ic": "g:phone",
+    "x1": 400,
+    "y1": 160,
+    "x2": 1200,
+    "y2": 560,
+    "color": "#14213d"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "pyxis",
+    "t": "도서관 API",
+    "ic": "g:book",
+    "x": 140,
+    "y": 360
+   },
+   {
+    "id": "gchart",
+    "t": "외부 QR 이미지 API",
+    "ic": "g:image",
+    "x": 800,
+    "y": 60
+   },
+   {
+    "id": "auth",
+    "t": "인증 · 토큰 저장",
+    "ic": "g:key",
+    "x": 530,
+    "y": 360,
+    "col": "#14213d"
+   },
+   {
+    "id": "store",
+    "t": "QR 값 저장",
+    "ic": "g:storage",
+    "x": 800,
+    "y": 360,
+    "col": "#14213d"
+   },
+   {
+    "id": "png",
+    "t": "QR 이미지 생성",
+    "ic": "g:qr",
+    "x": 1070,
+    "y": 360,
+    "col": "#e63946"
+   },
+   {
+    "id": "widget",
+    "t": "홈 화면 위젯",
+    "ic": "android",
+    "x": 1420,
+    "y": 200
+   },
+   {
+    "id": "app",
+    "t": "QR 화면",
+    "ic": "react",
+    "x": 1420,
+    "y": 500
+   }
+  ],
+  "edges": [
+   {
+    "from": "pyxis",
+    "to": "auth",
+    "dash": true,
+    "label": "필요할 때만 갱신",
+    "lx": -18
+   },
+   {
+    "from": "auth",
+    "to": "store"
+   },
+   {
+    "from": "store",
+    "to": "png"
+   },
+   {
+    "from": "png.r",
+    "to": "widget.l",
+    "via": [
+     [
+      1260,
+      360
+     ],
+     [
+      1260,
+      200
+     ]
+    ]
+   },
+   {
+    "from": "png.r",
+    "to": "app.l",
+    "via": [
+     [
+      1260,
+      360
+     ],
+     [
+      1260,
+      500
+     ]
+    ]
+   },
+   {
+    "from": "gchart.r",
+    "to": "png.t",
+    "via": [
+     [
+      1070,
+      60
+     ]
+    ],
+    "dash": true,
+    "color": "#9ca3af",
+    "cut": true
+   }
+  ]
+ },
+ "halu": {
+  "_src": "D:/suhwan_project — haluta(wrangler.toml, backend/src/cf, .github/workflows/ci.yml — 검사만, 배포는 npm run cf:deploy), pocavoca(worker.js, Workers AI TTS), halu-ship(src/build.mjs · play.mjs)",
+  "theme": {
+   "bg": "#111214",
+   "fg": "#f1f1f1",
+   "edge": "#7b8088",
+   "dark": true
+  },
+  "groups": [
+   {
+    "label": "앱 4종",
+    "ic": "g:widget",
+    "x1": 20,
+    "y1": 22,
+    "x2": 230,
+    "y2": 638,
+    "color": "#9aa0a6"
+   },
+   {
+    "label": "Cloudflare Workers",
+    "ic": "cloudflare",
+    "x1": 330,
+    "y1": 22,
+    "x2": 1000,
+    "y2": 638,
+    "color": "#ffb547"
+   },
+   {
+    "label": "검사 · 출시 자동화",
+    "ic": "g:terminal",
+    "x1": 1100,
+    "y1": 330,
+    "x2": 1570,
+    "y2": 638,
+    "color": "#7dd3fc"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "web",
+    "t": "하루타 웹",
+    "ic": "react",
+    "x": 125,
+    "y": 110
+   },
+   {
+    "id": "and",
+    "t": "Android",
+    "ic": "capacitor",
+    "x": 125,
+    "y": 255
+   },
+   {
+    "id": "voca",
+    "t": "포카보카",
+    "ic": "g:browser",
+    "x": 125,
+    "y": 400
+   },
+   {
+    "id": "win",
+    "t": "하루이",
+    "ic": "electron",
+    "x": 125,
+    "y": 545
+   },
+   {
+    "id": "api",
+    "t": "하루타 API (Express)",
+    "ic": "express",
+    "x": 500,
+    "y": 180
+   },
+   {
+    "id": "cron",
+    "t": "Cron (랭킹 · 알림)",
+    "ic": "g:clock",
+    "x": 830,
+    "y": 180,
+    "col": "#ffb547"
+   },
+   {
+    "id": "poca",
+    "t": "포카보카 Worker",
+    "ic": "cloudflareworkers",
+    "x": 500,
+    "y": 500
+   },
+   {
+    "id": "tts",
+    "t": "Workers AI TTS",
+    "ic": "cloudflare",
+    "x": 830,
+    "y": 500
+   },
+   {
+    "id": "neon",
+    "t": "Neon PostgreSQL",
+    "ic": "neon",
+    "x": 1330,
+    "y": 170
+   },
+   {
+    "id": "ci",
+    "t": "CI 검사",
+    "ic": "githubactions",
+    "x": 1190,
+    "y": 480
+   },
+   {
+    "id": "ship",
+    "t": "halu-ship",
+    "ic": "g:terminal",
+    "x": 1335,
+    "y": 480,
+    "col": "#7dd3fc"
+   },
+   {
+    "id": "play",
+    "t": "Play Console",
+    "ic": "googleplay",
+    "x": 1480,
+    "y": 480
+   }
+  ],
+  "edges": [
+   {
+    "from": "web.r",
+    "to": "api.l",
+    "via": [
+     [
+      280,
+      110
+     ],
+     [
+      280,
+      180
+     ]
+    ]
+   },
+   {
+    "from": "and.r",
+    "to": "api.l",
+    "via": [
+     [
+      280,
+      255
+     ],
+     [
+      280,
+      180
+     ]
+    ]
+   },
+   {
+    "from": "voca.r",
+    "to": "poca.l",
+    "via": [
+     [
+      280,
+      400
+     ],
+     [
+      280,
+      500
+     ]
+    ]
+   },
+   {
+    "from": "cron",
+    "to": "api"
+   },
+   {
+    "from": "poca",
+    "to": "tts"
+   },
+   {
+    "from": "api.t",
+    "to": "neon.l",
+    "via": [
+     [
+      500,
+      105
+     ],
+     [
+      1180,
+      105
+     ],
+     [
+      1180,
+      170
+     ]
+    ]
+   },
+   {
+    "from": "ship",
+    "to": "play"
+   }
+  ]
+ }
+}

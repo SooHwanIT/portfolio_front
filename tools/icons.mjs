@@ -1,0 +1,43 @@
+// 그림 도구 공용 아이콘 — diagrams.mjs · arch.mjs 가 같이 쓴다.
+// ic: '<simple-icons slug>' 이면 기술 로고(CC0), 'g:<이름>' 이면 아래 기본 선 아이콘(24칸 기준)
+export const GI = {
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+  chart: '<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  gear: '<circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
+  rules: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.5M4 12h.5M4 18h.5" stroke-width="3"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+  bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  db: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  doc: '<path d="M6 2h9l5 5v15H6zM15 2v5h5M9 13h8M9 17h6"/>',
+  terminal: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 9l3 3-3 3M12 15h6"/>',
+  queue: '<rect x="3" y="3.5" width="18" height="4.5" rx="1"/><rect x="3" y="10" width="18" height="4.5" rx="1"/><rect x="3" y="16.5" width="18" height="4.5" rx="1"/>',
+  plug: '<path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/>',
+  folder: '<path d="M3 6h6l2 2h10v11H3z"/>',
+  camera: '<rect x="2" y="6" width="20" height="14" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6l2-3h4l2 3"/>',
+  server: '<rect x="3" y="3" width="18" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="18" height="7.5" rx="1.5"/><path d="M7 6.8h.5M7 17.3h.5" stroke-width="3"/>',
+  socket: '<path d="M4 8h15l-3-3M20 16H5l3 3"/>',
+  mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>',
+  brain: '<path d="M12 3l2.2 5.3L19.5 10.5l-5.3 2.2L12 18l-2.2-5.3L4.5 10.5l5.3-2.2z"/><path d="M19 17l.8 1.9 1.9.8-1.9.8L19 22.4l-.8-1.9-1.9-.8 1.9-.8z"/>',
+  bucket: '<path d="M4 6c0 1.7 3.6 3 8 3s8-1.3 8-3-3.6-3-8-3-8 1.3-8 3z"/><path d="M4 6l2 14c.2 1.2 2.8 2 6 2s5.8-.8 6-2l2-14"/>',
+  phone: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
+  route: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h5a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5"/>',
+  book: '<path d="M3 4h6a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H3zM21 4h-6a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h7z"/>',
+  mail: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 7l10 6 10-6"/>',
+  image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  download: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+  widget: '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
+  storage: '<rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M9 6h6M9 10h6"/><circle cx="12" cy="16" r="2"/>',
+  school: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/>',
+  qr: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.5M14 20.5h.5M17 20.5h4M20.5 17v3.5"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/>',
+  browser: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M5.5 6.5h.5M8.5 6.5h.5"/>',
+  laptop: '<rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/><path d="M10 8l-2 1.5 2 1.5M14 8l2 1.5-2 1.5"/>',
+  aws: '<text x="12" y="12.5" text-anchor="middle" font-size="10" font-weight="800" fill="#232F3E" stroke="none" font-family="Arial,sans-serif">aws</text><path d="M4.5 16c4.5 2.6 10.5 2.6 15 0" stroke="#FF9900" stroke-width="2"/><path d="M17.6 14.6l2.4.9-.9 2.4" stroke="#FF9900" stroke-width="1.8"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-5.5 6.5-5.5s6.5 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.6c3 .2 5.5 1.8 5.5 5"/>',
+  // Docker 고래 — simple-icons 의 새 로고는 작게 그리면 덩어리처럼 보여서 직접 그린다
+  docker: '<g fill="#2496ED" stroke="none"><rect x="3.6" y="10" width="2.3" height="2.1"/><rect x="6.3" y="10" width="2.3" height="2.1"/><rect x="9" y="10" width="2.3" height="2.1"/><rect x="11.7" y="10" width="2.3" height="2.1"/><rect x="14.4" y="10" width="2.3" height="2.1"/><rect x="6.3" y="7.5" width="2.3" height="2.1"/><rect x="9" y="7.5" width="2.3" height="2.1"/><rect x="11.7" y="7.5" width="2.3" height="2.1"/><rect x="11.7" y="5" width="2.3" height="2.1"/><path d="M1.6 12.6h16.9c.5-1.5 1.8-2.2 3.4-2-.2 1.1-.9 1.9-1.9 2.2C18.6 17.6 15 20.2 10 20.2c-4.6 0-7.6-2.6-8.4-7.6z"/></g>',
+};
+// 기본 아이콘 중 실제 서비스를 뜻하는 것은 그 서비스 색으로
+export const GCOL = { bucket: '#E25444' };
