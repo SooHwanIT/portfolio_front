@@ -119,7 +119,7 @@ export const resume = {
         '타입 검사 · 테스트 · 빌드 CI와 Google Play 업로드까지 이어지는 배포 스크립트 개발',
         '누가 어떤 기능에서 얼마를 썼는지 보는 AI 비용 대시보드 구축',
       ],
-      result: '게임 멈춤 해결 · 타자 웹 하루타 실사용 계정 41개 · 앱 4개 Play 비공개 테스트',
+      result: '게임 멈춤 해결 · 타자 웹 하루타 가입 계정 41개 · 앱 4개 Play 비공개 테스트',
       stack: 'Node.js · TypeScript · PostgreSQL · Docker · GitHub Actions · Cloudflare Workers',
       ai: '구현에 AI 코딩 에이전트 활용, 테스트 통과를 배포 조건으로 적용',
     },
