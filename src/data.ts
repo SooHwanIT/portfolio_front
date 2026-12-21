@@ -235,14 +235,13 @@ export const projects: Project[] = [
       'Three.js(VRM) 기반 3D 아바타 표정 · 립싱크 · 애니메이션 구현',
       'WebSocket 실시간 음성 · 영상 전송, 연결 · 응답 시간 초과 처리',
     ],
-    result: '11개월간 개발 · 서비스 배포 완료',
+    result: '11개월간 개발 · 배포 (현재 운영 종료)',
     points: [
       '말하면 3D 아바타가 자막 · 음성 · 립싱크로 실시간 응답',
-      '11개월 팀 운영 · 배포 완료',
+      '11개월 팀 운영 · 배포 (현재 운영 종료)',
     ],
     links: [
       { label: 'GitHub', url: 'https://github.com/SooHwanIT/Attune' },
-      { label: '서비스', url: 'https://attune-five.vercel.app/' },
     ],
     shots: [
       { src: '/projects/attune/어튠 상담 페이지.webp', label: '3D 아바타 상담' },

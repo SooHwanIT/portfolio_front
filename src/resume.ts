@@ -59,7 +59,7 @@ export const resume = {
         '3D 캐릭터의 표정 · 입 모양 · 움직임 구현 (Three.js)',
         '음성 · 영상을 실시간으로 주고받는 화면 개발(WebSocket), 연결이 끊기거나 늦을 때의 처리',
       ],
-      result: '서비스 배포 완료 · 창의적 종합설계 경진대회 인기상',
+      result: '개발 · 배포 (현재 운영 종료) · 창의적 종합설계 경진대회 인기상',
       stack: 'React · TypeScript · Three.js · WebSocket',
       link: 'github.com/SooHwanIT/Attune',
     },
