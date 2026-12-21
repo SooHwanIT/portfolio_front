@@ -533,21 +533,6 @@ const confirmedAwards: Award[] = [
     imageCaption: '시상 사진',
   },
   {
-    prize: '인기상',
-    title: '인천대학교 창의적 종합설계 경진대회',
-    short: '창의적 종합설계 경진대회',
-    year: '2026',
-    note: '졸업작품 Attune',
-    role: '팀 리더 · 프론트엔드 전담 (4인 팀)',
-    host: '인천대학교',
-    desc: [
-      '말에 실시간으로 반응하는 3D 아바타 상담 화면 개발 · 현장 시연',
-      '11개월간 팀 일정과 역할 분배 관리 · 관람객 투표로 수상',
-    ],
-    image: '/projects/attune/어튠 상담 페이지.webp',
-    imageCaption: 'Attune 상담 화면',
-  },
-  {
     prize: '대상',
     title: '인천대 정보기술대학 SNS(CodiN) 개발 대회',
     short: 'CodiN 개발 대회',

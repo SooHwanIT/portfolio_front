@@ -59,7 +59,7 @@ export const resume = {
         '3D 캐릭터의 표정 · 입 모양 · 움직임 구현 (Three.js)',
         '음성 · 영상을 실시간으로 주고받는 화면 개발(WebSocket), 연결이 끊기거나 늦을 때의 처리',
       ],
-      result: '개발 · 배포 (현재 운영 종료) · 창의적 종합설계 경진대회 인기상',
+      result: '개발 · 배포 (현재 운영 종료)',
       stack: 'React · TypeScript · Three.js · WebSocket',
       link: 'github.com/SooHwanIT/Attune',
     },
@@ -132,7 +132,6 @@ export const resume = {
   awards: [
     { year: '2026', prize: '1등', name: 'IT 개발 진로캠프 캡스톤' },
     { year: '2026', prize: '인기상', name: 'AI와 맞짱뜨는 밤 해커톤 (교외)' },
-    { year: '2026', prize: '인기상', name: '창의적 종합설계 경진대회' },
     { year: '2025', prize: '대상', name: '정보기술대학 SNS 개발대회' },
     { year: '2025', prize: '동상', name: 'INU CODE FESTIVAL' },
     { year: '2024', prize: '우수상', name: '학생설계융합전공 공모전' },
