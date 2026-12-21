@@ -188,7 +188,7 @@ export const projects: Project[] = [
     diagram: 'codin',
     name: 'CodiN',
     summary: '인천대 정보기술대학 공식 커뮤니티 서비스',
-    period: '2025.08 – 2026.06',
+    period: '2024.07 – 2025.09',
     kind: '팀',
     role: '프론트엔드 리드 · 7인 팀',
     layers: ['화면'],

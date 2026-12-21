@@ -27,7 +27,7 @@ export function Resume({ onClose }: { onClose: () => void }) {
             <dl className="rv-info">
               <dt>학력</dt><dd>{r.education}</dd>
               <dt>연락처</dt><dd className="rv-contact"><span className="rv-tel" /><span>{r.email}</span></dd>
-              <dt>링크</dt><dd className="rv-contact">{r.links.map((c) => <span key={c}>{c}</span>)}</dd>
+              <dt>링크</dt><dd className="rv-contact">{r.links.map((c) => <span key={c}><a href={`https://${c}`}>{c}</a></span>)}</dd>
             </dl>
           </div>
         </header>
@@ -47,7 +47,7 @@ export function Resume({ onClose }: { onClose: () => void }) {
                 {p.problem && <p className="rv-problem">{p.problem}</p>}
                 <ul>{p.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
                 <p className="rv-result"><b>성과</b>{p.result}</p>
-                <p className="rv-meta">{p.stack}{p.link && <> <i>|</i> {p.link}</>}</p>
+                <p className="rv-meta">{p.stack}{p.link && <> <i>|</i> <a href={`https://${p.link}`}>{p.link}</a></>}</p>
                 {p.ai && <p className="rv-meta">{p.ai}</p>}
               </div>
             </div>

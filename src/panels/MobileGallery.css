@@ -67,4 +67,4 @@
 .mg-tally b { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
 .mg-tally small { font-size: 15px; font-weight: 600; margin-left: 2px; color: var(--fg-2); }
 .mg-tally span { font-size: 15px; color: var(--fg-3); }
-.mg-goal { margin-top: 8px; font-size: 15px; line-height: 1.6; color: var(--fg); word-break: keep-all; }
+.mg-goal { margin: 8px 16px 0; font-size: 15px; line-height: 1.6; color: var(--fg); word-break: keep-all; }
