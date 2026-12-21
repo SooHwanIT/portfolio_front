@@ -535,8 +535,8 @@ const confirmedAwards: Award[] = [
   },
   {
     prize: '인기상',
-    title: '인천대학교 창의적 종합설계 대회',
-    short: '창의적 종합설계 대회',
+    title: '인천대학교 창의적 종합설계 경진대회',
+    short: '창의적 종합설계 경진대회',
     year: '2026',
     note: '졸업작품 Attune',
     role: '팀 리더 · 프론트엔드 전담 (4인 팀)',
